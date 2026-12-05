@@ -256,6 +256,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;letter-spacing
 .ln:hover{background:rgba(255,255,255,.05)}
 .ln.cur{background:rgba(143,211,255,.13)}
 .ln .who{display:block;font-weight:700;font-size:13px;color:var(--sky)}
+.pb .no{font:500 13px var(--sans);color:var(--mute);margin-right:8px;font-variant-numeric:tabular-nums}
+.cutrow{margin:10px 10px 2px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;color:var(--mute)}
 .ln .say{font-family:var(--serif)}
 .cues{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
 .cues i{font-style:normal;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:0 6px}
@@ -400,17 +402,17 @@ function apply(st,s){
  else if(s.t==='chap')st.chap=s;
 }
 function compile(steps){
- const st=fresh(),pages=[],labels={},chaps=[];let fx=[],cut=false,chap=null;
+ const st=fresh(),pages=[],labels={},chaps=[];let fx=[],cut=0,chap=null,no=0;
  steps.forEach((s,i)=>{
   if(s.t==='label')labels[s.a[0]]=i;
   if(s.t==='fx'){fx.push(s.a[0]);return}
-  if(s.t==='cut'){cut=true;return}
-  if(s.t==='chap')chap=s;
+  if(s.t==='cut'){cut=++no;return}
+  if(s.t==='chap'){chap=s;s.no=++no}
   apply(st,s);
   if(s.t==='page'){
    s.p=pages.length;
    if(chap){chap.p=s.p;chap.povName=chap.pov==='narrator'?'전지적 시점':(st.names[chap.pov]||CH[chap.pov]?.n||'');chaps.push(chap)}
-   pages.push({si:i,st:clone(st),fx,cut,chap});fx=[];cut=false;chap=null;
+   pages.push({si:i,st:clone(st),fx,cut,chap,no:++no});fx=[];cut=0;chap=null;
   }
  });
  return {steps,pages,labels,chaps};
@@ -525,10 +527,11 @@ function renderPanel(){
  if(!MAIN){pb.innerHTML='<p class="hint">대본을 불러오는 중입니다.</p>';return}
  const T=MAIN;
  if(tab==='script'){
-  let prevPg=null,h=`<p class="hint">원고 1~7장을 문장 그대로 ${T.pages.length}개 화면으로 나눴습니다. 줄을 누르면 그 장면으로 갑니다. <b>화자 확인</b> 표시는 누가 한 말인지 원고만으로 확실하지 않아 추정한 줄입니다.</p>`;
+  let prevPg=null,h=`<p class="hint">원고 1~7장을 문장 그대로 ${T.pages.length}개 화면으로 나눴습니다. 줄을 누르면 그 장면으로 갑니다. 앞의 # 번호는 가이드 시트의 번호와 같습니다. <b>화자 확인</b> 표시는 누가 한 말인지 원고만으로 확실하지 않아 추정한 줄입니다.</p>`;
   T.pages.forEach((pg,p)=>{
    const s=T.steps[pg.si],cues=[];
-   if(pg.chap)h+=`<h4><span class="rep">𝄇</span> ${esc(pg.chap.n)} <span class="rep">𝄆</span> ${esc(pg.chap.loc)}</h4>`;
+   if(pg.chap)h+=`<h4><span class="no">#${pg.chap.no}</span> <span class="rep">𝄇</span> ${esc(pg.chap.n)} <span class="rep">𝄆</span> ${esc(pg.chap.loc)}</h4>`;
+   if(pg.cut)h+=`<div class="cutrow"><span class="no">#${pg.cut}</span> 장면 구분</div>`;
    if(!prevPg||prevPg.st.bg!==pg.st.bg)cues.push(['배경 · '+(BG[pg.st.bg]?.[0]||pg.st.bg)]);
    const was=prevPg?Object.values(prevPg.st.sp).map(x=>x.id):[];
    const ent=Object.values(pg.st.sp).map(x=>x.id).filter(id=>!was.includes(id));
@@ -536,7 +539,7 @@ function renderPanel(){
    if(pg.fx.length)cues.push(['효과 · '+pg.fx.map(f=>FXN[f]||f).join(', ')]);
    if(s.uns)cues.push(['화자 확인','warn']);
    const who=s.spk?(s.spk==='voice'?CH.voice.n:(pg.st.names[s.spk]||CH[s.spk]?.n||s.spk)):'';
-   h+=`<button class="ln" data-p="${p}">${cues.length?`<span class="cues">${cues.map(([c,w])=>`<i${w?' class="warn"':''}>${esc(c)}</i>`).join('')}</span>`:''}${who?`<span class="who">${esc(who)}</span>`:''}<span class="say">${fmt(s.text.replace(/ \/\/ /g,'\n'))}</span></button>`;
+   h+=`<button class="ln" data-p="${p}">${cues.length?`<span class="cues">${cues.map(([c,w])=>`<i${w?' class="warn"':''}>${esc(c)}</i>`).join('')}</span>`:''}<span class="who"><span class="no">#${pg.no}</span>${esc(who)}</span><span class="say">${fmt(s.text.replace(/ \/\/ /g,'\n'))}</span></button>`;
    prevPg=pg;
   });
   pb.innerHTML=h;markLog(true);
