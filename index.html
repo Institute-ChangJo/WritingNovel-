@@ -1185,16 +1185,38 @@ $('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-
   const cv=document.createElement('canvas');cv.className='h1';cv.style.aspectRatio=img.naturalWidth+'/'+img.naturalHeight;cv.setAttribute('aria-label','엘리아');img.replaceWith(cv);
   const g=cv.getContext('2d'),IW=img.naturalWidth,IH=img.naturalHeight;
   const HEAD=.34,TOP=.03,X0=.3,X1=.72;      // 머리 영역 (이미지 비율)
+  // 눈: 기본 이미지를 복사해 두고, 눈 부분만 다시 그림 (원본 832×1248 기준 좌표)
+  const base=document.createElement('canvas');base.width=IW;base.height=IH;base.getContext('2d').drawImage(img,0,0);
+  const src=document.createElement('canvas');src.width=IW;src.height=IH;const sg=src.getContext('2d');sg.drawImage(base,0,0);
+  const sx=IW/832,sy0=IH/1248;
+  const EYES=[{c:[366,268],rx:21,ry:12.5,ic:[367,267],ir:[17,16],sk:[417,268],d:1},{c:[469,251],rx:23,ry:12.5,ic:[467,251],ir:[17,15],sk:[417,268],d:-1}].map(e=>({...e,c:[e.c[0]*sx,e.c[1]*sy0],ic:[e.ic[0]*sx,e.ic[1]*sy0],sk:[e.sk[0]*sx,e.sk[1]*sy0],rx:e.rx*sx,ry:e.ry*sy0,ir:[e.ir[0]*sx,e.ir[1]*sy0]}));
+  let skin=[];try{const bg=base.getContext('2d');skin=EYES.map(e=>{const d=bg.getImageData(e.sk[0]|0,e.sk[1]|0,1,1).data;return `rgb(${d[0]},${d[1]},${d[2]})`})}catch(err){skin=['#f6dccd','#f6dccd']}
+  const RX=[300*sx,215*sy0,230*sx,110*sy0];   // 다시 그릴 영역
+  let eo=[0,0],et=[0,0],closed=false,patUntil=0;
+  function paintEyes(){
+   sg.clearRect(...RX);sg.drawImage(base,RX[0],RX[1],RX[2],RX[3],RX[0],RX[1],RX[2],RX[3]);
+   EYES.forEach((e,i)=>{
+    if(closed){
+     sg.save();sg.fillStyle=skin[i];sg.beginPath();sg.ellipse(e.c[0],e.c[1]-3*sy0,e.rx+4*sx,e.ry+4.5*sy0,0,0,Math.PI*2);sg.filter='blur(1.5px)';sg.fill();sg.filter='none';
+     sg.strokeStyle='#4b3330';sg.lineWidth=4.2*sx;sg.lineCap='round';sg.lineJoin='round';sg.beginPath();
+     const x=e.c[0],y=e.c[1]-1*sy0,w=12*sx,h=8*sy0;sg.moveTo(x-w*e.d,y-h);sg.lineTo(x+w*e.d*.9,y);sg.lineTo(x-w*e.d,y+h);sg.stroke();sg.restore();
+    }else{
+     sg.save();sg.beginPath();sg.ellipse(e.c[0],e.c[1],e.rx,e.ry,0,0,Math.PI*2);sg.clip();
+     sg.fillStyle='#f4f2f7';sg.fillRect(e.c[0]-e.rx,e.c[1]-e.ry,e.rx*2,e.ry*2);
+     const [x,y]=e.ic,[w,h]=e.ir;sg.drawImage(base,x-w,y-h,w*2,h*2,x-w+eo[0]*sx,y-h+eo[1]*sy0,w*2,h*2);sg.restore();
+    }
+   });
+  }
   let W=0,H=0,dpr=1,disp=0,vel=0,press=0,pv=0,raf=0,last=null;
   const fit=()=>{dpr=Math.min(devicePixelRatio,2);const r=cv.getBoundingClientRect();W=Math.round(r.width*dpr);H=Math.round(r.height*dpr);cv.width=W;cv.height=H;draw()};
   function draw(){
    g.clearRect(0,0,W,H);const k=W/IW,hb=HEAD*H,body=Math.ceil(hb);
-   g.drawImage(img,0,HEAD*IH,IW,IH-HEAD*IH,0,body,W,H-body);
+   g.drawImage(src,0,HEAD*IH,IW,IH-HEAD*IH,0,body,W,H-body);
    const step=Math.max(2,Math.round(3*dpr));
    for(let y=0;y<body;y+=step){
     const t=y/hb,w=Math.pow(1-t,1.6);                    // 위로 갈수록 크게 흔들림
     const sy=(y-press*w*hb*.06)/k, sh=step/k;            // 눌림
-    g.drawImage(img,0,Math.max(0,sy),IW,sh+.5,disp*w*dpr,y,W,step+.6);
+    g.drawImage(src,0,Math.max(0,sy),IW,sh+.5,disp*w*dpr,y,W,step+.6);
    }
   }
   const loop=()=>{vel+=(-disp)*.12;vel*=.82;disp+=vel;pv+=(-press)*.15;pv*=.8;press+=pv;draw();
@@ -1202,11 +1224,18 @@ $('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-
   const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
   cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
    const inHead=y>TOP&&y<HEAD*.85&&x>X0&&x<X1;
-   if(inHead&&last){const dx=e.clientX-last.x;vel+=Math.max(-6,Math.min(6,dx*.35));pv+=.05;kick();
+   if(inHead&&last){const dx=e.clientX-last.x;if(Math.abs(dx)>1)patUntil=performance.now()+650;vel+=Math.max(-6,Math.min(6,dx*.35));pv+=.05;kick();
     if(Math.random()<.18){const p=document.createElement('span');p.className='pat';p.textContent=Math.random()<.5?'♥':'✦';const ar=art.getBoundingClientRect();p.style.left=(e.clientX-ar.left)+'px';p.style.top=(e.clientY-ar.top-10)+'px';p.style.setProperty('--dx',(Math.random()*40-20)+'px');art.appendChild(p);setTimeout(()=>p.remove(),1000)}}
    cv.style.cursor=inHead?'grab':'';last={x:e.clientX,y:e.clientY}});
   cv.addEventListener('pointerleave',()=>{last=null});
-  new ResizeObserver(fit).observe(cv);fit();
+  // 눈동자가 커서를 따라옴, 쓰다듬는 동안은 ><
+  addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();if(!r.width)return;const ex=r.left+r.width*(417/832),ey=r.top+r.height*(259/1248);
+   const dx=e.clientX-ex,dy=e.clientY-ey,dist=Math.hypot(dx,dy)||1,k=Math.min(dist/260,1);et=[dx/dist*k*4.6,dy/dist*k*2.6]},{passive:true});
+  const eyeLoop=()=>{const now=performance.now(),cl=now<patUntil;let ch=cl!==closed;closed=cl;
+   const nx=eo[0]+(et[0]-eo[0])*.18,ny=eo[1]+(et[1]-eo[1])*.18;if(Math.abs(nx-eo[0])+Math.abs(ny-eo[1])>.02){eo=[nx,ny];ch=true}
+   if(ch){paintEyes();if(!raf)draw()}requestAnimationFrame(eyeLoop)};
+  paintEyes();
+  new ResizeObserver(fit).observe(cv);fit();requestAnimationFrame(eyeLoop);
  };img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true})}
 }
 
