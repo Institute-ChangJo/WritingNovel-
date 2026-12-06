@@ -134,30 +134,30 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;letter-spacing
 .f-autowrite{inset:auto;left:50%;top:34%;width:30cqw;height:20cqw;translate:-50% -50%;background:#f6f1e4;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:fxa 3s ease both;padding:2cqw}
 .f-autowrite i{display:block;height:.35cqw;margin:1.7cqw 0;background:#24305a;transform-origin:left;animation:write .5s ease both}
 @keyframes write{from{scale:0 1}}
-.f-halfbeat{inset:auto;left:5%;right:5%;bottom:10%;font:clamp(16px,calc(1.3cqw + 6px),22px)/1.78 var(--serif);color:rgba(220,236,255,.8);filter:blur(1px);animation:ghost 2.4s ease both;padding:0 3%}
+.f-halfbeat{inset:auto;left:5%;right:5%;bottom:10%;font:clamp(16px,calc(1.75cqw + 6px),28px)/1.72 var(--serif);color:rgba(220,236,255,.8);filter:blur(1px);animation:ghost 2.4s ease both;padding:0 3%}
 @keyframes ghost{0%{opacity:.9;translate:0 0}100%{opacity:0;translate:2% -18%}}
 .stage.shake{animation:shake .45s}
 @keyframes shake{20%{translate:-7px 0}40%{translate:6px 2px}60%{translate:-4px -2px}80%{translate:2px 0}}
-.tb{position:absolute;left:3%;right:3%;bottom:3.5%;min-height:27%;max-height:46%;display:flex;flex-direction:column;padding:clamp(16px,2.3cqw,28px) clamp(16px,3cqw,38px) clamp(18px,2.4cqw,30px);background:linear-gradient(rgba(7,11,38,.86),rgba(5,8,28,.94));border:1px solid rgba(238,241,251,.18);border-radius:6px;--pc:rgba(143,211,255,.55)}
+.tb{position:absolute;left:3%;right:3%;bottom:3.5%;min-height:29%;max-height:50%;display:flex;flex-direction:column;padding:clamp(16px,2.3cqw,28px) clamp(16px,3cqw,38px) clamp(18px,2.4cqw,30px);background:linear-gradient(rgba(7,11,38,.86),rgba(5,8,28,.94));border:1px solid rgba(238,241,251,.18);border-radius:6px;--pc:rgba(143,211,255,.55)}
 .tb[data-pov=jerry]{--pc:rgba(255,138,76,.6)}
 .tb[data-pov=narrator]{--pc:rgba(238,241,251,.45)}
 .tb::before{content:'';position:absolute;left:18px;right:18px;top:7px;height:13px;background:repeating-linear-gradient(to bottom,var(--pc) 0 1px,transparent 1px 3px);opacity:.5}
 .door .tb{background:rgba(5,8,28,.66);border-style:dashed}
 .door .tx{color:#c9d2ec}
 .door .np::after{content:' · 문 너머';font-weight:500;color:var(--mute)}
-.np{position:absolute;left:clamp(14px,2.6cqw,32px);top:0;translate:0 -55%;font:700 clamp(13px,1.4cqw,17px)/1 var(--sans);padding:8px 14px;border-radius:3px;background:#0b1240;border:1px solid var(--c,#8fd3ff);white-space:nowrap}
+.np{position:absolute;left:clamp(14px,2.6cqw,32px);top:0;translate:0 -55%;font:700 clamp(14px,1.7cqw,21px)/1 var(--sans);padding:9px 16px;border-radius:3px;background:#0b1240;border:1px solid var(--c,#8fd3ff);white-space:nowrap}
 .np::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,#8fd3ff);margin-right:8px;vertical-align:1px}
 .np:empty{display:none}
-.tx{font-family:var(--serif);font-size:clamp(15px,calc(1.3cqw + 6px),22px);line-height:1.78;overflow-y:auto;min-height:0;overflow-wrap:anywhere;margin-top:6px}
+.tx{font-family:var(--serif);font-size:clamp(16px,calc(1.75cqw + 6px),28px);line-height:1.72;overflow-y:auto;min-height:0;overflow-wrap:anywhere;margin-top:6px}
 .tx.inner{color:var(--sky);font-style:italic}
 .tx.song{text-align:center;color:#e2f4ff;letter-spacing:.05em;text-shadow:0 0 18px rgba(143,211,255,.65);margin:auto 0}
-.tx.sign{align-self:flex-start;background:#eef0f4;color:#1b2033;font:600 clamp(14px,calc(1.1cqw + 6px),19px)/1.7 var(--sans);padding:8px 16px;rotate:-1deg;border-radius:2px}
+.tx.sign{align-self:flex-start;background:#eef0f4;color:#1b2033;font:600 clamp(15px,calc(1.5cqw + 6px),24px)/1.7 var(--sans);padding:8px 16px;rotate:-1deg;border-radius:2px}
 .nx{position:absolute;right:16px;bottom:8px;color:var(--sky);opacity:0;font-size:14px}
 .tb.done .nx{opacity:1;animation:bob 1s ease-in-out infinite alternate}
 @keyframes bob{to{translate:0 3px}}
 .voice .tb{background:none;border:0;top:10%;bottom:auto;min-height:0;text-align:center}
 .voice .tb::before,.voice .nx{display:none}
-.voice .tx{color:#fff4c8;text-shadow:0 0 24px rgba(255,240,190,.85);font-size:clamp(18px,calc(1.6cqw + 8px),30px)}
+.voice .tx{color:#fff4c8;text-shadow:0 0 24px rgba(255,240,190,.85);font-size:clamp(19px,calc(2cqw + 8px),36px)}
 .hud{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
 .hud button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(238,241,251,.28);background:rgba(5,8,26,.62);font-size:13.5px;cursor:pointer}
 .hud button:hover{background:rgba(30,40,90,.8)}
@@ -424,13 +424,17 @@ function compile(steps){
 
 /* ---------- 소리 ---------- */
 let muted=false;try{muted=localStorage.getItem('chaeaedol-mute')==='1'}catch(e){}
-const loopsOn={};
-function fadeTo(a,v,ms,done){const from=a.volume,t0=performance.now();const tick=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(v-from)*k));if(k<1)requestAnimationFrame(tick);else done&&done()};tick()}
-function playSfx(n){if(muted||!has('sfx',n))return;const a=new Audio(url('sfx',n));a.volume=.85;a.play().catch(()=>{})}
+/* Web Audio: 미리 풀어 둔 소리를 앞뒤 무음 없이 이어서 반복 */
+let AC=null;const bufs={},loading={},loopsOn={};
+function ctx(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function trim(b){const d=b.getChannelData(0),th=.002;let a=0,z=d.length-1;while(a<d.length&&Math.abs(d[a])<th)a++;while(z>a&&Math.abs(d[z])<th)z--;return [a/b.sampleRate,(z+1)/b.sampleRate]}
+function load(n){if(bufs[n])return Promise.resolve(bufs[n]);if(loading[n])return loading[n];const c=ctx();if(!c||!has('sfx',n))return Promise.reject();return loading[n]=fetch(url('sfx',n)).then(r=>r.arrayBuffer()).then(x=>new Promise((ok,no)=>c.decodeAudioData(x,ok,no))).then(b=>{b._t=trim(b);return bufs[n]=b})}
+function fadeTo(g,v,ms,done){const c=ctx();if(!c||!g)return;const t=c.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(v,t+ms/1000);if(done)setTimeout(done,ms+30)}
+function playSfx(n){if(muted)return;load(n).then(b=>{const c=ctx(),s=c.createBufferSource(),g=c.createGain();g.gain.value=.85;s.buffer=b;s.connect(g).connect(c.destination);s.start(0,b._t[0])}).catch(()=>{})}
 function syncLoops(list){
- for(const n in loopsOn)if(muted||!list.includes(n)){const a=loopsOn[n];delete loopsOn[n];fadeTo(a,0,700,()=>a.pause())}
+ for(const n in loopsOn)if(muted||!list.includes(n)){const o=loopsOn[n];delete loopsOn[n];fadeTo(o.g,0,700,()=>{try{o.s.stop()}catch(e){}})}
  if(muted)return;
- for(const n of list)if(!loopsOn[n]&&has('sfx',n)){const a=new Audio(url('sfx',n));a.loop=true;a.volume=0;a.play().catch(()=>{});fadeTo(a,.5,900);loopsOn[n]=a}
+ for(const n of list)if(!loopsOn[n]&&has('sfx',n)){const o={g:null,s:null};loopsOn[n]=o;load(n).then(b=>{if(loopsOn[n]!==o)return;const c=ctx(),s=c.createBufferSource(),g=c.createGain();g.gain.value=0;s.buffer=b;s.loop=true;s.loopStart=b._t[0];s.loopEnd=b._t[1];s.connect(g).connect(c.destination);s.start(0,b._t[0]);o.s=s;o.g=g;fadeTo(g,.5,900)}).catch(()=>{delete loopsOn[n]})}
 }
 function setMute(v){muted=v;try{localStorage.setItem('chaeaedol-mute',v?'1':'0')}catch(e){}$('muteBtn').setAttribute('aria-pressed',String(v));$('muteBtn').textContent=v?'소리 켜기':'소리 끄기';syncLoops(v||!S||mode!=='play'?[]:S.pages[pIdx]?.st.loops||[])}
 
@@ -477,7 +481,7 @@ function playFx(list){
   if(n==='needle')d.innerHTML='<i></i>';
   if(n==='autowrite')d.innerHTML='<i></i><i style="animation-delay:.4s;width:85%"></i><i style="animation-delay:.8s;width:92%"></i><i style="animation-delay:1.2s;width:60%"></i>';
   if(n==='halfbeat')d.textContent=tx.textContent;
-  if(n==='silence'){for(const k in loopsOn)fadeTo(loopsOn[k],.08,400,()=>setTimeout(()=>loopsOn[k]&&fadeTo(loopsOn[k],.5,900),1600))}
+  if(n==='silence'){for(const k in loopsOn){const o=loopsOn[k];fadeTo(o.g,.08,400,()=>setTimeout(()=>loopsOn[k]===o&&fadeTo(o.g,.5,900),1600))}}
   fxEl.appendChild(d);setTimeout(()=>d.remove(),3200);
  }
 }
@@ -623,6 +627,7 @@ function markLog(scroll){
 }
 
 /* ---------- 입력 ---------- */
+document.addEventListener('pointerdown',()=>{if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})},{passive:true});
 stage.addEventListener('click',e=>{if(e.target.closest('.hud,.title,.endc,.choice'))return;next()});
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a],[data-t],.ln,[data-chap]');if(!b)return;
