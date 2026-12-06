@@ -228,7 +228,63 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 @media(max-width:600px){.tvslide p{display:none}.tvlive{display:none}.tvslide h4{font-size:18px}}
 @media(max-width:860px){.tvbody{grid-template-columns:minmax(0,1fr) 54px;padding:14px}.tvpanel i{width:36px;height:36px}.tvpanel .k2{width:28px;height:28px}.tvpanel b{width:34px}}
 </style>
-<header class="top"><a class="mark" href="#top">최애돌<b>☆</b></a><nav aria-label="사이트"><a href="#chars">캐릭터</a><a href="#world">세계관·스토리</a><a href="#archive">아카이브</a><a href="#invite">초대장</a><a class="go" href="#play">플레이</a></nav></header>
+<style>
+/* 종이 질감 */
+:root{--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23f)'/%3E%3C/svg%3E")}
+.cinfo,.synop .txt,.entry{border:0!important;border-radius:3px!important;backdrop-filter:none!important;
+ background-color:#fffefa!important;box-shadow:0 1px 1px rgba(60,40,20,.08),0 2px 0 -1px #f1ebdd,0 18px 26px -12px rgba(70,50,130,.35)!important}
+.cinfo::after,.synop .txt::after,.entry::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:var(--paper),radial-gradient(ellipse at 50% 40%,transparent 65%,rgba(120,95,60,.05));mix-blend-mode:multiply}
+.cinfo>*,.synop .txt>*,.entry>*{position:relative;z-index:1}
+.cinfo>.clip,.entry>.clip,.synop .txt>.clip{position:absolute;z-index:4}
+/* 캐릭터 카드: 구멍 뚫린 프로필 용지 + 모눈 */
+.cinfo{rotate:.6deg;padding-left:52px!important;background-image:radial-gradient(circle at 22px 18%,#e9e3ff 0 7px,rgba(80,60,40,.18) 7.5px,transparent 8.5px),radial-gradient(circle at 22px 50%,#e9e3ff 0 7px,rgba(80,60,40,.18) 7.5px,transparent 8.5px),radial-gradient(circle at 22px 82%,#e9e3ff 0 7px,rgba(80,60,40,.18) 7.5px,transparent 8.5px),linear-gradient(rgba(143,123,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(143,123,255,.07) 1px,transparent 1px)!important;background-size:auto,auto,auto,18px 18px,18px 18px!important}
+.cinfo blockquote{background:color-mix(in srgb,var(--c) 22%,#fff8e6)!important;border-radius:2px!important;rotate:-.8deg;box-shadow:0 6px 10px -6px rgba(80,60,40,.35)}
+.cinfo blockquote::before{content:'';position:absolute;left:50%;top:-9px;width:70px;height:18px;translate:-50% 0;rotate:3deg;background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.08);border-left:1px dashed rgba(0,0,0,.06);border-right:1px dashed rgba(0,0,0,.06)}
+.cinfo blockquote{position:relative}
+/* 줄거리: 줄 공책 */
+.synop .txt{rotate:-.8deg;padding:30px 30px 30px 64px!important;line-height:34px!important;background-image:linear-gradient(90deg,transparent 46px,rgba(255,120,150,.45) 46px 47.5px,transparent 47.5px),repeating-linear-gradient(180deg,transparent 0 33px,rgba(110,160,230,.28) 33px 34px)!important;background-position:0 0,0 22px!important}
+.synop .txt p{margin:0 0 34px!important;line-height:34px}
+.synop .txt p:last-child{margin:0!important}
+/* 아카이브: 원고 색인 카드 */
+.entry{background-image:linear-gradient(90deg,transparent 220px,rgba(255,120,150,.35) 220px 221.5px,transparent 221.5px),repeating-linear-gradient(180deg,transparent 0 31px,rgba(110,160,230,.14) 31px 32px)!important;background-position:0 0,0 18px!important}
+@media(max-width:760px){.entry{background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(110,160,230,.14) 31px 32px)!important}}
+.entry:nth-child(odd){rotate:-.35deg}.entry:nth-child(even){rotate:.45deg}
+</style>
+<style>
+/* 비주얼 노벨 조작부: 무대 옆 TV 패널 */
+.stagewrap{position:relative;width:var(--sw);margin:0 auto}
+.vnside{position:absolute;left:calc(100% + 14px);top:0;bottom:0;width:120px;display:flex;flex-direction:column;gap:12px;padding:14px 12px;border-radius:22px;background:linear-gradient(160deg,#d8ccff,#b7a4ff 55%,#9e88f5);box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -5px 0 rgba(60,30,150,.2),0 20px 36px rgba(90,60,190,.28)}
+.vnside .lcd{border-radius:10px;padding:10px 10px 9px;background:#0d1a14;box-shadow:inset 0 0 0 3px #2b2656,inset 0 0 18px rgba(0,0,0,.8);font:700 11px/1.35 var(--en);letter-spacing:.08em;color:#7dffb0;text-shadow:0 0 6px rgba(125,255,176,.7)}
+.vnside .lcd b{display:block;font-size:20px;letter-spacing:.04em}
+.vnside .lcd span{display:block;opacity:.75;font-size:9.5px}
+.vnside .grill{height:26px;border-radius:8px;background:radial-gradient(circle,rgba(43,38,86,.45) 1.6px,transparent 2px) 0 0/8px 8px}
+.vnside .hud{position:static;display:flex;flex-direction:column;gap:8px;max-width:none}
+.vnside .hud button{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 10px;border-radius:9px;border:0;background:linear-gradient(180deg,#f8f5ff,#e2d9ff);color:#2b2656;font:600 12.5px/1 var(--sans);white-space:nowrap;letter-spacing:-.02em;text-align:left;box-shadow:0 3px 0 #8a76e6,0 5px 8px rgba(60,40,140,.25);transition:translate .1s,box-shadow .1s}
+.vnside .hud button i{font-style:normal;width:18px;text-align:center;font-size:11px;color:#6a5cff}
+.vnside .hud button:active{translate:0 3px;box-shadow:0 0 0 #8a76e6,0 2px 4px rgba(60,40,140,.25)}
+.vnside .hud button:hover{background:linear-gradient(180deg,#fff,#ece6ff)}
+.vnside .hud button[aria-pressed=true]{background:linear-gradient(180deg,#ffe3f1,#ffc1df);color:#2b2656}
+.vnside .hud button[aria-pressed]::after{content:'';margin-left:auto;width:7px;height:7px;border-radius:50%;background:#5c547f;box-shadow:inset 0 1px 1px rgba(0,0,0,.4)}
+.vnside .hud button[aria-pressed=true]::after{background:#ff4f9a;box-shadow:0 0 8px #ff4f9a}
+.vnside .brand{margin-top:auto;text-align:center;font:700 9px/1 var(--en);letter-spacing:.22em;color:#2b2656;opacity:.65}
+.vnside.idle .hud button:not([data-a=mute]):not([data-a=full]):not([data-a=log]){opacity:.45;pointer-events:none}
+.vnside.below{position:static;width:auto;margin-top:14px;flex-direction:row;flex-wrap:wrap;align-items:center}
+.vnside.below .hud{flex-direction:row;flex-wrap:wrap;flex:1}
+.vnside.below .grill,.vnside.below .brand{display:none}
+.vnside.below .lcd{min-width:110px}
+.stage:fullscreen .hud{position:absolute;top:10px;right:10px;flex-direction:row}
+</style>
+<style>
+/* 상단 바: macOS 느낌의 반투명 유리 */
+.top{background:rgba(255,255,255,.28)!important;backdrop-filter:blur(22px) saturate(180%)!important;-webkit-backdrop-filter:blur(22px) saturate(180%)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 30px rgba(90,70,180,.12)!important;padding-left:16px!important}
+.top nav a{font-weight:600;color:rgba(43,38,86,.88)}
+.top nav a:hover{background:rgba(255,255,255,.45)!important}
+.lights{display:flex;gap:7px;margin-right:6px}
+.lights i{width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+@media(max-width:620px){.lights{display:none}}
+</style>
+<header class="top"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><a class="mark" href="#top">최애돌<b>☆</b></a><nav aria-label="사이트"><a href="#chars">캐릭터</a><a href="#world">세계관·스토리</a><a href="#archive">아카이브</a><a href="#invite">초대장</a><a class="go" href="#play">플레이</a></nav></header>
 
 <section class="hero" id="top">
  <div class="sky" id="sky" aria-hidden="true"></div>
@@ -414,7 +470,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
  <div class="helmv"></div><div class="peekv"></div>
  <div class="fx" id="fx"></div>
  <div class="tb" id="tb"><div class="np" id="np"></div><div class="tx" id="tx" aria-live="polite"></div><span class="nx" aria-hidden="true">▾</span></div>
- <div class="hud"><button data-a="prev">이전</button><button data-a="auto" id="autoBtn" aria-pressed="false">자동</button><button data-a="mute" id="muteBtn" aria-pressed="false">소리 끄기</button><button data-a="log">대본</button><button data-a="full">전체 화면</button><button data-a="home">처음</button></div>
+ <div class="hud" id="hud"><button data-a="prev"><i>◀</i>이전</button><button data-a="auto" id="autoBtn" aria-pressed="false"><i>▶▶</i>자동</button><button data-a="mute" id="muteBtn" aria-pressed="false"><i>♪</i>소리 끄기</button><button data-a="log"><i>☰</i>대본</button><button data-a="full"><i>⛶</i>전체 화면</button><button data-a="home"><i>⏏</i>처음</button></div>
  <div class="card" id="card" hidden></div>
  <div class="cut" aria-hidden="true">𝄞</div>
  <div class="choice" id="choice" hidden></div>
@@ -985,6 +1041,22 @@ function markLog(scroll){
  const el=pb.querySelector(`.ln[data-p="${pIdx}"]`);if(el){el.classList.add('cur');if(scroll)el.scrollIntoView({block:'center'})}
 }
 
+/* ---------- 조작부를 무대 옆 TV 패널로 ---------- */
+{
+ const wrap=document.createElement('div');wrap.className='stagewrap';stage.before(wrap);wrap.appendChild(stage);
+ const side=document.createElement('aside');side.className='vnside';side.setAttribute('aria-label','비주얼 노벨 조작');
+ side.innerHTML='<div class="lcd" aria-live="off"><span id="lcdA">STANDBY</span><b id="lcdB">CH --</b><span id="lcdC">---- / ----</span></div><div class="grill" aria-hidden="true"></div>';
+ const hud=$('hud');side.appendChild(hud);side.insertAdjacentHTML('beforeend','<span class="brand">RELAY VN</span>');wrap.appendChild(side);
+ const fit=()=>{const room=(document.documentElement.clientWidth-stage.offsetWidth)/2;side.classList.toggle('below',room<150)};
+ addEventListener('resize',fit);new ResizeObserver(fit).observe(stage);fit();
+ document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===stage)stage.appendChild(hud);else side.insertBefore(hud,side.querySelector('.brand'))});
+ const tick=()=>{side.classList.toggle('idle',mode!=='play');
+  if(mode==='play'&&S&&S.pages){const c=MAIN&&S===MAIN?[...MAIN.chaps].reverse().find(c=>c.p<=cur):null;
+   $('lcdA').textContent=c?'NOW PLAYING':'PREVIEW';$('lcdB').textContent=c?'CH '+String(c.n).padStart(2,'0'):'CH SP';$('lcdC').textContent=String(cur+1).padStart(4,'0')+' / '+String(S.pages.length).padStart(4,'0')}
+  else{$('lcdA').textContent=mode==='end'?'THE END':'STANDBY';$('lcdB').textContent='CH --';$('lcdC').textContent=MAIN?'0000 / '+String(MAIN.pages.length).padStart(4,'0'):'---- / ----'}};
+ setInterval(tick,300);tick();
+}
+
 /* ---------- 입력 ---------- */
 document.addEventListener('pointerdown',()=>{if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})},{passive:true});
 stage.addEventListener('click',e=>{if(e.target.closest('.hud,.title,.endc,.choice'))return;next()});
@@ -1173,7 +1245,7 @@ function clipCinfo(){const c=$('cinfo');if(c&&!c.querySelector('.clip'))c.insert
  </svg>`;
  const put=(sel,svg,st,ex='')=>{const h=document.querySelector(sel);if(!h)return;const d=document.createElement('div');d.className='deco '+ex;d.setAttribute('aria-hidden','true');d.style.cssText=st;d.innerHTML=svg;h.prepend(d)};
  put('#play',MIC,'left:-1vw;bottom:2%;width:min(15vw,230px);--bg:#fbeefa','bob');
- put('#play',SPK,'right:1vw;bottom:10%;width:min(11vw,170px);--bg:#fbeefa');
+ put('#play',SPK,'right:1vw;bottom:-6%;width:min(11vw,170px);--bg:#fbeefa');
  put('#chars',AMP,'right:-3vw;bottom:-4%;width:min(26vw,380px);--bg:#eff3ff;--do:.68');
  put('#chars',PHONES,'right:1vw;top:24%;width:min(16vw,230px);--do:.68','bob');
 
