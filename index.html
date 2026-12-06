@@ -84,7 +84,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 .hero .tmp{position:absolute;right:16px;bottom:10px;z-index:4;font-size:13px;color:rgba(60,50,120,.7)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:128px}.hero-art{grid-column:1;grid-row:2;height:62svh;min-height:360px}.hero-art .h2{display:none}.hero-art .h1{left:50%;translate:-50% 0}.hero-copy{padding-bottom:0}}
 </style>
-<header class="top"><a class="mark" href="#top">최애돌<b>☆</b></a><nav aria-label="사이트"><a href="#chars">캐릭터</a><a href="#world">세계관·스토리</a><a href="#archive">아카이브</a><a class="go" href="#play">플레이</a></nav></header>
+<header class="top"><a class="mark" href="#top">최애돌<b>☆</b></a><nav aria-label="사이트"><a href="#invite">초대장</a><a href="#chars">캐릭터</a><a href="#world">세계관·스토리</a><a href="#archive">아카이브</a><a class="go" href="#play">플레이</a></nav></header>
 
 <section class="hero" id="top">
  <div class="sky" id="sky" aria-hidden="true"></div>
@@ -345,11 +345,64 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 .foot p{margin:0 0 6px}
 .foot a{color:#5b4bd8}
 </style>
+<style>
+.invite{position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#2c2a86,#0e1450 50%,#070b2e)}
+.invite::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 8% 20%,#fff,transparent),radial-gradient(1px 1px at 22% 76%,#fff,transparent),radial-gradient(1.5px 1.5px at 52% 10%,#fff,transparent),radial-gradient(1px 1px at 70% 84%,#fff,transparent),radial-gradient(1.5px 1.5px at 94% 30%,#fff,transparent);opacity:.6}
+.invite .sec-h::before{color:#fff;opacity:.14}
+.invite .sec-h::after{color:#c9b8ff}
+.invite .sec-h h2{background:linear-gradient(90deg,#c9b8ff,#ffb3da 55%,#9fdcff);-webkit-background-clip:text;background-clip:text}
+.invite .kick{background:rgba(255,255,255,.1);color:#e6dcff;border-color:rgba(255,255,255,.25)}
+.invg{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center}
+.invs{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#0b1040;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 80px rgba(0,0,0,.45);cursor:grab;touch-action:pan-y}
+.invs:active{cursor:grabbing}
+.invs canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.invs #invFallback{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.invload,.invhint{position:absolute;margin:0;left:50%;translate:-50% 0;font:600 12px/1 var(--en);letter-spacing:.2em;color:rgba(230,220,255,.7);pointer-events:none}
+.invload{top:50%;font:15px var(--sans);letter-spacing:0}
+.invhint{bottom:16px}
+.invspec{margin:0 0 22px;display:grid;gap:0;border-top:1px solid var(--line)}
+.invspec div{padding:12px 0;border-bottom:1px solid var(--line)}
+.invspec dt{font:600 10.5px/1 var(--en);letter-spacing:.22em;color:#b49cff;margin-bottom:7px}
+.invspec dd{margin:0;font:17px/1.4 var(--serif)}
+.invbtn{display:flex;flex-wrap:wrap;gap:10px}
+.invbtn .btn{min-height:48px;font-size:17px;padding:0 22px}
+.invbtn .btn.sec{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.25)}
+.invbtn .btn.sec[aria-pressed=false]{opacity:.6}
+@media(max-width:900px){.invg{grid-template-columns:minmax(0,1fr)}.invs{aspect-ratio:4/3.4}}
+</style>
+<section class="band invite dark" id="invite">
+ <div class="wrap">
+  <div class="sec-h" data-en="INVITATION" data-no="02"><span class="kick">초대장</span><h2>신인 쇼케이스 초대권</h2><p>마탑 공식 아이돌 사무소가 기사단 앞으로 보낸 바로 그 초대권. 끌어서 돌려 보고, 빛에 비춰 홀로그램을 확인해 보세요.</p></div>
+  <div class="invg">
+   <div class="invs" id="invStage">
+    <canvas id="invCv" aria-label="회전시킬 수 있는 홀로그램 초대권"></canvas>
+    <img id="invFallback" alt="쇼케이스 초대권" hidden>
+    <p class="invload" id="invLoad">초대권을 꺼내는 중…</p>
+    <p class="invhint" aria-hidden="true">드래그해서 돌리기</p>
+   </div>
+   <div class="invside">
+    <dl class="invspec">
+     <div><dt>ISSUER</dt><dd>마탑 공식 아이돌 사무소</dd></div>
+     <div><dt>EVENT</dt><dd>신인 쇼케이스</dd></div>
+     <div><dt>LINE-UP</dt><dd>등급 외 팀</dd></div>
+     <div><dt>TO</dt><dd>그 긴 이름의 기사단 귀하</dd></div>
+     <div><dt>NOTE</dt><dd>박수는 선택입니다.</dd></div>
+    </dl>
+    <div class="invbtn">
+     <button class="btn pri" id="invFlip">뒤집기</button>
+     <button class="btn sec" id="invSpin" aria-pressed="true">자동 회전</button>
+     <button class="btn sec" id="invSave">이미지로 저장</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="band chars" id="chars">
  <div class="bigname" id="bigname" aria-hidden="true">ELIA</div>
  <div class="cno" aria-hidden="true"><b id="cnoN">01</b><span>/ 08</span></div>
  <div class="wrap">
-  <div class="sec-h" data-en="CHARACTER" data-no="02"><span class="kick">캐릭터</span><h2>무대에 서는 사람들</h2><p>상편까지 등장하는 기사단과 마탑의 인물들입니다. 표정 버튼으로 스탠딩 일러스트를 바꿔 볼 수 있어요.</p></div>
+  <div class="sec-h" data-en="CHARACTER" data-no="03"><span class="kick">캐릭터</span><h2>무대에 서는 사람들</h2><p>상편까지 등장하는 기사단과 마탑의 인물들입니다. 표정 버튼으로 스탠딩 일러스트를 바꿔 볼 수 있어요.</p></div>
   <div class="cgrid">
    <ul class="ctabs" id="ctabs" role="tablist" aria-label="캐릭터"></ul>
    <div class="cstage" id="cstage"><div class="glow"></div></div>
@@ -359,7 +412,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 </section>
 
 <section class="band worldsec" id="world"><div class="wrap">
- <div class="sec-h st" data-en="WORLD" data-no="03"><span class="kick">세계관</span><h2>두 개의 빛 사이</h2><p>계곡을 사이에 두고 하늘의 별과 탑의 불이 마주 보고 있습니다.</p></div>
+ <div class="sec-h st" data-en="WORLD" data-no="04"><span class="kick">세계관</span><h2>두 개의 빛 사이</h2><p>계곡을 사이에 두고 하늘의 별과 탑의 불이 마주 보고 있습니다.</p></div>
  <div class="wcards">
   <article class="wcard"><img data-bg="대성당 대예배당-밤" alt=""><div><span class="wen">01 — THE KNIGHTS</span><h3>기사단</h3><p class="nm">〈신성하고 거룩하며 휘성으로 빛나는 위대한 존재의 아들들이 선택한 격조 높은 기사단〉</p><p>남쪽 하늘의 별 휘성을 위대한 존재의 눈길로 섬깁니다. 성가대는 베일 뒤에서 이름 없이 노래하고, 박수는 소음입니다.</p></div></article>
   <article class="wcard"><img data-bg="계곡 원경-밤" alt=""><div><span class="wen">02 — THE VALLEY</span><h3>계곡</h3><p>두 빛 사이의 계곡 바닥은 깜깜합니다. 15년 전 '회색 밤' 이후로 재만 남았습니다.</p></div></article>
@@ -373,7 +426,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 
 <div class="ribbons rv" aria-hidden="true"><div class="rb r1"><p></p></div></div>
 <section id="archive" class="band archive"><div class="wrap">
- <div class="sec-h" data-en="ARCHIVE" data-no="04"><span class="kick">릴레이 아카이브</span><h2>이어 쓴 이야기들</h2><p>투고된 순서대로 각 편의 한 대목과 원글 링크를 모았습니다.</p></div>
+ <div class="sec-h" data-en="ARCHIVE" data-no="05"><span class="kick">릴레이 아카이브</span><h2>이어 쓴 이야기들</h2><p>투고된 순서대로 각 편의 한 대목과 원글 링크를 모았습니다.</p></div>
  <ol class="entries" id="entries"></ol>
  <p class="note">다른 투고작은 제목·필명·원글 링크를 받는 대로 회차 순서에 맞춰 추가합니다.</p>
 </div></section>
@@ -474,7 +527,7 @@ const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ASSETS={"bg": {"견습성도의 개인실-밤": "b01", "계곡 원경-밤": "b02", "고아원(회상)": "b03", "광륜의 방 문 앞-밤": "b04", "광륜의 방 문 앞": "b05", "광륜의 방-밤": "b06", "대성당 대예배당-밤": "b07", "대성당 대예배당-휘성제(회상)": "b08", "대성당 무기고": "b09", "대성당 서쪽 회랑-해 질 녘": "b10", "대성당 성가대석(회상)": "b11", "대성당 종탑-자정": "b12", "대성당 지하 묘소": "b13", "대성당 회랑-밤": "b14", "마탑 32층 정례 회의실-낮": "b15", "마탑 32층 정례 회의실-밤": "b16", "마탑 32층 회의실 앞 복도": "b17", "마탑 계단-위층": "b18", "마탑 계단-지하": "b19", "마탑 관문 터미널": "b20", "마탑 관문 통관 창구": "b21", "순례의 문": "b22", "이단심문소": "b23", "지하 7층 등급 외 팀 연습실 앞": "b24", "칸토 시계탑 정류장-낮": "b25", "칸토 시장 광장-낮": "b26"}, "ch": {"과일 장수 아주머니-기본": "c01", "노엘-기본": "c02", "노엘-냉정": "c03", "노엘-옅은 미소": "c04", "대단장-격앙": "c05", "대단장-기본": "c06", "마탑주-밝음": "c07", "마탑주-희미": "c08", "문화교류국장-기본": "c09", "문화교류국장-미소": "c10", "문화교류국장-손뼉": "c11", "성가대장-엄함": "c12", "순례대 기사-기본1": "c13", "순례대 기사-기본2": "c14", "엘리아-갑옷-기본": "c15", "엘리아-갑옷-놀람": "c16", "엘리아-갑옷-눈물": "c17", "엘리아-갑옷-눈물2": "c18", "엘리아-갑옷-슬픔": "c19", "엘리아-투구": "c20", "엘리아-평상복-기본": "c21", "엘리아-평상복-긴장": "c22", "엘리아-평상복-놀람": "c23", "엘리아-평상복-미소": "c24", "엘리아-평상복-활짝": "c25", "원로-기본": "c26", "은빛 비둘기-기본": "c27", "정류장 마법사-기본": "c28", "제리-기본": "c29", "제리-기쁨": "c30", "제리-당황": "c31", "제리-서리-기본": "c32", "제리-열정": "c33", "창구 아저씨-갸웃": "c34", "창구 아저씨-걱정": "c35", "창구 아저씨-기본": "c36", "칸토 지원자-기본": "c37", "하엘-걱정": "c38", "하엘-기본": "c39", "하엘-쓸쓸": "c40"}, "cg": {"가짜 이력서": "g01", "기사단 서신": "g02", "두 개의 빛": "g03", "마탑 간부들": "g04", "멈춘 두 손": "g05", "발열석": "g06", "베일 너머 성가대": "g07", "보랏빛 눈동자": "g08", "쇼케이스 초대권": "g09", "어머니의 손1": "g10", "어머니의 손2": "g11", "초대권 조각": "g12", "하늘색 옷의 엘리아": "g13"}, "sfx": {"갑옷 철컥": "s01", "계단 뛰어 내려가기": "s02", "군중 함성": "s03", "군중의 박수": "s04", "기침": "s05", "날갯짓": "s06", "노크": "s07", "대성당 종소리": "s08", "도장 쾅": "s09", "두루마리 펴기": "s10", "마음속 종": "s11", "문 닫힘": "s12", "문 열림": "s13", "물결": "s14", "바람": "s15", "발 구르기": "s16", "발소리 다가옴": "s17", "발소리 멀어짐": "s18", "보잉1": "s19", "보잉2": "s20", "보잉3": "s21", "보잉4": "s22", "불타는": "s23", "빗자루": "s24", "서류 덮기": "s25", "심장 박동": "s26", "어색한 박수": "s27", "에너지": "s28", "엔진 쿵": "s29", "웅성거림": "s30", "의자 긁기": "s31", "의자 밀기": "s32", "자물쇠": "s33", "제각각 노래": "s34", "종 웅": "s35", "종이 넘기기": "s36", "종이 찢기": "s37", "창 열림": "s38", "창문 두드림": "s39", "촛불": "s40", "측정기 바늘": "s41", "탁자 쾅": "s42", "투구 끈 풀기": "s43", "투구 쓰기": "s44", "펜 내려놓기": "s45", "펜 사각": "s46", "횃불": "s47", "휘파람": "s48"}};
 const EXT={bg:'webp',ch:'webp',cg:'webp',sfx:'mp3'};
 const has=(k,n)=>!!(ASSETS[k]&&ASSETS[k][n]);
-const url=(k,n)=>'assets/'+k+'/'+ASSETS[k][n]+'.'+EXT[k];
+const url=(k,n)=>'assets/'+k+'/'+ASSETS[k][n]+'.'+EXT[k];window.assetUrl=url;
 const LOOPS=['바람','웅성거림','불타는','촛불','횃불','빗자루','물결'];
 const SPK2SP={elia:'엘리아',jerry:'제리',hael:'하엘',director:'문화교류국장',master:'마탑주',elder:'원로',noel:'노엘',gm:'대단장',choirm:'성가대장',pilgrim:'순례대 기사',fruit:'과일 장수 아주머니',cantor:'칸토 지원자',gatemage:'정류장 마법사',customs:'창구 아저씨'};
 const SCALE={'은빛 비둘기':.5};
@@ -894,5 +947,179 @@ window.claude?.hot?.snapshot?.(()=>({p:S===MAIN&&mode==='play'?pIdx:-1}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+/* ---------- 홀로그램 초대권 (three.js, PBR) ----------
+   앞면 그림: KV_ART가 있으면 키 비주얼 + 직접 그린 테두리, 없으면 '쇼케이스 초대권' 컷씬을 그대로 씀 */
+const KV_ART = null; // 키 비주얼이 나오면 예: 'assets/kv/keyvisual.webp'
+const stageEl = document.getElementById('invStage'), cv = document.getElementById('invCv'), loadEl = document.getElementById('invLoad');
+const CW = 2048, CH = Math.round(2048 / 1.44);
+
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+async function fontsReady(){try{await Promise.all(["400 60px Jua","700 40px 'Gowun Batang'","600 30px Unbounded","900 80px Unbounded"].map(f=>document.fonts.load(f)))}catch(e){}}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function star(g,x,y,R,r,n=4){g.beginPath();for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,d=i%2?r:R;g.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}g.closePath()}
+function spaced(g,t,x,y,sp){g.letterSpacing=sp+'px';g.fillText(t,x,y);g.letterSpacing='0px'}
+const rnd=(()=>{let s=41;return()=>(s=s*16807%2147483647)/2147483647})();
+
+/* 앞면: 색 / 재질(R=무지개박, G=거칠기, B=금속) */
+async function front(){
+ const c=document.createElement('canvas');c.width=CW;c.height=CH;const g=c.getContext('2d');
+ const m=document.createElement('canvas');m.width=CW;m.height=CH;const q=m.getContext('2d');
+ q.fillStyle='rgb(40,120,0)';q.fillRect(0,0,CW,CH);           // 기본: 반광택 종이
+ const s=CW/1440;
+ if(KV_ART){
+  const im=await loadImg(KV_ART);const k=Math.max(CW/im.width,CH/im.height);g.drawImage(im,(CW-im.width*k)/2,(CH-im.height*k)/2,im.width*k,im.height*k);
+  const gr=g.createLinearGradient(0,0,CW,CH);['#cfe8ff','#ffd6f0','#e6dcff','#d6fff2','#fff1c4'].forEach((col,i,a)=>gr.addColorStop(i/(a.length-1),col));
+  g.lineWidth=46*s;g.strokeStyle=gr;rr(g,23*s,23*s,CW-46*s,CH-46*s,40*s);g.stroke();
+  g.lineWidth=3*s;g.strokeStyle='#fff';rr(g,52*s,52*s,CW-104*s,CH-104*s,20*s);g.stroke();
+  g.fillStyle='rgba(255,255,255,.82)';rr(g,88*s,295*s,340*s,395*s,10*s);g.fill();
+ }else{
+  const im=await loadImg(window.assetUrl('cg','쇼케이스 초대권'));g.drawImage(im,0,0,CW,CH);
+ }
+ // 테두리 박 (재질)
+ q.lineWidth=60*s;q.strokeStyle='rgb(255,30,255)';rr(q,30*s,30*s,CW-60*s,CH-60*s,36*s);q.stroke();
+ q.lineWidth=6*s;rr(q,56*s,56*s,CW-112*s,CH-112*s,16*s);q.stroke();
+ q.lineWidth=5*s;rr(q,84*s,292*s,348*s,401*s,6*s);q.stroke();
+ // 별 박
+ for(let i=0;i<70;i++){const x=rnd()*CW,y=rnd()*CH,R=(6+rnd()*22)*s;star(q,x,y,R,R*.3);q.fillStyle='rgb(255,20,255)';q.fill()}
+ // 글자 상자
+ const bx=88*s,by=295*s,bw=340*s,cx=bx+bw/2;
+ g.textAlign='center';g.textBaseline='alphabetic';
+ g.fillStyle='#7a63e0';g.font=`600 ${15*s}px Unbounded, sans-serif`;spaced(g,'INVITATION',cx,by+48*s,6*s);
+ g.fillStyle='#3b3278';g.font=`400 ${23*s}px Jua, sans-serif`;g.fillText('마탑 공식 아이돌 사무소',cx,by+100*s);
+ g.font=`400 ${44*s}px Jua, sans-serif`;g.fillStyle='#5b4bd8';g.fillText('신인 쇼케이스',cx,by+158*s);
+ star(g,cx,by+192*s,11*s,3.5*s);g.fillStyle='#ffb84a';g.fill();
+ g.strokeStyle='rgba(91,75,216,.35)';g.lineWidth=1.5*s;g.beginPath();g.moveTo(bx+34*s,by+192*s);g.lineTo(cx-22*s,by+192*s);g.moveTo(cx+22*s,by+192*s);g.lineTo(bx+bw-34*s,by+192*s);g.stroke();
+ g.fillStyle='#3b3278';g.font=`700 ${21*s}px 'Gowun Batang', serif`;g.fillText('출연 — 등급 외 팀',cx,by+238*s);
+ g.font=`400 ${17*s}px 'Gowun Batang', serif`;g.fillStyle='#6b6894';g.fillText('그 긴 이름의 기사단 귀하',cx,by+280*s);g.fillText('박수는 선택입니다.',cx,by+308*s);
+ g.fillStyle='#9a8ad8';g.font=`600 ${12*s}px Unbounded, sans-serif`;spaced(g,'No. 0041  ·  B7F',cx,by+362*s,3*s);
+ // 글자도 살짝 박 처리
+ q.fillStyle='rgb(160,60,140)';q.textAlign='center';q.font=`400 ${44*s}px Jua, sans-serif`;q.fillText('신인 쇼케이스',cx,by+158*s);
+ return [c,m];
+}
+/* 뒷면 */
+async function back(){
+ const c=document.createElement('canvas');c.width=CW;c.height=CH;const g=c.getContext('2d');
+ const m=document.createElement('canvas');m.width=CW;m.height=CH;const q=m.getContext('2d');
+ const s=CW/1440;
+ const gr=g.createLinearGradient(0,0,CW,CH);gr.addColorStop(0,'#2b2656');gr.addColorStop(.55,'#4b3fb0');gr.addColorStop(1,'#a76ad8');g.fillStyle=gr;g.fillRect(0,0,CW,CH);
+ // 방사형 빛줄기
+ g.save();g.translate(CW/2,CH*.46);for(let i=0;i<36;i++){g.rotate(Math.PI/18);g.fillStyle=i%2?'rgba(255,255,255,.035)':'rgba(255,255,255,.0)';g.beginPath();g.moveTo(0,0);g.lineTo(CW,-60*s);g.lineTo(CW,60*s);g.fill()}g.restore();
+ q.fillStyle='rgb(120,70,200)';q.fillRect(0,0,CW,CH);           // 뒷면 전체가 은은한 박
+ // 큰 별
+ star(g,CW/2,CH*.4,190*s,62*s,8);g.fillStyle='rgba(255,255,255,.12)';g.fill();
+ star(q,CW/2,CH*.4,190*s,62*s,8);q.fillStyle='rgb(255,20,255)';q.fill();
+ g.textAlign='center';
+ g.fillStyle='#fff';g.font=`400 ${150*s}px Jua, sans-serif`;g.shadowColor='rgba(255,126,189,.9)';g.shadowOffsetY=8*s;g.fillText('최애돌',CW/2-40*s,CH*.47);g.shadowColor='transparent';
+ g.fillStyle='#ffd76b';g.font=`400 ${120*s}px Jua, sans-serif`;g.fillText('☆',CW/2+230*s,CH*.45);
+ g.fillStyle='rgba(255,255,255,.85)';g.font=`600 ${22*s}px Unbounded, sans-serif`;spaced(g,'MULTIVERSE IDOL SHOWCASE',CW/2,CH*.6,10*s);
+ g.font=`400 ${20*s}px 'Gowun Batang', serif`;g.fillStyle='rgba(255,255,255,.7)';g.fillText('본 초대권 한 장으로 한 분이 입장하실 수 있습니다 · 마탑 지하 7층',CW/2,CH*.67);
+ // 바코드
+ let x=CW/2-260*s;const y=CH*.76;while(x<CW/2+260*s){const w=(1+Math.floor(rnd()*4))*3*s;g.fillStyle='rgba(255,255,255,.85)';g.fillRect(x,y,w,70*s);x+=w+(1+Math.floor(rnd()*3))*3*s}
+ g.font=`600 ${14*s}px Unbounded, sans-serif`;spaced(g,'ARK-SHOWCASE  0041  B7F-RANKOUT',CW/2,y+100*s,4*s);
+ // 테두리
+ g.lineWidth=4*s;g.strokeStyle='rgba(255,255,255,.55)';rr(g,50*s,50*s,CW-100*s,CH-100*s,20*s);g.stroke();
+ q.lineWidth=60*s;q.strokeStyle='rgb(255,30,255)';rr(q,30*s,30*s,CW-60*s,CH-60*s,36*s);q.stroke();
+ for(let i=0;i<90;i++){const xx=rnd()*CW,yy=rnd()*CH,R=(5+rnd()*18)*s;star(q,xx,yy,R,R*.3);q.fillStyle='rgb(255,20,255)';q.fill()}
+ return [c,m];
+}
+
+let started=false;
+async function start(){
+ if(started)return;started=true;
+ let THREE,OrbitControls,RoomEnvironment,EffectComposer,RenderPass,UnrealBloomPass,OutputPass;
+ try{
+  THREE=await import('three');
+  ({OrbitControls}=await import('three/addons/controls/OrbitControls.js'));
+  ({RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js'));
+  ({EffectComposer}=await import('three/addons/postprocessing/EffectComposer.js'));
+  ({RenderPass}=await import('three/addons/postprocessing/RenderPass.js'));
+  ({UnrealBloomPass}=await import('three/addons/postprocessing/UnrealBloomPass.js'));
+  ({OutputPass}=await import('three/addons/postprocessing/OutputPass.js'));
+ }catch(e){return fallback()}
+ await fontsReady();
+ let F,B;try{[F,B]=await Promise.all([front(),back()])}catch(e){return fallback()}
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true})}catch(e){return fallback()}
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ const scene=new THREE.Scene();scene.background=new THREE.Color('#0b1040');
+ const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.9;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,4.2);
+
+ const W=1.44,H=1,T=.014,Rr=.055,ani=renderer.capabilities.getMaxAnisotropy();
+ const tex=(cnv,color)=>{const t=new THREE.CanvasTexture(cnv);if(color)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ani;return t};
+ const shape=new THREE.Shape();{const x=-W/2,y=-H/2;shape.moveTo(x+Rr,y);shape.lineTo(x+W-Rr,y);shape.quadraticCurveTo(x+W,y,x+W,y+Rr);shape.lineTo(x+W,y+H-Rr);shape.quadraticCurveTo(x+W,y+H,x+W-Rr,y+H);shape.lineTo(x+Rr,y+H);shape.quadraticCurveTo(x,y+H,x,y+H-Rr);shape.lineTo(x,y+Rr);shape.quadraticCurveTo(x,y,x+Rr,y)}
+ const face=()=>{const g=new THREE.ShapeGeometry(shape,24);const p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+W/2)/W,(p.getY(i)+H/2)/H);return g};
+ const card=new THREE.Group();scene.add(card);
+ const edge=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:T,bevelEnabled:false,curveSegments:24}),new THREE.MeshPhysicalMaterial({color:'#f1ecff',metalness:1,roughness:.18,iridescence:1,iridescenceIOR:1.6,iridescenceThicknessRange:[200,900]}));
+ edge.position.z=-T/2;card.add(edge);
+ const mkFace=([c,m],sign)=>{
+  const map=tex(c,true),pbr=tex(m,false);
+  const mat=new THREE.MeshPhysicalMaterial({map,roughness:1,metalness:1,roughnessMap:pbr,metalnessMap:pbr,iridescence:1,iridescenceMap:pbr,iridescenceIOR:1.45,iridescenceThicknessRange:[120,780],clearcoat:1,clearcoatRoughness:.06,specularIntensity:1});
+  const mesh=new THREE.Mesh(face(),mat);mesh.position.z=sign*(T/2+.0004);if(sign<0)mesh.rotation.y=Math.PI;card.add(mesh);
+  // 홀로그램 박: 보는 각도에 따라 무지개가 흐르는 덧층
+  const holo=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+   uniforms:{uMask:{value:pbr},uTime:{value:0},uPtr:{value:new THREE.Vector2()}},
+   vertexShader:`varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`,
+   fragmentShader:`uniform sampler2D uMask;uniform float uTime;uniform vec2 uPtr;varying vec2 vUv;varying vec3 vN;varying vec3 vV;
+    void main(){vec3 V=normalize(vV);vec3 N=normalize(vN);float ndv=clamp(dot(N,V),0.,1.);
+     float fres=pow(1.-ndv,2.);
+     vec3 R=reflect(-V,N);
+     float h=vUv.x*.9+vUv.y*.6+R.x*1.6+R.y*1.1+uPtr.x*.4+uTime*.03;
+     vec3 rb=.5+.5*cos(6.2831*(h+vec3(0.,.33,.67)));
+     float grat=.55+.45*sin((vUv.x*1.44+vUv.y)*420.+R.x*30.);
+     float m=texture2D(uMask,vUv).r;
+     float sweep=pow(max(0.,1.-abs(fract(vUv.x*.7-vUv.y*.4+R.x*.9+uTime*.05)-.5)*2.),6.);
+     float a=(m*.6+.07)*grat*(.35+fres*1.4)+m*sweep*.9;
+     gl_FragColor=vec4(rb*a,1.);}`});
+  const hm=new THREE.Mesh(face(),holo);hm.position.z=sign*(T/2+.0012);if(sign<0)hm.rotation.y=Math.PI;card.add(hm);
+  return holo;
+ };
+ const holos=[mkFace(F,1),mkFace(B,-1)];
+ // 움직이는 조명 (반사 하이라이트가 표면을 훑음)
+ const key=new THREE.PointLight('#ffffff',9,0,2);scene.add(key);
+ const rimA=new THREE.PointLight('#ff8ec7',6,0,2);rimA.position.set(-2.2,1.4,1.2);scene.add(rimA);
+ const rimB=new THREE.PointLight('#7fd3ff',6,0,2);rimB.position.set(2.2,-1.2,1.4);scene.add(rimB);
+ scene.add(new THREE.AmbientLight('#8a80ff',.25));
+ // 떠다니는 별가루
+ const sc=document.createElement('canvas');sc.width=sc.height=64;{const g=sc.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,240,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);star(g,32,32,30,4);g.fillStyle='#fff';g.fill()}
+ const N=260,pos=new Float32Array(N*3),ph=new Float32Array(N);for(let i=0;i<N;i++){pos[i*3]=(rnd()-.5)*6;pos[i*3+1]=(rnd()-.5)*4;pos[i*3+2]=(rnd()-.5)*3-.6;ph[i]=rnd()*6.28}
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const dust=new THREE.Points(pg,new THREE.PointsMaterial({map:new THREE.CanvasTexture(sc),size:.06,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:'#e9ddff'}));scene.add(dust);
+
+ const ctl=new OrbitControls(cam,cv);ctl.enablePan=false;ctl.enableZoom=false;ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.rotateSpeed=.8;ctl.autoRotate=true;ctl.autoRotateSpeed=1.6;
+ const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,cam));
+ const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.55,.5,.82);composer.addPass(bloom);composer.addPass(new OutputPass());
+ const size=()=>{const w=stageEl.clientWidth,h=stageEl.clientHeight;renderer.setSize(w,h,false);composer.setSize(w,h);cam.aspect=w/h;cam.position.setLength(w/h<1.3?5.4:4.2);cam.updateProjectionMatrix()};
+ new ResizeObserver(size).observe(stageEl);size();
+ const ptr=new THREE.Vector2();stageEl.addEventListener('pointermove',e=>{const r=stageEl.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1)});
+ let flipT=0,flipTo=0;
+ document.getElementById('invFlip').onclick=()=>{flipTo+=Math.PI};
+ const spinB=document.getElementById('invSpin');spinB.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;spinB.setAttribute('aria-pressed',String(ctl.autoRotate))};
+ document.getElementById('invSave').onclick=()=>{composer.render();const a=document.createElement('a');a.download='chaeaedol-invitation.png';a.href=cv.toDataURL('image/png');a.click()};
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(calm){ctl.autoRotate=false;spinB.setAttribute('aria-pressed','false')}
+ let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(stageEl);
+ loadEl.hidden=true;
+ const clock=new THREE.Clock();
+ renderer.setAnimationLoop(()=>{
+  if(!vis)return;
+  const t=clock.getElapsedTime();
+  flipT+=(flipTo-flipT)*.08;
+  card.rotation.y=flipT+(calm?0:Math.sin(t*.6)*.05);card.rotation.x=calm?0:Math.sin(t*.8)*.04;card.position.y=calm?0:Math.sin(t*1.1)*.03;
+  key.position.set(Math.cos(t*.7)*2.4+ptr.x*1.5,Math.sin(t*.9)*1.4+ptr.y*1.2,2.2);
+  for(const h of holos){h.uniforms.uTime.value=t;h.uniforms.uPtr.value.copy(ptr)}
+  dust.rotation.y=t*.02;const a=pg.attributes.position.array;for(let i=0;i<N;i++){a[i*3+1]+=.0012+Math.sin(t+ph[i])*.0006;if(a[i*3+1]>2)a[i*3+1]=-2}pg.attributes.position.needsUpdate=true;
+  ctl.update();composer.render();
+ });
+}
+function fallback(){
+ loadEl.hidden=true;cv.hidden=true;const im=document.getElementById('invFallback');im.src=window.assetUrl('cg','쇼케이스 초대권');im.hidden=false;
+ for(const id of ['invFlip','invSpin','invSave'])document.getElementById(id).hidden=true;
+}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();start()}},{rootMargin:'400px'}).observe(stageEl);
+</script>
+
 </body>
 </html>
