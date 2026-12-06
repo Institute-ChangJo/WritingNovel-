@@ -84,6 +84,30 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 .hero .tmp{position:absolute;right:16px;bottom:10px;z-index:4;font-size:13px;color:rgba(60,50,120,.7)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:128px}.hero-art{grid-column:1;grid-row:2;height:62svh;min-height:360px}.hero-art .h2{display:none}.hero-art .h1{left:50%;translate:-50% 0}.hero-copy{padding-bottom:0}}
 </style>
+<style>
+/* 첫 화면 에피소드 넘기기 */
+.hslide{display:flex;flex-direction:column;align-items:flex-start;gap:18px;transition:opacity .35s,translate .35s}
+.hslide.out{opacity:0;translate:-18px 0}
+.epno{font:600 12px/1 var(--en);letter-spacing:.22em;color:#fff;background:linear-gradient(90deg,#8f7bff,#ff8ec7);padding:7px 12px;border-radius:999px}
+.hero-art{transition:opacity .45s,translate .45s}
+.hero-art.out{opacity:0;translate:40px 0}
+.hero-soon{position:absolute;z-index:3;right:14%;bottom:20%;display:flex;flex-direction:column;align-items:center;gap:12px;animation:cin .5s ease both}
+.hero-soon b{font:900 clamp(180px,24vw,340px)/.9 var(--en);color:transparent;background:repeating-linear-gradient(180deg,#8f7bff 0 .03em,transparent .03em .065em);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 18px rgba(255,255,255,.9))}
+.hero-soon span{font:800 13px/1 var(--en);letter-spacing:.32em;color:#6a5cff;background:#fff;padding:8px 14px;border-radius:999px}
+.epnav{position:absolute;z-index:6;right:max(2vw,10px);top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.epcount{font:600 11px/1 var(--en);letter-spacing:.18em;color:#5b4bd8}
+.epnext{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);backdrop-filter:blur(10px);color:#6a5cff;cursor:pointer;display:grid;place-items:center;position:relative;box-shadow:0 10px 30px rgba(110,90,200,.25);transition:translate .2s,background .2s}
+.epnext svg{width:26px;height:26px}
+.epnext i{position:absolute;top:calc(100% + 8px);font:600 10px/1 var(--en);font-style:normal;letter-spacing:.2em;white-space:nowrap;color:#5b4bd8}
+.epnext:hover{translate:4px 0;background:#fff}
+.epnext::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(143,123,255,.45);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{scale:.9;opacity:1}to{scale:1.35;opacity:0}}
+/* 머리 쓰다듬기 */
+.hero-art canvas.h1{position:absolute;bottom:0;height:100%;width:auto;filter:drop-shadow(0 18px 30px rgba(90,70,170,.3));touch-action:pan-y}
+.pat{position:absolute;z-index:5;pointer-events:none;font-size:20px;color:#ff7ebd;animation:patup 1s ease-out forwards;text-shadow:0 0 8px #fff}
+@keyframes patup{to{translate:var(--dx) -70px;opacity:0;scale:1.4}}
+@media(max-width:860px){.epnav{top:auto;bottom:22%;translate:none}.hero-soon{right:50%;translate:50% 0;bottom:12%}}
+</style>
 <header class="top"><a class="mark" href="#top">최애돌<b>☆</b></a><nav aria-label="사이트"><a href="#chars">캐릭터</a><a href="#world">세계관·스토리</a><a href="#archive">아카이브</a><a href="#invite">초대장</a><a class="go" href="#play">플레이</a></nav></header>
 
 <section class="hero" id="top">
@@ -96,12 +120,16 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
   <span class="hen" aria-hidden="true">CHAEAEDOL☆ RELAY NOVEL / VISUAL NOVEL EDITION</span>
   <span class="kick">다차원 아이돌 섭외 릴레이 소설</span>
   <h1 class="logo">최애돌<span>☆</span></h1>
-  <div class="ep">신성하고 거룩하며 격조 높은 잠입작전</div>
-  <p>노래를 금지당한 견습성도 엘리아가 가명 '리아'로 마탑의 아이돌 팀에 잠입한다. 웹 커뮤니티 릴레이 소설을 비주얼 노벨로 다시 엮었습니다.</p>
-  <div class="cta"><a class="btn pri" href="#play">상편 플레이</a><a class="btn sec" href="#chars">캐릭터 보기</a></div>
+  <div class="hslide" id="hslide" aria-live="polite">
+   <span class="epno" id="hEpNo">EP.01 · 엘리아 편</span>
+   <div class="ep" id="hEp">신성하고 거룩하며 격조 높은 잠입작전</div>
+   <p id="hDesc">노래를 금지당한 견습성도 엘리아가 가명 '리아'로 마탑의 아이돌 팀에 잠입한다. 웹 커뮤니티 릴레이 소설을 비주얼 노벨로 다시 엮었습니다.</p>
+   <div class="cta" id="hCta"><a class="btn pri" href="#play">상편 플레이</a><a class="btn sec" href="#chars">캐릭터 보기</a></div>
+  </div>
  </div>
  <div class="hero-art" id="heroArt"><div class="halo"></div></div>
- <dl class="hdata" aria-label="공개 정보"><div><dt>EPISODE</dt><dd>엘리아 편</dd></div><div><dt>CHAPTER</dt><dd>1–7 상편</dd></div><div><dt>CODENAME</dt><dd>리아</dd></div><div><dt>FLOOR</dt><dd>B7 등급 외</dd></div></dl>
+ <div class="hero-soon" id="heroSoon" hidden aria-hidden="true"><b>?</b><span>NEXT STAGE</span></div>
+ <div class="epnav"><span class="epcount" id="epCount">01 / 02</span><button class="epnext" id="epNext" aria-label="다음 에피소드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><i>NEXT EP</i></button></div>
  <span class="tmp">키 비주얼 준비 중 · 임시 화면</span>
 </section>
 <div class="ribbons" aria-hidden="true"><div class="rb r1"><p></p></div><div class="rb r2"><p></p></div></div>
@@ -899,6 +927,49 @@ $('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-
  for(const im of document.querySelectorAll('img[data-bg]'))if(has('bg',im.dataset.bg))im.src=url('bg',im.dataset.bg);
 }
 
+
+/* ---------- 첫 화면: 에피소드 넘기기 · 머리 쓰다듬기 ---------- */
+{
+ const EPS=[
+  {no:'EP.01 · 엘리아 편',ep:'신성하고 거룩하며 격조 높은 잠입작전',desc:"노래를 금지당한 견습성도 엘리아가 가명 '리아'로 마탑의 아이돌 팀에 잠입한다. 웹 커뮤니티 릴레이 소설을 비주얼 노벨로 다시 엮었습니다.",cta:'<a class="btn pri" href="#play">상편 플레이</a><a class="btn sec" href="#chars">캐릭터 보기</a>',art:1},
+  ...RELAY.slice(1).map((r,k)=>({no:'EP.'+String(k+2).padStart(2,'0')+' · '+r.no,ep:r.title||'제목 확인 중',desc:r.ex||'릴레이의 다음 무대. 원글에서 먼저 만나 보세요.',cta:r.url?`<a class="btn pri" href="${esc(r.url)}" target="_blank" rel="noopener">원글 보기</a><a class="btn sec" href="#archive">아카이브</a>`:'<a class="btn sec" href="#archive">아카이브</a>',art:0}))
+ ];
+ let ei=0;const sl=$('hslide'),art=$('heroArt'),soon=$('heroSoon');
+ const showEp=i=>{ei=(i+EPS.length)%EPS.length;const e=EPS[ei];sl.classList.add('out');art.classList.toggle('out',!e.art);
+  setTimeout(()=>{$('hEpNo').textContent=e.no;$('hEp').textContent=e.ep;$('hDesc').textContent=e.desc;$('hCta').innerHTML=e.cta;sl.classList.remove('out');soon.hidden=!!e.art;$('epCount').textContent=String(ei+1).padStart(2,'0')+' / '+String(EPS.length).padStart(2,'0')},300)};
+ $('epNext').onclick=()=>showEp(ei+1);
+ $('epCount').textContent='01 / '+String(EPS.length).padStart(2,'0');
+
+ // 엘리아 스탠딩 → 캔버스로 바꿔 머리 부분을 쓰다듬을 수 있게
+ const img=art.querySelector('img.h1');
+ if(img){const go=()=>{
+  const cv=document.createElement('canvas');cv.className='h1';cv.style.aspectRatio=img.naturalWidth+'/'+img.naturalHeight;cv.setAttribute('aria-label','엘리아');img.replaceWith(cv);
+  const g=cv.getContext('2d'),IW=img.naturalWidth,IH=img.naturalHeight;
+  const HEAD=.34,TOP=.03,X0=.3,X1=.72;      // 머리 영역 (이미지 비율)
+  let W=0,H=0,dpr=1,disp=0,vel=0,press=0,pv=0,raf=0,last=null;
+  const fit=()=>{dpr=Math.min(devicePixelRatio,2);const r=cv.getBoundingClientRect();W=Math.round(r.width*dpr);H=Math.round(r.height*dpr);cv.width=W;cv.height=H;draw()};
+  function draw(){
+   g.clearRect(0,0,W,H);const k=W/IW,hb=HEAD*H,body=Math.ceil(hb);
+   g.drawImage(img,0,HEAD*IH,IW,IH-HEAD*IH,0,body,W,H-body);
+   const step=Math.max(2,Math.round(3*dpr));
+   for(let y=0;y<body;y+=step){
+    const t=y/hb,w=Math.pow(1-t,1.6);                    // 위로 갈수록 크게 흔들림
+    const sy=(y-press*w*hb*.06)/k, sh=step/k;            // 눌림
+    g.drawImage(img,0,Math.max(0,sy),IW,sh+.5,disp*w*dpr,y,W,step+.6);
+   }
+  }
+  const loop=()=>{vel+=(-disp)*.12;vel*=.82;disp+=vel;pv+=(-press)*.15;pv*=.8;press+=pv;draw();
+   if(Math.abs(disp)>.05||Math.abs(vel)>.05||Math.abs(press)>.01||Math.abs(pv)>.01)raf=requestAnimationFrame(loop);else{disp=vel=press=pv=0;draw();raf=0}};
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   const inHead=y>TOP&&y<HEAD*.85&&x>X0&&x<X1;
+   if(inHead&&last){const dx=e.clientX-last.x;vel+=Math.max(-6,Math.min(6,dx*.35));pv+=.05;kick();
+    if(Math.random()<.18){const p=document.createElement('span');p.className='pat';p.textContent=Math.random()<.5?'♥':'✦';const ar=art.getBoundingClientRect();p.style.left=(e.clientX-ar.left)+'px';p.style.top=(e.clientY-ar.top-10)+'px';p.style.setProperty('--dx',(Math.random()*40-20)+'px');art.appendChild(p);setTimeout(()=>p.remove(),1000)}}
+   cv.style.cursor=inHead?'grab':'';last={x:e.clientX,y:e.clientY}});
+  cv.addEventListener('pointerleave',()=>{last=null});
+  new ResizeObserver(fit).observe(cv);fit();
+ };img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true})}
+}
 /* ---------- 타이포 연출: 리본 글자, 스크롤·마우스 깊이 ---------- */
 {
  const T='CHAEAEDOL☆  MULTIVERSE IDOL RELAY  ★  신성하고 거룩하며 격조 높은 잠입작전  ★  ELIA → RIA  ★  B7F RANK-OUT TEAM  ★  STAGE IS OPEN  ★  ';
