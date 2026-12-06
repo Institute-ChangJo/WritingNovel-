@@ -1099,7 +1099,10 @@ async function start(){
  let flipT=0,flipTo=0;
  document.getElementById('invFlip').onclick=()=>{flipTo+=Math.PI};
  const spinB=document.getElementById('invSpin');spinB.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;spinB.setAttribute('aria-pressed',String(ctl.autoRotate))};
- document.getElementById('invSave').onclick=()=>{composer.render();const a=document.createElement('a');a.download='chaeaedol-invitation.png';a.href=cv.toDataURL('image/png');a.click()};
+ const dlP=window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+ document.getElementById('invSave').onclick=async()=>{composer.render();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const dl=await dlP;
+  if(dl){try{await dl.save({filename:'chaeaedol-invitation.png',data:blob})}catch(e){}return}
+  const a=document.createElement('a');a.download='chaeaedol-invitation.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(calm){ctl.autoRotate=false;spinB.setAttribute('aria-pressed','false')}
  let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(stageEl);
  loadEl.hidden=true;
