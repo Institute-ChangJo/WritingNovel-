@@ -6,16 +6,17 @@
 <title>최애돌☆ 릴레이 아카이브</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Music&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Noto+Music&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* VOICE occasion — 팬 전시관. 고요하고 빛나는 밤, 장난기는 대사 속에만
    IDEA 성가집 악보 × 쇼케이스 무대: 도돌이표가 장을 가르고, 대사창 위에는 오선
-   PICTURE 비주얼 노벨 무대 자체. 첫 화면은 계곡을 사이에 둔 휘성과 '저 불'
+   PICTURE 비주얼 노벨 무대 자체. 첫 화면은 계곡 원경의 휘성과 마탑
    COLOUR 군청 밤 #0c1650 고정, 베일 흰색, 응원봉 하늘색 #8fd3ff, 발열석 주황은 제리에게만
-   TYPE Gowun Batang(제목·본문) + Pretendard(UI), 도돌이표는 Noto Music
-   LAYOUT 제목 한 줄 → 무대 전폭 → 장 목록 → 세계관 세 단(기사단·계곡·마탑) → 아카이브 / 폰은 무대 4:5 */
-:root{color-scheme:dark;--bg:#0c1650;--deep:#070d33;--ink:#eef1fb;--mute:#aeb8dc;--sky:#8fd3ff;--ember:#ff8a4c;--line:rgba(238,241,251,.16);--serif:'Gowun Batang',serif;--sans:'Pretendard Variable',Pretendard,system-ui,sans-serif;--music:'Noto Music','Segoe UI Symbol',serif;--sw:min(100%,calc(70svh*16/9))}
+   TYPE Gowun Batang(제목·본문) + Pretendard(UI), 도돌이표는 Noto Music, 손글씨는 Nanum Pen Script
+   LAYOUT 제목 한 줄 → 무대 전폭 → 장 목록 → 세계관 세 단 → 아카이브 / 세로 폰은 무대 4:5 */
+:root{color-scheme:dark;--bg:#0c1650;--deep:#070d33;--ink:#eef1fb;--mute:#aeb8dc;--sky:#8fd3ff;--ember:#ff8a4c;--line:rgba(238,241,251,.16);--serif:'Gowun Batang',serif;--sans:'Pretendard Variable',Pretendard,system-ui,sans-serif;--music:'Noto Music','Segoe UI Symbol',serif;--pen:'Nanum Pen Script',cursive;--sw:min(100%,calc(72svh*16/9))}
+@media (orientation:landscape) and (max-height:520px){:root{--sw:min(100%,calc(100svh*16/9))}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:64px;background:var(--bg)}
@@ -34,9 +35,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;letter-spacing
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="gS"><stop offset="0" stop-color="#fff7dc" stop-opacity=".95"/><stop offset=".22" stop-color="#fff1c4" stop-opacity=".35"/><stop offset="1" stop-color="#fff1c4" stop-opacity="0"/></radialGradient>
 <radialGradient id="gC"><stop offset="0" stop-color="#d4f3ff" stop-opacity=".95"/><stop offset=".28" stop-color="#6fc6ff" stop-opacity=".42"/><stop offset="1" stop-color="#6fc6ff" stop-opacity="0"/></radialGradient>
-<radialGradient id="gW"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a50" stop-opacity="0"/></radialGradient>
-<radialGradient id="gF"><stop offset=".5" stop-color="#e8f6ff" stop-opacity="0"/><stop offset="1" stop-color="#e8f6ff" stop-opacity=".55"/></radialGradient>
-<linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d0" stop-opacity=".4"/><stop offset="1" stop-color="#fff4d0" stop-opacity="0"/></linearGradient>
 </defs></svg>
 
 <style>
@@ -48,8 +46,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;letter-spacing
 .intro{padding-top:clamp(20px,3vw,36px);padding-bottom:18px}
 .intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 56px;align-items:end;max-width:var(--sw)}
 .intro h1{font-size:clamp(32px,4.2vw,46px)}
-@media(max-width:480px){.top nav a{padding:10px 8px;font-size:14px}.mark{font-size:17px}}
 .intro p{margin:0;color:var(--mute);max-width:62ch}
+@media(max-width:480px){.top nav a{padding:10px 8px;font-size:14px}.mark{font-size:17px}}
 @media(max-width:760px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="top"><a class="mark" href="#play">최애돌☆ 릴레이</a><nav aria-label="사이트"><a href="#play">비주얼 노벨</a><a href="#world">세계관</a><a href="#archive">아카이브</a></nav></header>
@@ -61,29 +59,92 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;letter-spacing
 
 <style>
 .play{padding:0 max(4vw,16px) clamp(36px,5vw,64px)}
-.stage{position:relative;width:var(--sw);aspect-ratio:16/9;margin:0 auto;overflow:hidden;border-radius:4px;background:#050818;cursor:pointer;container-type:inline-size;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 1px var(--line)}
+.stage{position:relative;width:var(--sw);aspect-ratio:16/9;margin:0 auto;overflow:hidden;border-radius:4px;background:#03050f;cursor:pointer;container-type:inline-size;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 1px var(--line)}
 .stage:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
+.scene{position:absolute;inset:0;overflow:hidden;transition:scale 1.6s ease}
+.scene.push{scale:1.07}
+.mem .scene{filter:grayscale(.5) sepia(.45) brightness(.92) contrast(.95)}
+.bgw{position:absolute;inset:0;transition:transform 1.4s ease;transform-origin:50% 50%}
 .bg{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
 .bg.on{opacity:1}
-.bg svg,.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bg.mem{filter:grayscale(.55) sepia(.35) brightness(.9)}
-.ov{position:absolute;left:0;right:0;top:13%;text-align:center;font:italic 700 clamp(15px,2.6cqw,32px)/1.2 var(--serif);color:#ffcf9a;opacity:0;transition:opacity 1.2s;pointer-events:none;z-index:1}
-.ov.on{opacity:.6}
-.sprites{position:absolute;inset:0;pointer-events:none;z-index:2}
-.sp{position:absolute;bottom:0;height:80%;aspect-ratio:300/640;translate:-50% 0;animation:spIn .5s ease both;transition:filter .3s}
-.sp[data-pos=left]{left:22%}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster{position:absolute;left:59.4%;top:16.7%;width:18.75%;height:50%;display:none;pointer-events:none}
+.poster b{position:absolute;left:8%;right:8%;top:50%;text-align:center;font:700 1.05cqw/1.3 var(--serif);color:#1d2f6e;letter-spacing:.02em}
+.st-station .poster{display:block}
+.ov{position:absolute;left:0;right:0;top:12%;text-align:center;font:italic 700 clamp(15px,2.6cqw,34px)/1.2 var(--serif);color:#ffd9a6;opacity:0;transition:opacity 1.4s;pointer-events:none;text-shadow:0 0 18px rgba(255,190,120,.7)}
+.sigil .ov{opacity:.75}
+.sprites{position:absolute;inset:0;pointer-events:none}
+.sp{position:absolute;bottom:0;height:calc(98% * var(--s,1));aspect-ratio:832/1248;translate:-50% 0;animation:spIn .45s ease both;transition:filter .35s}
+.sp[data-pos=left]{left:24%}
 .sp[data-pos=center]{left:50%}
-.sp[data-pos=right]{left:78%}
-.sp svg,.sp img{width:100%;height:100%;display:block;object-fit:contain;object-position:bottom}
-.sprites.has-talk .sp:not(.talk){filter:brightness(.5)}
-.spl{position:absolute;left:50%;top:30%;translate:-50% 0;white-space:nowrap;font:600 13px/1 var(--sans);color:var(--c);background:rgba(5,8,24,.72);padding:6px 9px;border-radius:999px}
-@keyframes spIn{from{opacity:0;translate:-50% 14px}}
-.slot{position:absolute;left:12px;top:12px;z-index:4;font:13px/1.3 var(--sans);color:rgba(238,241,251,.78);background:rgba(5,8,26,.6);padding:6px 10px;border-radius:4px;pointer-events:none;max-width:52%}
-.slot:empty,.titlemode .slot,.endmode .slot{display:none}
-.tb{position:absolute;left:3%;right:3%;bottom:3.5%;z-index:5;min-height:27%;max-height:46%;display:flex;flex-direction:column;padding:clamp(16px,2.3cqw,28px) clamp(16px,3cqw,38px) clamp(18px,2.4cqw,30px);background:linear-gradient(rgba(7,11,38,.86),rgba(5,8,28,.94));border:1px solid rgba(238,241,251,.18);border-radius:6px;--pc:rgba(143,211,255,.55)}
+.sp[data-pos=right]{left:76%}
+.sp img{width:100%;height:100%;display:block;object-fit:contain;object-position:bottom}
+.sprites.has-talk .sp:not(.talk){filter:brightness(.55)}
+.sil .sp{filter:brightness(.08) contrast(1.2)!important}
+@keyframes spIn{from{opacity:0;translate:-50% 12px}}
+.cg{position:absolute;inset:0;opacity:0;transition:opacity .8s;background:#000}
+.cg.on{opacity:1}
+.cg img{width:100%;height:100%;object-fit:cover;display:block}
+.cgo{position:absolute;inset:0;display:grid;place-items:center;padding:3% 0 24%;background:rgba(3,5,18,.62);opacity:0;transition:opacity .6s;pointer-events:none}
+.cgo.on{opacity:1}
+.cgob{position:relative;height:100%;max-width:86%;aspect-ratio:1;container-type:inline-size;animation:pop .6s ease both}
+.cgo.on .cgob{animation:pop .6s ease both}
+@keyframes pop{from{scale:.94;opacity:0}}
+.cgob img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 12px 30px rgba(0,0,0,.5))}
+.resume{position:absolute;inset:0;display:none;font:4.4cqw/1 var(--pen);color:#203060;rotate:-.8deg}
+.resume.on{display:block}
+.resume span{position:absolute;white-space:nowrap}
+.resume .nm{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s steps(12)}
+.resume.lia .nm{clip-path:inset(0 0 0 0)}
+.blk{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .7s}
+.blk.on{opacity:1}
+.helmv,.peekv,.frostv{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s}
+.helmv{background:radial-gradient(ellipse 60% 52% at 50% 44%,transparent 55%,rgba(0,0,0,.88) 100%)}
+.peekv{background:linear-gradient(90deg,#000 0 26%,transparent 34% 66%,#000 74%)}
+.frostv{background:radial-gradient(ellipse at 50% 45%,transparent 48%,rgba(225,242,255,.6) 100%)}
+.helm .helmv,.peek .peekv,.frost .frostv{opacity:1}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.f{position:absolute;inset:0;animation:fxa 1.8s ease both}
+@keyframes fxa{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.f-star{background:radial-gradient(circle at 42% 16%,rgba(255,246,214,.7),transparent 30%)}
+.f-stardim{background:radial-gradient(circle at 42% 16%,rgba(0,0,12,.55),transparent 40%)}
+.f-core{background:radial-gradient(circle at 66% 18%,rgba(127,208,255,.65),transparent 32%)}
+.f-glow{background:radial-gradient(circle at 50% 42%,rgba(255,226,150,.6),transparent 46%)}
+.f-dimglow{background:radial-gradient(circle at 50% 42%,rgba(0,0,10,.6),transparent 52%)}
+.f-flash{background:#fff;animation-duration:.6s}
+.f-portal{background:radial-gradient(ellipse at 50% 55%,rgba(127,208,255,.7),transparent 58%);animation-duration:2.2s}
+.f-frost{background:radial-gradient(ellipse at 50% 50%,transparent 38%,rgba(232,246,255,.85));animation-duration:2.6s}
+.f-ember{background:radial-gradient(ellipse at 50% 85%,rgba(255,138,76,.65),transparent 50%);animation-duration:2.6s}
+.f-rise{background:repeating-linear-gradient(90deg,transparent 0 46%,rgba(255,244,210,.6) 46% 46.5%,transparent 46.5% 100%);background-size:170px 100%;animation:rise 2.4s ease both}
+@keyframes rise{0%{opacity:0;translate:0 30%}40%{opacity:1}100%{opacity:0;translate:0 -45%}}
+.f-pulse{background:radial-gradient(circle,transparent 38%,rgba(110,0,24,.55));animation:pulse 1.7s ease both}
+@keyframes pulse{0%,100%{opacity:0}20%,60%{opacity:1}40%,80%{opacity:.25}}
+.f-silence{background:rgba(0,0,8,.5);animation-duration:2.8s}
+.f-onevoice{background:radial-gradient(circle at 50% 40%,rgba(255,250,230,.95) 0 .5%,rgba(255,240,200,.25) 2.5%,rgba(0,0,6,.92) 9%);animation-duration:3s}
+.f-stamp{inset:auto;left:50%;top:38%;translate:-50% -50%;font:800 clamp(30px,6cqw,80px)/1 var(--sans);color:#e8323a;border:.08em solid #e8323a;padding:.12em .35em;rotate:-8deg;animation:stamp 2.2s ease both;background:rgba(255,255,255,.08)}
+@keyframes stamp{0%{opacity:0;scale:1.6}14%{opacity:1;scale:1}80%{opacity:1}100%{opacity:0}}
+.f-shine{inset:auto;left:50%;top:14%;width:16cqw;height:16cqw;translate:-50% 0;background:radial-gradient(circle,#fff 0 4%,rgba(255,255,240,.6) 8%,transparent 30%),conic-gradient(from 0deg,transparent 0 10%,rgba(255,255,255,.9) 12%,transparent 14% 35%,rgba(255,255,255,.9) 37%,transparent 39% 60%,rgba(255,255,255,.9) 62%,transparent 64% 85%,rgba(255,255,255,.9) 87%,transparent 89%);border-radius:50%;animation:shine 1.3s ease both}
+@keyframes shine{0%{opacity:0;scale:.3;rotate:-30deg}40%{opacity:1;scale:1}100%{opacity:0;scale:1.2;rotate:30deg}}
+.f-bars{inset:auto;left:50%;bottom:34%;translate:-50% 0;width:30cqw;height:24cqw;display:flex;align-items:flex-end;gap:2cqw;animation:fxa 3s ease both}
+.f-bars i{flex:1;background:linear-gradient(#ffe7a0,#d79b3a);box-shadow:0 0 18px rgba(255,210,120,.7);transform-origin:bottom;animation:bar 1.4s ease both}
+@keyframes bar{from{scale:1 0}}
+.f-needle{inset:auto;left:50%;top:36%;width:18cqw;height:18cqw;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#f4f6fb 0 62%,#3a4560 63% 66%,transparent 67%);animation:fxa 2.6s ease both}
+.f-needle i{position:absolute;left:50%;top:50%;width:42%;height:3%;background:#c0303a;transform-origin:0 50%;animation:spin .35s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.f-autowrite{inset:auto;left:50%;top:34%;width:30cqw;height:20cqw;translate:-50% -50%;background:#f6f1e4;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:fxa 3s ease both;padding:2cqw}
+.f-autowrite i{display:block;height:.35cqw;margin:1.7cqw 0;background:#24305a;transform-origin:left;animation:write .5s ease both}
+@keyframes write{from{scale:0 1}}
+.f-halfbeat{inset:auto;left:5%;right:5%;bottom:10%;font:clamp(16px,calc(1.3cqw + 6px),22px)/1.78 var(--serif);color:rgba(220,236,255,.8);filter:blur(1px);animation:ghost 2.4s ease both;padding:0 3%}
+@keyframes ghost{0%{opacity:.9;translate:0 0}100%{opacity:0;translate:2% -18%}}
+.stage.shake{animation:shake .45s}
+@keyframes shake{20%{translate:-7px 0}40%{translate:6px 2px}60%{translate:-4px -2px}80%{translate:2px 0}}
+.tb{position:absolute;left:3%;right:3%;bottom:3.5%;min-height:27%;max-height:46%;display:flex;flex-direction:column;padding:clamp(16px,2.3cqw,28px) clamp(16px,3cqw,38px) clamp(18px,2.4cqw,30px);background:linear-gradient(rgba(7,11,38,.86),rgba(5,8,28,.94));border:1px solid rgba(238,241,251,.18);border-radius:6px;--pc:rgba(143,211,255,.55)}
 .tb[data-pov=jerry]{--pc:rgba(255,138,76,.6)}
 .tb[data-pov=narrator]{--pc:rgba(238,241,251,.45)}
 .tb::before{content:'';position:absolute;left:18px;right:18px;top:7px;height:13px;background:repeating-linear-gradient(to bottom,var(--pc) 0 1px,transparent 1px 3px);opacity:.5}
+.door .tb{background:rgba(5,8,28,.66);border-style:dashed}
+.door .tx{color:#c9d2ec}
+.door .np::after{content:' · 문 너머';font-weight:500;color:var(--mute)}
 .np{position:absolute;left:clamp(14px,2.6cqw,32px);top:0;translate:0 -55%;font:700 clamp(13px,1.4cqw,17px)/1 var(--sans);padding:8px 14px;border-radius:3px;background:#0b1240;border:1px solid var(--c,#8fd3ff);white-space:nowrap}
 .np::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,#8fd3ff);margin-right:8px;vertical-align:1px}
 .np:empty{display:none}
@@ -97,55 +158,35 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;letter-spacing
 .voice .tb{background:none;border:0;top:10%;bottom:auto;min-height:0;text-align:center}
 .voice .tb::before,.voice .nx{display:none}
 .voice .tx{color:#fff4c8;text-shadow:0 0 24px rgba(255,240,190,.85);font-size:clamp(18px,calc(1.6cqw + 8px),30px)}
-.hud{position:absolute;top:10px;right:10px;z-index:6;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
+.hud{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
 .hud button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(238,241,251,.28);background:rgba(5,8,26,.62);font-size:13.5px;cursor:pointer}
 .hud button:hover{background:rgba(30,40,90,.8)}
 .hud button[aria-pressed=true]{background:var(--sky);color:#06102e;border-color:var(--sky)}
 .titlemode .hud,.endmode .hud,.titlemode .tb,.endmode .tb{display:none}
-.fx{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-.f{position:absolute;inset:0;animation:fxa 1.8s ease both}
-@keyframes fxa{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
-.f-star{background:radial-gradient(circle at 39% 19%,rgba(255,246,214,.6),transparent 32%)}
-.f-core{background:radial-gradient(circle at 62% 28%,rgba(127,208,255,.6),transparent 34%)}
-.f-glow{background:radial-gradient(circle at 50% 48%,rgba(205,238,255,.6),transparent 46%)}
-.f-flash{background:#fff;animation-duration:.5s}
-.f-portal{background:radial-gradient(ellipse at 50% 55%,rgba(127,208,255,.65),transparent 58%);animation-duration:2s}
-.f-frost{background:radial-gradient(ellipse at 50% 50%,transparent 42%,rgba(230,244,255,.7));animation-duration:2.4s}
-.f-ember{background:radial-gradient(ellipse at 50% 95%,rgba(255,138,76,.62),transparent 48%);animation-duration:2.4s}
-.f-rise{background:repeating-linear-gradient(90deg,transparent 0 46%,rgba(255,244,210,.55) 46% 46.5%,transparent 46.5% 100%);background-size:170px 100%;animation:rise 2.2s ease both}
-@keyframes rise{0%{opacity:0;translate:0 30%}40%{opacity:1}100%{opacity:0;translate:0 -45%}}
-.f-pulse{background:radial-gradient(circle,transparent 38%,rgba(110,0,24,.5));animation:pulse 1.7s ease both}
-@keyframes pulse{0%,100%{opacity:0}20%,60%{opacity:1}40%,80%{opacity:.25}}
-.f-stamp{inset:auto;left:50%;top:40%;translate:-50% -50%;font:800 clamp(30px,6cqw,76px)/1 var(--sans);color:#e8323a;border:.08em solid #e8323a;padding:.12em .35em;rotate:-8deg;animation:stamp 2s ease both}
-@keyframes stamp{0%{opacity:0;scale:1.6}14%{opacity:1;scale:1}80%{opacity:1}100%{opacity:0}}
-.stage.shake{animation:shake .45s}
-@keyframes shake{20%{translate:-6px 0}40%{translate:5px 2px}60%{translate:-3px -2px}80%{translate:2px 0}}
-.cut{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:#03050f;opacity:0;pointer-events:none;font:clamp(30px,5cqw,56px)/1 var(--music);color:rgba(238,241,251,.55)}
+.cut{position:absolute;inset:0;display:grid;place-items:center;background:#03050f;opacity:0;pointer-events:none;font:clamp(30px,5cqw,56px)/1 var(--music);color:rgba(238,241,251,.55)}
 .cutting .cut{animation:cut .8s ease both}
 @keyframes cut{0%{opacity:0}40%,60%{opacity:1}100%{opacity:0}}
-.card{position:absolute;left:50%;top:36%;translate:-50% -50%;z-index:6;text-align:center;pointer-events:none;font-family:var(--serif);text-shadow:0 2px 24px #000,0 0 4px #000;width:90%}
+.card{position:absolute;left:50%;top:36%;translate:-50% -50%;text-align:center;pointer-events:none;font-family:var(--serif);text-shadow:0 2px 24px #000,0 0 4px #000;width:90%}
 .card .rep{font-size:clamp(28px,5cqw,62px);opacity:.85}
 .card b{font-size:clamp(40px,7cqw,86px);margin:0 .22em}
 .card p{margin:.2em 0 .3em;font-size:clamp(16px,2cqw,24px)}
 .card small{color:var(--mute);font:14px var(--sans)}
 .card.go{animation:cardIn 2.8s ease both}
 @keyframes cardIn{0%{opacity:0;translate:-50% -44%}14%,76%{opacity:1;translate:-50% -50%}100%{opacity:0}}
-.title,.endc{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(18px,4cqw,56px);background:linear-gradient(to top,rgba(3,5,18,.9),rgba(3,5,18,.45) 40%,transparent 64%);cursor:default}
+.title,.endc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(18px,4cqw,56px);background:linear-gradient(to top,rgba(3,5,18,.92),rgba(3,5,18,.45) 42%,transparent 66%);cursor:default}
 .stage:not(.titlemode) .title,.stage:not(.endmode) .endc{display:none}
-.title h2,.endc h2{font-size:clamp(28px,5.2cqw,64px);line-height:1.08}
+.title h2,.endc h2{font-size:clamp(28px,5.2cqw,64px);line-height:1.08;text-shadow:0 2px 20px rgba(0,0,0,.6)}
 .title .sub,.endc p{color:var(--mute);margin:.7em 0 1.2em;font-size:clamp(14px,1.4cqw,17px)}
 .tbtn{display:flex;gap:10px;flex-wrap:wrap}
 .tbtn button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(238,241,251,.38);background:rgba(5,8,26,.55);cursor:pointer;font-size:15px}
 .tbtn button:hover{background:rgba(30,40,90,.85)}
 .tbtn .pri,.acts .pri{background:var(--sky);color:#06102e;border-color:var(--sky);font-weight:700}
-.titlemode .hwi{animation:breath 7s ease-in-out infinite alternate}
-.titlemode .core{animation:breath 7s ease-in-out infinite alternate-reverse}
-@keyframes breath{from{opacity:1}to{opacity:.4}}
-.choice{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:radial-gradient(circle at 50% 6%,rgba(255,244,200,.28),rgba(3,5,18,.78) 56%);cursor:default}
+.choice{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:radial-gradient(circle at 50% 6%,rgba(255,244,200,.28),rgba(3,5,18,.78) 56%);cursor:default}
 .vstar{width:14px;height:14px;border-radius:50%;background:#fffbea;box-shadow:0 0 30px 12px rgba(255,240,190,.55);margin-bottom:12px}
 .choice button{width:min(82%,520px);min-height:48px;padding:10px 18px;border:1px solid rgba(255,244,200,.5);background:rgba(10,14,40,.72);color:#fff8e0;font:clamp(15px,calc(1.2cqw + 6px),20px)/1.5 var(--serif);border-radius:4px;cursor:pointer}
 .choice button:hover,.choice button:focus-visible{background:rgba(255,244,200,.16)}
-@media(max-width:700px){.stage{aspect-ratio:4/5}.tb{min-height:34%;max-height:58%;left:2.5%;right:2.5%}.hud{max-width:100%;left:10px;justify-content:flex-start}.slot{top:auto;bottom:62%;max-width:70%}.sp{height:70%}}
+.load{position:absolute;right:14px;bottom:12px;font:13px var(--sans);color:var(--mute)}
+@media(max-width:700px) and (orientation:portrait){.stage{aspect-ratio:4/5}.tb{min-height:34%;max-height:58%;left:2.5%;right:2.5%}.hud{max-width:100%;left:10px;justify-content:flex-start}.sp{height:calc(80% * var(--s,1))}}
 @media(pointer:coarse){.hud button{min-height:40px}}
 .under{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin:12px auto 0;width:var(--sw)}
 .under p{margin:0;font-size:14px;color:var(--mute);flex:1 1 320px}
@@ -161,24 +202,30 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;letter-spacing
 </style>
 <section id="play" class="play" aria-label="비주얼 노벨">
 <div class="stage titlemode" id="stage" tabindex="0" aria-label="비주얼 노벨 무대. 클릭하거나 스페이스, 오른쪽 화살표로 넘깁니다">
- <div class="bg on" id="bgA"></div><div class="bg" id="bgB"></div>
- <div class="ov" id="ov">Make Arkmage Great Again.</div>
- <div class="sprites" id="sp"></div>
+ <div class="scene" id="scene">
+  <div class="bgw" id="bgw"><div class="bg on" id="bgA"></div><div class="bg" id="bgB"></div><div class="poster" aria-hidden="true"><b>다차원 아이돌 모집 공고</b></div></div>
+  <div class="ov">Make Arkmage Great Again.</div>
+  <div class="sprites" id="sp"></div>
+  <div class="cg" id="cg"><img alt="" id="cgImg"></div>
+  <div class="frostv"></div>
+ </div>
+ <div class="cgo" id="cgo"><div class="cgob" id="cgob"><img alt="" id="cgoImg"><div class="resume" id="resume"><span style="left:16%;top:5%">지원서</span><span style="left:9%;top:13.2%">출신 · 노래의 차원 칸토</span><span style="left:9%;top:20.8%">직업 · 거리의 가수</span><span style="left:9%;top:27.8%">나이 · 스물하나</span><span style="left:12%;top:37.6%">지원 동기 · 더 큰 무대</span><span style="left:9%;top:49.2%">이름</span><span class="nm" style="left:31%;top:47.6%;font-size:1.3em">리아</span></div></div></div>
+ <div class="blk" id="blk"></div>
+ <div class="helmv"></div><div class="peekv"></div>
  <div class="fx" id="fx"></div>
- <div class="slot" id="slot"></div>
  <div class="tb" id="tb"><div class="np" id="np"></div><div class="tx" id="tx" aria-live="polite"></div><span class="nx" aria-hidden="true">▾</span></div>
- <div class="hud"><button data-a="prev">이전</button><button data-a="auto" id="autoBtn" aria-pressed="false">자동</button><button data-a="log">대본</button><button data-a="full">전체 화면</button><button data-a="home">처음</button></div>
+ <div class="hud"><button data-a="prev">이전</button><button data-a="auto" id="autoBtn" aria-pressed="false">자동</button><button data-a="mute" id="muteBtn" aria-pressed="false">소리 끄기</button><button data-a="log">대본</button><button data-a="full">전체 화면</button><button data-a="home">처음</button></div>
  <div class="card" id="card" hidden></div>
  <div class="cut" aria-hidden="true">𝄞</div>
  <div class="choice" id="choice" hidden></div>
  <div class="title" id="title">
   <h2>신성하고 거룩하며<br>격조 높은 잠입작전</h2>
   <p class="sub" id="tsub">상편 · 1~7장 · 최애돌☆ 릴레이 엘리아 편</p>
-  <div class="tbtn"><button class="pri" data-a="start">처음부터</button><button data-a="resume" id="resume" hidden>이어서</button><button data-a="log">대본 보기</button></div>
+  <div class="tbtn"><button class="pri" data-a="start">처음부터</button><button data-a="resume" id="resume2" hidden>이어서</button><button data-a="log">대본 보기</button></div>
  </div>
- <div class="endc" id="endc"><h2 id="endT">상편 끝</h2><p id="endP">하편(8~13장)은 다음 갱신에서 이어집니다.</p><div class="tbtn"><button class="pri" data-a="again" id="endB">처음 화면으로</button><button data-a="log">대본 보기</button></div></div>
+ <div class="endc" id="endc"><h2 id="endT">신성하고 거룩하며 격조 높은 잠입작전</h2><p id="endP">상편 - END · 하편(8~13장)은 다음 갱신에서 이어집니다.</p><div class="tbtn"><button class="pri" data-a="again" id="endB">처음 화면으로</button><button data-a="log">대본 보기</button></div></div>
 </div>
-<div class="under"><p>일러스트는 제작 중이라 배경과 인물 자리에 임시 그림이 들어가 있습니다. 무대를 누르거나 스페이스·→ 로 넘기고 ← 로 되돌립니다.</p><button class="ghost" id="demoBtn">선택지 연출 미리보기</button></div>
+<div class="under"><p>무대를 누르거나 스페이스·→ 로 넘기고 ← 로 되돌립니다. 효과음이 나오니 소리를 켜 두세요(배경 음악은 준비 중). 폰은 가로로 돌려 보면 그림 전체가 보입니다.</p><button class="ghost" id="demoBtn">선택지 연출 미리보기</button></div>
 <ol class="chaps" id="chaps" aria-label="장 선택"></ol>
 </section>
 
@@ -232,7 +279,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;letter-spacing
 .archive .note{font-size:14px;color:var(--mute);margin:18px 0 0}
 @media(max-width:760px){.entry{grid-template-columns:minmax(0,1fr)}.acts{flex-direction:row;flex-wrap:wrap}}
 .foot{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-.foot p{margin:0}
+.foot p{margin:0 0 6px}
 </style>
 <section id="archive" class="band archive"><div class="wrap">
 <h2>릴레이 아카이브</h2>
@@ -240,10 +287,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;letter-spacing
 <ol class="entries" id="entries"></ol>
 <p class="note">다른 투고작은 제목·필명·원글 링크를 받는 대로 회차 순서에 맞춰 추가합니다.</p>
 </div></section>
-<footer class="band foot"><div class="wrap"><p>최애돌☆ 릴레이 팬 아카이브 · 수록된 각 편의 저작권은 해당 작가에게 있습니다.</p></div></footer>
+<footer class="band foot"><div class="wrap"><p>최애돌☆ 릴레이 팬 아카이브 · 수록된 각 편의 저작권은 해당 작가에게 있습니다.</p><p>효과음: 대부분 ElevenLabs Sound Effects로 제작 (<a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a>), 일부 CC0 음원.</p></div></footer>
 
 <style>
-.panel{position:fixed;top:0;right:0;bottom:0;width:min(580px,100%);z-index:40;background:#080e33;border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.45)}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);z-index:40;background:#080e33;border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.45)}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .tabs{display:flex;gap:4px}
 .tabs button,.ph .x{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:none;cursor:pointer;color:var(--mute);font-size:15px}
@@ -256,20 +303,20 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;letter-spacing
 .ln:hover{background:rgba(255,255,255,.05)}
 .ln.cur{background:rgba(143,211,255,.13)}
 .ln .who{display:block;font-weight:700;font-size:13px;color:var(--sky)}
+.ln .say{font-family:var(--serif)}
 .pb .no{font:500 13px var(--sans);color:var(--mute);margin-right:8px;font-variant-numeric:tabular-nums}
 .cutrow{margin:10px 10px 2px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;color:var(--mute)}
-.ln .say{font-family:var(--serif)}
 .cues{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
 .cues i{font-style:normal;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:0 6px}
 .cues i.warn{color:#ffd28a;border-color:rgba(255,210,138,.6)}
 .art table{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:8px}
-.art th,.art td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.art th,.art td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .art th{color:var(--mute);font-weight:600}
 .art td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.art code{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.art .miss{color:#ffb4a0}
 </style>
-<aside class="panel" id="panel" hidden aria-label="대본과 일러스트 자리">
- <div class="ph"><div class="tabs" role="tablist"><button role="tab" data-t="script" aria-selected="true">대본</button><button role="tab" data-t="art" aria-selected="false">일러스트 자리</button></div><button class="x" data-a="close">닫기</button></div>
+<aside class="panel" id="panel" hidden aria-label="대본과 리소스">
+ <div class="ph"><div class="tabs" role="tablist"><button role="tab" data-t="script" aria-selected="true">대본</button><button role="tab" data-t="art" aria-selected="false">리소스</button></div><button class="x" data-a="close">닫기</button></div>
  <div class="pb" id="pb"></div>
 </aside>
 
@@ -280,14 +327,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=s=>esc(s).replace(/\n/g,'<br>');
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* 일러스트 경로. 파일이 오면 여기만 채우면 자리 그림이 실제 그림으로 바뀝니다.
-   예) ART.bg.tower_night='img/bg/tower_night.webp'  ART.ch.jerry='img/ch/jerry.png'
-   표정은 ART.ch['jerry.smile'] 처럼 등록하고 대본에서 [show jerry center smile] */
-const ART={bg:{},ch:{}};
-
+/* 사이트에 들어 있는 리소스 목록 (assets 폴더) */
+const ASSETS={"bg": {"견습성도의 개인실-밤": "b01", "계곡 원경-밤": "b02", "고아원(회상)": "b03", "광륜의 방 문 앞-밤": "b04", "광륜의 방 문 앞": "b05", "광륜의 방-밤": "b06", "대성당 대예배당-밤": "b07", "대성당 대예배당-휘성제(회상)": "b08", "대성당 무기고": "b09", "대성당 서쪽 회랑-해 질 녘": "b10", "대성당 성가대석(회상)": "b11", "대성당 종탑-자정": "b12", "대성당 지하 묘소": "b13", "대성당 회랑-밤": "b14", "마탑 32층 정례 회의실-낮": "b15", "마탑 32층 정례 회의실-밤": "b16", "마탑 32층 회의실 앞 복도": "b17", "마탑 계단-위층": "b18", "마탑 계단-지하": "b19", "마탑 관문 터미널": "b20", "마탑 관문 통관 창구": "b21", "순례의 문": "b22", "이단심문소": "b23", "지하 7층 등급 외 팀 연습실 앞": "b24", "칸토 시계탑 정류장-낮": "b25", "칸토 시장 광장-낮": "b26"}, "ch": {"과일 장수 아주머니-기본": "c01", "노엘-기본": "c02", "노엘-냉정": "c03", "노엘-옅은 미소": "c04", "대단장-격앙": "c05", "대단장-기본": "c06", "마탑주-밝음": "c07", "마탑주-희미": "c08", "문화교류국장-기본": "c09", "문화교류국장-미소": "c10", "문화교류국장-손뼉": "c11", "성가대장-엄함": "c12", "순례대 기사-기본1": "c13", "순례대 기사-기본2": "c14", "엘리아-갑옷-기본": "c15", "엘리아-갑옷-놀람": "c16", "엘리아-갑옷-눈물": "c17", "엘리아-갑옷-눈물2": "c18", "엘리아-갑옷-슬픔": "c19", "엘리아-투구": "c20", "엘리아-평상복-기본": "c21", "엘리아-평상복-긴장": "c22", "엘리아-평상복-놀람": "c23", "엘리아-평상복-미소": "c24", "엘리아-평상복-활짝": "c25", "원로-기본": "c26", "은빛 비둘기-기본": "c27", "정류장 마법사-기본": "c28", "제리-기본": "c29", "제리-기쁨": "c30", "제리-당황": "c31", "제리-서리-기본": "c32", "제리-열정": "c33", "창구 아저씨-갸웃": "c34", "창구 아저씨-걱정": "c35", "창구 아저씨-기본": "c36", "칸토 지원자-기본": "c37", "하엘-걱정": "c38", "하엘-기본": "c39", "하엘-쓸쓸": "c40"}, "cg": {"가짜 이력서": "g01", "기사단 서신": "g02", "두 개의 빛": "g03", "마탑 간부들": "g04", "멈춘 두 손": "g05", "발열석": "g06", "베일 너머 성가대": "g07", "보랏빛 눈동자": "g08", "쇼케이스 초대권": "g09", "어머니의 손1": "g10", "어머니의 손2": "g11", "초대권 조각": "g12", "하늘색 옷의 엘리아": "g13"}, "sfx": {"갑옷 철컥": "s01", "계단 뛰어 내려가기": "s02", "군중 함성": "s03", "군중의 박수": "s04", "기침": "s05", "날갯짓": "s06", "노크": "s07", "대성당 종소리": "s08", "도장 쾅": "s09", "두루마리 펴기": "s10", "마음속 종": "s11", "문 닫힘": "s12", "문 열림": "s13", "물결": "s14", "바람": "s15", "발 구르기": "s16", "발소리 다가옴": "s17", "발소리 멀어짐": "s18", "보잉1": "s19", "보잉2": "s20", "보잉3": "s21", "보잉4": "s22", "불타는": "s23", "빗자루": "s24", "서류 덮기": "s25", "심장 박동": "s26", "어색한 박수": "s27", "에너지": "s28", "엔진 쿵": "s29", "웅성거림": "s30", "의자 긁기": "s31", "의자 밀기": "s32", "자물쇠": "s33", "제각각 노래": "s34", "종 웅": "s35", "종이 넘기기": "s36", "종이 찢기": "s37", "창 열림": "s38", "창문 두드림": "s39", "촛불": "s40", "측정기 바늘": "s41", "탁자 쾅": "s42", "투구 끈 풀기": "s43", "투구 쓰기": "s44", "펜 내려놓기": "s45", "펜 사각": "s46", "횃불": "s47", "휘파람": "s48"}};
+const EXT={bg:'webp',ch:'webp',cg:'webp',sfx:'mp3'};
+const has=(k,n)=>!!(ASSETS[k]&&ASSETS[k][n]);
+const url=(k,n)=>'assets/'+k+'/'+ASSETS[k][n]+'.'+EXT[k];
+const LOOPS=['바람','웅성거림','불타는','촛불','횃불','빗자루','물결'];
+const SPK2SP={elia:'엘리아',jerry:'제리',hael:'하엘',director:'문화교류국장',master:'마탑주',elder:'원로',noel:'노엘',gm:'대단장',choirm:'성가대장',pilgrim:'순례대 기사',fruit:'과일 장수 아주머니',cantor:'칸토 지원자',gatemage:'정류장 마법사',customs:'창구 아저씨'};
+const SCALE={'은빛 비둘기':.5};
 const CH={
  elia:{n:'엘리아',c:'#8fd3ff'},jerry:{n:'제리',c:'#ff8a4c'},hael:{n:'하엘',c:'#c7d6e8'},
- director:{n:'문화교류국장',c:'#ae92ff'},master:{n:'마탑주',c:'#7fc8ff',orb:1},
+ director:{n:'문화교류국장',c:'#ae92ff'},master:{n:'마탑주',c:'#ffd27a'},
  elem:{n:'원소학부장',c:'#ff6b57'},dim:{n:'차원학부장',c:'#d8e2ee'},elder:{n:'원로',c:'#c2b28f'},
  clerk:{n:'서기',c:'#9fa8bb'},mage:{n:'고위법사',c:'#9093c0'},someone:{n:'누군가',c:'#9fa8bb'},
  noel:{n:'노엘',c:'#dfe3ee'},observ:{n:'관측소장',c:'#b7c3d9'},yknight:{n:'젊은 광륜기사',c:'#f0e6c8'},
@@ -296,81 +346,11 @@ const CH={
  fruit:{n:'과일 장수 아주머니',c:'#ffb36b'},buyer:{n:'손님',c:'#ffd28a'},cantor:{n:'칸토 사람',c:'#ffc27a'},
  gatemage:{n:'검은 로브의 마법사',c:'#9093c0'},customs:{n:'창구 아저씨',c:'#e0b080'},voice:{n:'휘성의 목소리',c:'#fff4c8'}
 };
-const BG={
- tower_night:['대성당 종탑 · 자정','#070d2e','#1c2a6a','valley'],
- council_door:['마탑 32층 · 회의실 앞','#120d2e','#2c2160','door'],
- council:['마탑 32층 · 정례 회의실','#130f35','#352a72','orb'],
- council_dark:['마탑 32층 · 잠긴 회의실','#07051a','#191240','orb','dim'],
- corridor_sunset:['대성당 서쪽 회랑 · 해 질 녘','#2d1d4f','#e08a68','arches'],
- halo_door:['광륜의 방 문 앞','#151838','#3a3e72','door'],
- halo_room:['광륜의 방 · 회의가 끝난 밤','#060a22','#172150','sky'],
- nave:['대성당 · 대예배당','#080e2e','#24388a','nave'],
- armory:['대성당 북쪽 · 무기고','#120f0e','#3a2b22','torch'],
- corridor_dark:['횃불이 절반만 남은 회랑','#060509','#221912','torch','dim'],
- inquisition:['이단심문소의 방','#0a0911','#2a2234','window'],
- memory_fire:['회상 · 불타는 마을','#170907','#7d2a12','embers','mem'],
- memory_orphan:['회상 · 고아원','#25252b','#56565f','plain','mem'],
- memory_choir:['회상 · 베일 뒤의 성가대','#18203e','#6676a6','veil','mem'],
- memory_feast:['회상 · 휘성제 대성가','#111a3d','#8a7a62','nave','mem'],
- cell:['견습성도의 개인실','#05071a','#19203f','window'],
- catacomb:['대성당 지하 · 묘소','#09090d','#24222a','niches'],
- pilgrim_gate:['묘소 끝 · 순례의 문','#040f1d','#0f3550','gate'],
- canto_market:['칸토 · 시장 광장','#6cc2d9','#f3b46b','market'],
- canto_station:['칸토 · 시계탑 아래 정류장','#5cb1d1','#eba66b','clock'],
- terminal:['마탑 관문 · 터미널','#0c1530','#2c5ba2','terminal'],
- customs:['마탑 관문 · 통관 창구','#18203a','#4a5a7c','counter'],
- stairs_down:['지하 7층으로 내려가는 계단','#09131f','#2a4a62','stairs','frost'],
- b7_door:['지하 7층 · 등급 외 팀 연습실 앞','#0b1926','#6aa2c2','door','frost']
-};
-const FXN={star:'휘성',core:'저 불',shake:'흔들림',glow:'빛무리',flash:'번쩍',rise:'빛의 실',pulse:'숨 가쁨',portal:'문 일렁임',stamp:'등급 외 도장',frost:'냉기',ember:'발열석 온기'};
-
-/* ---------- 임시 배경 그림 ---------- */
-const R=seed=>{let s=seed%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647};
-const stars=(r,n,h)=>{let o='';for(let i=0;i<n;i++)o+=`<circle cx="${r()*1600|0}" cy="${r()*h|0}" r="${(r()*1.5+.4).toFixed(1)}" fill="#fff" opacity="${(.25+r()*.6).toFixed(2)}"/>`;return o};
-const pil=(xs,w,top,col)=>xs.map(x=>`<rect x="${x}" y="${top}" width="${w}" height="${900-top}" fill="${col}"/><rect x="${x}" y="${top}" width="5" height="${900-top}" fill="#fff" opacity=".07"/>`).join('');
-const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-const star8=(cx,cy,S)=>{let p='';for(let i=0;i<16;i++){const a=Math.PI*i/8-Math.PI/2,q=i%2?S*.42:S;p+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1)}return `<path d="${p}Z" fill="#e9e4cf" opacity=".75"/>`};
-const sigil=(x,y)=>`<path d="M${x-14} ${y+46}L${x-8} ${y}H${x+8}L${x+14} ${y+46}Z" fill="#b9a6f0" opacity=".7"/><path d="M${x} ${y-40}C${x+16} ${y-18} ${x+12} ${y-6} ${x} ${y-2}C${x-12} ${y-6} ${x-16} ${y-18} ${x} ${y-40}Z" fill="#6fc6ff"/>`;
-const heads=(r,x0,n)=>{let o='';for(let row=0;row<3;row++)for(let i=0;i<n;i++)o+=`<circle cx="${x0+i*56+(row%2)*28}" cy="${400+row*60}" r="${14+r()*6|0}" fill="#cfd6f2" opacity=".1"/>`;return o};
-const crowd=r=>{let o='';for(let i=0;i<36;i++){const x=r()*1600,y=800+r()*70,s=26+r()*14;o+=`<circle cx="${x|0}" cy="${y-s*1.45|0}" r="${s*.55|0}" fill="#060b20"/><path d="M${x-s|0} 900Q${x|0} ${y-s*.9|0} ${x+s|0} 900Z" fill="#060b20"/>`}return o};
-const M={
- valley:r=>stars(r,130,600)+`<g class="hwi"><circle cx="620" cy="170" r="130" fill="url(#gS)"/><circle cx="620" cy="170" r="6.5" fill="#fffbea"/><path d="M620 130V210M580 170H660" stroke="#fffbea" stroke-width="1.3" opacity=".6"/></g>
-<path d="M0 640C180 600 360 612 520 650S760 702 840 692S980 604 1120 592S1420 626 1600 602V900H0Z" fill="#17235f"/>
-<path d="M987 612L993 330L1000 262L1007 330L1013 612Z" fill="#0a1236"/><path d="M976 430H1024M980 520H1020" stroke="#0a1236" stroke-width="9"/>
-<g class="core"><circle cx="1000" cy="256" r="95" fill="url(#gC)"/><circle cx="1000" cy="256" r="5.5" fill="#e6f8ff"/></g>
-<path d="M0 772C260 730 520 744 700 794S900 828 1010 808S1330 738 1600 758V900H0Z" fill="#060b26"/>
-<path d="M0 900V640H70V585L98 470L126 585V620H210V530L246 380L282 530V660H352V720L430 742V900Z" fill="#050920"/>
-<g fill="#ffe9b8" opacity=".5"><rect x="236" y="560" width="8" height="22" rx="4"/><rect x="250" y="560" width="8" height="22" rx="4"/><rect x="92" y="640" width="7" height="18" rx="3.5"/></g>`,
- sky:()=>`<rect width="1600" height="900" fill="#000" opacity=".2"/>`+pil([150,420,1120,1390],90,0,'#0a0f2c')+`<circle cx="800" cy="120" r="112" fill="#0a1238" stroke="#33427e" stroke-width="8"/><circle cx="800" cy="120" r="96" fill="url(#gS)" opacity=".7"/><path d="M728 180L540 900H1060L872 180Z" fill="url(#gB)" opacity=".5"/><ellipse cx="800" cy="812" rx="190" ry="38" fill="#fff4d0" opacity=".14"/>`,
- orb:()=>pil([120,360,1150,1390],90,60,'#0e0a28')+`<ellipse cx="800" cy="930" rx="780" ry="250" fill="#0b0822"/><ellipse cx="800" cy="822" rx="560" ry="104" fill="#2a2062"/><ellipse cx="800" cy="808" rx="520" ry="86" fill="#191343"/><circle cx="800" cy="520" r="210" fill="url(#gC)" opacity=".75"/><circle cx="800" cy="520" r="24" fill="#e2f6ff" opacity=".7"/>`,
- arches:()=>{let h='M0 0H1600V900H0Z';for(let i=0;i<5;i++){const x=110+i*300;h+=`M${x} 720V340A115 115 0 0 1 ${x+230} 340V720Z`}return `<path d="${h}" fill="#1c1030" fill-rule="evenodd"/><path d="M0 720H1600V900H0Z" fill="#140b20"/>`+rep(5,i=>`<path d="M${130+i*300} 900L${150+i*300} 720H${300+i*300}L${380+i*300} 900Z" fill="#ffb38a" opacity=".12"/>`)},
- door:(r,k)=>`<rect width="1600" height="900" fill="#000" opacity=".28"/><path d="M0 860H1600V900H0Z" fill="#000" opacity=".4"/><rect x="590" y="170" width="420" height="690" rx="6" fill="#0a0a1c" stroke="${k==='b7_door'?'#8fb6cc':'#3c3a6e'}" stroke-width="14"/><rect x="630" y="215" width="160" height="600" fill="#11122a"/><rect x="810" y="215" width="160" height="600" fill="#11122a"/><circle cx="790" cy="540" r="9" fill="#c9cbe6" opacity=".7"/>`+(k==='halo_door'?star8(800,100,38):'')+(k==='council_door'?sigil(800,100):'')+(k==='b7_door'?`<g fill="#eef0f4"><rect x="1070" y="300" width="150" height="54" rx="3" transform="rotate(-3 1145 327)"/><rect x="1078" y="372" width="132" height="40" rx="3" transform="rotate(2 1144 392)"/><rect x="1066" y="428" width="160" height="44" rx="3" transform="rotate(-1 1146 450)"/></g>`:''),
- nave:r=>pil([40,230,1310,1500],80,0,'#0a0f2c')+`<circle cx="800" cy="100" r="92" fill="#0a1238" stroke="#33427e" stroke-width="8"/><circle cx="800" cy="100" r="78" fill="url(#gS)" opacity=".8"/><path d="M740 150L560 640H1040L860 150Z" fill="url(#gB)" opacity=".35"/>`+heads(r,360,16)+`<rect x="330" y="330" width="940" height="300" fill="#f3f1ff" opacity=".14"/>`+rep(24,i=>`<path d="M${350+i*39} 330V630" stroke="#fff" stroke-opacity=".06" stroke-width="10"/>`)+`<rect x="520" y="664" width="560" height="44" fill="#0a0f2c"/>`+rep(9,i=>`<circle cx="${560+i*60}" cy="652" r="26" fill="url(#gW)" opacity=".7"/><rect x="${557+i*60}" y="652" width="6" height="14" fill="#f4e7c8"/>`)+`<path d="M0 900V760H1600V900Z" fill="#070b24"/>`,
- veil:r=>heads(r,40,28)+`<rect x="0" y="290" width="1600" height="400" fill="#f3f1ff" opacity=".18"/>`+rep(40,i=>`<path d="M${i*40+10} 290V690" stroke="#fff" stroke-opacity=".07" stroke-width="12"/>`)+`<path d="M0 0H1600V200C1100 260 500 260 0 200Z" fill="#fff4d0" opacity=".08"/>`,
- torch:()=>`<path d="M0 0L640 360H960L1600 0Z" fill="#000" opacity=".45"/><path d="M0 900L640 560H960L1600 900Z" fill="#000" opacity=".35"/><rect x="640" y="360" width="320" height="200" fill="#000" opacity=".6"/>`+[[130,330,1],[400,430,0],[560,482,1],[1470,330,0],[1200,430,1],[1040,482,0]].map(([x,y,on])=>`<rect x="${x-5}" y="${y}" width="10" height="34" fill="#2a1c12"/>`+(on?`<circle cx="${x}" cy="${y-8}" r="${Math.abs(800-x)<300?80:150}" fill="url(#gW)" opacity=".55"/><circle cx="${x}" cy="${y-6}" r="7" fill="#ffd9a0"/>`:'')).join(''),
- window:(r,k)=>`<rect width="1600" height="900" fill="#000" opacity=".3"/><path d="M1040 560V300A130 130 0 0 1 1300 300V560Z" fill="#0b1338" stroke="#4a4560" stroke-width="12"/><path d="M1052 520C1110 500 1170 510 1290 490V554H1052Z" fill="#05081c"/><circle cx="1200" cy="420" r="46" fill="url(#gC)"/><circle cx="1200" cy="420" r="4" fill="#dff6ff"/>`+(k==='inquisition'?`<rect x="110" y="150" width="420" height="700" fill="#140f18"/>`+rep(5,i=>`<rect x="110" y="${270+i*130}" width="420" height="10" fill="#241b2a"/>`+rep(9,j=>`<rect x="${126+j*44}" y="${270+i*130-(50+((i*7+j*13)%5)*12)}" width="34" height="${50+((i*7+j*13)%5)*12}" fill="${['#2c2234','#3a2a2a','#262c3e'][(i+j)%3]}"/>`))+`<rect x="590" y="650" width="420" height="28" fill="#1b1520"/><circle cx="650" cy="628" r="70" fill="url(#gW)" opacity=".6"/><circle cx="950" cy="628" r="70" fill="url(#gW)" opacity=".6"/><rect x="646" y="624" width="8" height="26" fill="#efe2c2"/><rect x="946" y="624" width="8" height="26" fill="#efe2c2"/>`:`<rect x="120" y="640" width="560" height="120" rx="10" fill="#141a36"/><rect x="140" y="608" width="150" height="52" rx="14" fill="#262c52"/>`),
- embers:r=>`<ellipse cx="800" cy="980" rx="1100" ry="380" fill="#ff6a2a" opacity=".35"/><path d="M0 900V690L90 620L180 690V640L280 560L380 640V700H460V620L560 540L660 620V700L760 650L860 700V610L980 520L1100 610V680H1200V600L1300 520L1400 600V680L1500 640L1600 680V900Z" fill="#120604"/>`+rep(70,()=>`<circle cx="${r()*1600|0}" cy="${r()*700|0}" r="${(r()*3+1).toFixed(1)}" fill="#ffb070" opacity="${(.3+r()*.6).toFixed(2)}"/>`),
- plain:()=>`<rect x="560" y="150" width="480" height="300" fill="#8a8a92" opacity=".25"/><path d="M800 150V450M560 300H1040" stroke="#2a2a30" stroke-width="10"/><rect x="200" y="640" width="1200" height="30" fill="#1c1c22"/>`+rep(8,i=>`<rect x="${240+i*150}" y="670" width="16" height="120" fill="#1c1c22"/>`),
- niches:()=>{let o='';for(let row=0;row<3;row++)for(let i=0;i<9;i++){const x=60+i*172,y=150+row*210;o+=`<path d="M${x} ${y+150}V${y+50}A50 50 0 0 1 ${x+100} ${y+50}V${y+150}Z" fill="#050507"/><rect x="${x+34}" y="${y+92}" width="32" height="44" rx="6" fill="#3a3640"/><rect x="${x+12}" y="${y+160}" width="76" height="18" fill="#4a4652" opacity=".7"/>`}return o+`<circle cx="800" cy="720" r="330" fill="url(#gW)" opacity=".35"/>`},
- gate:()=>`<rect width="1600" height="900" fill="#05070d" opacity=".55"/><path d="M560 860V380A240 240 0 0 1 1040 380V860Z" fill="#071a2c" stroke="#3a4a5a" stroke-width="18"/><ellipse cx="800" cy="560" rx="210" ry="310" fill="url(#gC)" opacity=".8"/><path d="M610 520L660 560L640 620M990 460L940 500L960 560M700 820L760 780M900 830L850 790" stroke="#8fd8ff" stroke-width="3" fill="none" opacity=".7"/>`,
- terminal:r=>`<circle cx="800" cy="420" r="300" fill="url(#gC)" opacity=".6"/><ellipse cx="800" cy="420" rx="330" ry="330" fill="none" stroke="#8fd8ff" stroke-width="14" opacity=".8"/><rect x="80" y="120" width="300" height="72" rx="6" fill="#0a1430" stroke="#7fd0ff" stroke-opacity=".5"/><text x="230" y="170" text-anchor="middle" fill="#cfefff" font-size="38" font-family="Pretendard Variable,sans-serif">지구행</text>`+crowd(r),
- market:r=>rep(6,i=>`<rect x="${i*280-20}" y="${260+(i%2)*40}" width="260" height="440" fill="${['#e9cfa6','#d9b48c','#f0dcb8'][i%3]}"/>`+rep(2,j=>`<rect x="${i*280+30+j*110}" y="${320+(i%2)*40}" width="60" height="90" fill="#7a5a44" opacity=".5"/>`))+`<path d="M0 210Q400 300 800 210T1600 210" stroke="#5a4030" fill="none" stroke-width="3"/>`+rep(20,i=>{const x=40+i*80,y=210+Math.sin(i/20*Math.PI*2)*-36+40*Math.sin((i%10)/10*Math.PI);return `<path d="M${x-18} ${y|0}H${x+18}L${x} ${(y+40)|0}Z" fill="${['#e85d5d','#4fb3d9','#f2c14e','#7cc47a'][i%4]}"/>`})+rep(3,i=>`<rect x="${120+i*500}" y="600" width="380" height="60" fill="#c8584a"/>`+rep(6,j=>`<rect x="${120+i*500+j*64}" y="600" width="32" height="60" fill="#f5efe4"/>`)+`<rect x="${140+i*500}" y="660" width="340" height="120" fill="#8a5a3a"/>`)+`<path d="M0 780H1600V900H0Z" fill="#b48a64"/>`+rep(6,()=>`<text x="${r()*1500+50|0}" y="${r()*200+120|0}" font-size="${40+r()*30|0}" fill="#fff" opacity=".75">♪</text>`),
- clock:()=>`<rect x="0" y="380" width="680" height="420" fill="#e2c49c"/><rect x="920" y="380" width="680" height="420" fill="#ecd2ab"/><rect x="690" y="140" width="220" height="660" fill="#c99a6b"/><path d="M670 140L800 40L930 140Z" fill="#9a6a44"/><circle cx="800" cy="260" r="80" fill="#f6efe0" stroke="#6a4a30" stroke-width="10"/><path d="M800 260V205M800 260L838 282" stroke="#2a1a10" stroke-width="8" stroke-linecap="round"/><rect x="1000" y="470" width="200" height="260" fill="#f8f4ea"/>`+sigil(1100,580)+`<path d="M0 800H1600V900H0Z" fill="#a98462"/>`,
- counter:()=>`<rect width="1600" height="900" fill="#000" opacity=".2"/><rect x="380" y="160" width="840" height="430" fill="#9fc3e0" fill-opacity=".14" stroke="#7d93b8" stroke-width="10"/><rect x="300" y="590" width="1000" height="70" fill="#2c3550"/><rect x="300" y="660" width="1000" height="240" fill="#1a2036"/><circle cx="1080" cy="560" r="44" fill="#e9eef8" stroke="#3a4560" stroke-width="6"/><path d="M1080 560L1104 534" stroke="#c0303a" stroke-width="5" stroke-linecap="round"/><rect x="460" y="560" width="160" height="30" fill="#c8ccd8" opacity=".6"/>`,
- stairs:()=>`<path d="M0 0L560 380V900H0Z" fill="#000" opacity=".35"/><path d="M1600 0L1040 380V900H1600Z" fill="#000" opacity=".35"/>`+rep(9,i=>{const y=380+i*58,w=480+i*60;return `<rect x="${800-w/2}" y="${y}" width="${w}" height="58" fill="#13283a" stroke="#9cc8e0" stroke-opacity=".25"/>`})
-};
-let gid=0;
-function bgHTML(k){
- const d=BG[k];if(!d)return '';
- if(ART.bg[k])return `<img src="${esc(ART.bg[k])}" alt="">`;
- const g='sky'+(++gid),r=R(k.length*977+k.charCodeAt(0));
- return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d[1]}"/><stop offset="1" stop-color="${d[2]}"/></linearGradient><rect width="1600" height="900" fill="url(#${g})"/>${M[d[3]](r,k)}${d[4]==='dim'?'<rect width="1600" height="900" fill="#000" opacity=".38"/>':''}${d[4]==='frost'?'<rect width="1600" height="900" fill="url(#gF)"/>':''}</svg>`;
-}
-const SIL=`<svg viewBox="0 0 300 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M150 52a64 64 0 1 1 0 128a64 64 0 1 1 0-128ZM150 194c-72 0-118 54-128 152L0 640h300l-22-294C268 248 222 194 150 194Z" style="fill:#0b1030;fill-opacity:.92;stroke:var(--c);stroke-width:3;stroke-opacity:.9"/></svg>`;
-const ORB=`<svg viewBox="0 0 300 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="150" cy="300" r="145" fill="url(#gC)"/><circle cx="150" cy="300" r="38" fill="#e2f6ff" opacity=".85"/></svg>`;
+const FXMAP=[['화면 흔들림','shake'],['섬광','flash'],['휘성 반짝임','star'],['휘성 흐려짐','stardim'],['저 불 밝아짐','core'],['빛무리 밝아짐','glow'],['빛무리 어두워짐','dimglow'],['빛의 실','rise'],['숨 가쁨','pulse'],['포탈','portal'],['도장','stamp'],['냉기','frost'],['발열석','ember'],['화면 줌인','zoom'],['반짝 효과','shine'],['막대그래프','bars'],['저절로 써지는','autowrite'],['홀로 남은','onevoice'],['정적','silence'],['측정기','needle'],['반 박자','halfbeat']];
+const fxKey=s=>{for(const [k,v] of FXMAP)if(s.includes(k))return v;return null};
 
 /* ---------- 대본 읽기 ---------- */
-const RE=/^\[(bg|show|hide|fx|name|overlay|cut|end|choice|label|jump)\b\s*([^\]]*)\]$/;
+const RE=/^\[(bg|cg|cgo|cgend|show|hide|sfx|bgm|fx|note|name|cut|end|choice|label|jump)(?:\s+(.*))?\]$/;
 function parse(src){
  const L=src.split(/\r?\n/),steps=[];
  for(let i=0;i<L.length;i++){
@@ -379,10 +359,10 @@ function parse(src){
   if(l.startsWith('==')){const [n,loc,pov]=l.slice(2).split('|').map(s=>s.trim());steps.push({t:'chap',n,loc,pov});continue}
   const m=l.match(RE);
   if(m){
-   const a=m[2].trim().split(/\s+/).filter(Boolean);
-   if(m[1]==='choice'){const o=[];while(i+1<L.length&&/^\s*-\s/.test(L[i+1])){i++;const [x,y]=L[i].trim().slice(2).split('->');o.push({txt:x.trim(),lab:(y||'').trim()})}steps.push({t:'choice',o})}
-   else if(m[1]==='name')steps.push({t:'name',id:a[0],v:a.slice(1).join(' ')});
-   else steps.push({t:m[1],a});
+   const k=m[1],arg=(m[2]||'').trim();
+   if(k==='choice'){const o=[];while(i+1<L.length&&/^\s*-\s/.test(L[i+1])){i++;const [x,y]=L[i].trim().slice(2).split('->');o.push({txt:x.trim(),lab:(y||'').trim()})}steps.push({t:'choice',o})}
+   else if(k==='name'){const s=arg.indexOf(' ');steps.push({t:'name',id:arg.slice(0,s),v:arg.slice(s+1)})}
+   else steps.push({t:k,arg,a:[arg]});
    continue;
   }
   let spk=null,uns=false;const d=l.match(/^@(\w+)(\?)?\s+(.*)$/);
@@ -391,59 +371,114 @@ function parse(src){
  }
  return steps;
 }
-const fresh=()=>({bg:null,sp:{},names:{},ov:null,chap:null});
-const clone=s=>({bg:s.bg,sp:{...s.sp},names:{...s.names},ov:s.ov,chap:s.chap});
-function apply(st,s){
- if(s.t==='bg')st.bg=s.a[0];
- else if(s.t==='show'){const [id,pos='center',v]=s.a;for(const k in st.sp)if(st.sp[k].id===id)delete st.sp[k];st.sp[pos]={id,v}}
- else if(s.t==='hide'){if(!s.a.length)st.sp={};else for(const k in st.sp)if(st.sp[k].id===s.a[0])delete st.sp[k]}
- else if(s.t==='name')st.names[s.id]=s.v;
- else if(s.t==='overlay')st.ov=s.a[0]==='off'?null:s.a[0];
- else if(s.t==='chap')st.chap=s;
+const fresh=()=>({bg:null,sp:{},names:{},chap:null,cg:null,cgo:null,lia:0,helm:0,mem:0,sigil:0,frost:0,door:0,peek:0,sil:0,zoom:null,black:0,loops:[],bgm:null});
+const clone=s=>({...s,sp:{...s.sp},names:{...s.names},loops:[...s.loops]});
+const pendNew=()=>({fx:[],sfx:[],cmds:[],fadeIn:0,fadeOut:0,cut:0,cutNo:0,end:null,push:0});
+function apply(st,s,P){
+ const a=s.arg;
+ switch(s.t){
+  case 'bg':Object.assign(st,{bg:a,frost:0,door:0,peek:0,zoom:null,black:0,loops:[],sil:0});break;
+  case 'cg':st.cg=a;break;
+  case 'cgo':st.cgo=a;break;
+  case 'cgend':st.cg=null;st.cgo=null;st.lia=0;break;
+  case 'show':{const i=a.indexOf(' '),pos=a.slice(0,i),file=a.slice(i+1),name=file.split('-')[0],id=name==='순례대 기사'?file:name;for(const k in st.sp)if(st.sp[k].id===id)delete st.sp[k];st.sp[pos]={id,file,name};st.door=0;st.sil=0;break}
+  case 'hide':if(!a)st.sp={};else for(const k in st.sp){const id=st.sp[k].id;if(id===a||id.startsWith(a))delete st.sp[k]}st.peek=0;break;
+  case 'name':st.names[s.id]=s.v;break;
+  case 'bgm':st.bgm=a==='off'?null:a;break;
+  case 'sfx':if(LOOPS.includes(a)){if(!st.loops.includes(a))st.loops.push(a)}else P.sfx.push(a);break;
+  case 'cut':st.loops=st.loops.filter(x=>x!=='웅성거림');P.cut=1;break;
+  case 'fx':
+   if(a==='검은 화면')st.black=1;
+   else if(a==='페이드인'){st.black=0;P.fadeIn=1;P.fadeOut=0}
+   else if(a==='페이드아웃')P.fadeOut=1;
+   else if(a==='투구 시야')st.helm=1;else if(a==='투구 시야 해제')st.helm=0;
+   else if(a==='회상 필터')st.mem=1;else if(a==='회상 필터 해제')st.mem=0;
+   else if(a.startsWith('벽 글씨 ['))st.sigil=1;else if(a==='벽 글씨 사라짐')st.sigil=0;
+   else if(a==='서리')st.frost=1;
+   else if(a==='문 너머 목소리')st.door=1;
+   else if(a==='문틈 시야')st.peek=1;
+   else if(a.startsWith('인물 실루엣'))st.sil=1;
+   else if(a.startsWith('배경 확대 ['))st.zoom=(a.match(/\d+/g)||[]).map(Number);
+   else if(a==='배경 확대 해제')st.zoom=null;
+   else if(a.startsWith('이름 칸에'))st.lia=1;
+   else if(a.startsWith('엔딩 카드'))P.end=(a.match(/\[(.*)\]/)||[])[1]||'';
+   else{const k=fxKey(a);if(k==='zoom')P.push=1;else if(k)P.fx.push(k)}
+   break;
+ }
 }
 function compile(steps){
- const st=fresh(),pages=[],labels={},chaps=[];let fx=[],cut=0,chap=null,no=0;
+ const st=fresh(),pages=[],labels={},chaps=[];let no=0,P=pendNew(),chap=null;
  steps.forEach((s,i)=>{
-  if(s.t==='label')labels[s.a[0]]=i;
-  if(s.t==='fx'){fx.push(s.a[0]);return}
-  if(s.t==='cut'){cut=++no;return}
-  if(s.t==='chap'){chap=s;s.no=++no}
-  apply(st,s);
-  if(s.t==='page'){
-   s.p=pages.length;
-   if(chap){chap.p=s.p;chap.povName=chap.pov==='narrator'?'전지적 시점':(st.names[chap.pov]||CH[chap.pov]?.n||'');chaps.push(chap)}
-   pages.push({si:i,st:clone(st),fx,cut,chap,no:++no});fx=[];cut=0;chap=null;
-  }
+  if(s.t==='label'){labels[s.a[0]]=i;return}
+  if(s.t==='chap'){chap=s;s.no=++no;st.chap=s;return}
+  if(s.t==='cut')P.cutNo=++no;
+  if(s.t!=='page'){if(!['jump','choice','end'].includes(s.t)){apply(st,s,P);P.cmds.push(s)}return}
+  s.p=pages.length;
+  if(chap){chap.p=s.p;chap.povName=chap.pov==='narrator'?'전지적 시점':(st.names[chap.pov]||CH[chap.pov]?.n||'');chaps.push(chap)}
+  pages.push({si:i,st:clone(st),P,chap,no:++no});
+  if(P.fadeOut)st.black=1;
+  P=pendNew();chap=null;
  });
  return {steps,pages,labels,chaps};
 }
 
+/* ---------- 소리 ---------- */
+let muted=false;try{muted=localStorage.getItem('chaeaedol-mute')==='1'}catch(e){}
+const loopsOn={};
+function fadeTo(a,v,ms,done){const from=a.volume,t0=performance.now();const tick=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(v-from)*k));if(k<1)requestAnimationFrame(tick);else done&&done()};tick()}
+function playSfx(n){if(muted||!has('sfx',n))return;const a=new Audio(url('sfx',n));a.volume=.85;a.play().catch(()=>{})}
+function syncLoops(list){
+ for(const n in loopsOn)if(muted||!list.includes(n)){const a=loopsOn[n];delete loopsOn[n];fadeTo(a,0,700,()=>a.pause())}
+ if(muted)return;
+ for(const n of list)if(!loopsOn[n]&&has('sfx',n)){const a=new Audio(url('sfx',n));a.loop=true;a.volume=0;a.play().catch(()=>{});fadeTo(a,.5,900);loopsOn[n]=a}
+}
+function setMute(v){muted=v;try{localStorage.setItem('chaeaedol-mute',v?'1':'0')}catch(e){}$('muteBtn').setAttribute('aria-pressed',String(v));$('muteBtn').textContent=v?'소리 켜기':'소리 끄기';syncLoops(v||!S||mode!=='play'?[]:S.pages[pIdx]?.st.loops||[])}
+
 /* ---------- 무대 ---------- */
-const stage=$('stage'),tb=$('tb'),tx=$('tx'),np=$('np'),spEl=$('sp'),fxEl=$('fx'),panel=$('panel'),pb=$('pb');
+const stage=$('stage'),tb=$('tb'),tx=$('tx'),np=$('np'),spEl=$('sp'),fxEl=$('fx'),panel=$('panel'),pb=$('pb'),blk=$('blk');
 const KEY='chaeaedol-elia1';
-let MAIN=null,S=null,cur=-1,pIdx=-1,mode='title',auto=false,autoT=0,busy=false,cardT=0,bgKey=null,flip=false,spSig='',typing=false,tChars=[],tRaf=0,tStart=0,tab='script';
+let MAIN=null,S=null,cur=-1,pIdx=-1,mode='title',auto=false,autoT=0,busy=false,cardT=0,bgKey=undefined,flip=false,spSig='',typing=false,tChars=[],tRaf=0,tStart=0,tab='script',cgKey=null,cgoKey=null;
 const save=p=>{if(S!==MAIN)return;try{localStorage.setItem(KEY,String(p))}catch(e){}};
 const saved=()=>{try{const v=localStorage.getItem(KEY);return v==null?-1:+v}catch(e){return -1}};
 function setMode(m){mode=m;stage.classList.toggle('titlemode',m==='title');stage.classList.toggle('endmode',m==='end')}
 function setBg(k,anim){
  if(k===bgKey)return;bgKey=k;
  const a=$('bgA'),b=$('bgB'),on=flip?a:b,off=flip?b:a;flip=!flip;
- on.innerHTML=bgHTML(k);on.classList.toggle('mem',BG[k]?.[4]==='mem');
+ on.innerHTML=k&&has('bg',k)?`<img src="${esc(url('bg',k))}" alt="">`:'';
  if(!anim){on.style.transition=off.style.transition='none';requestAnimationFrame(()=>{on.style.transition=off.style.transition=''})}
  on.classList.add('on');off.classList.remove('on');
- $('slot').textContent=BG[k]&&!ART.bg[k]?'배경 자리 · '+BG[k][0]:'';
+ stage.classList.toggle('st-station',k==='칸토 시계탑 정류장-낮');
 }
-function setSprites(sp,spk){
+function setZoom(z){
+ const w=$('bgw');
+ if(!z||z.length<4){w.style.transform='';return}
+ const [x1,x2,y1,y2]=z,cx=(x1+x2)/2/1920,cy=(y1+y2)/2/1080,s=Math.min(1920/(x2-x1),1080/(y2-y1))*.92;
+ w.style.transform=`scale(${s.toFixed(3)}) translate(${((.5-cx)*100).toFixed(2)}%,${((.5-cy)*100).toFixed(2)}%)`;
+}
+function setCg(cg,cgo,lia){
+ const c=$('cg');
+ if(cg!==cgKey){cgKey=cg;if(cg&&has('cg',cg)){$('cgImg').src=url('cg',cg);c.classList.add('on')}else c.classList.remove('on')}
+ const o=$('cgo');
+ if(cgo!==cgoKey){cgoKey=cgo;if(cgo&&has('cg',cgo)){const im=$('cgoImg');im.onload=()=>{$('cgob').style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight};im.src=url('cg',cgo);o.classList.add('on');const bx=$('cgob');bx.style.animation='none';void bx.offsetWidth;bx.style.animation=''}else o.classList.remove('on')}
+ const r=$('resume');r.classList.toggle('on',cgo==='가짜 이력서');r.classList.toggle('lia',!!lia);
+}
+function setSprites(sp,spkName){
  const sig=JSON.stringify(sp);
- if(sig!==spSig){spSig=sig;spEl.innerHTML=Object.entries(sp).map(([pos,{id,v}])=>{const c=CH[id]||{n:id,c:'#ccc'},src=ART.ch[id+(v?'.'+v:'')]||ART.ch[id];return `<div class="sp" data-id="${esc(id)}" data-pos="${esc(pos)}" style="--c:${c.c}">${src?`<img src="${esc(src)}" alt="${esc(c.n)}">`:(c.orb?ORB:SIL)+`<span class="spl">${esc(c.n)} 자리</span>`}</div>`}).join('')}
- let hit=false;for(const el of spEl.children){const t=el.dataset.id===spk;el.classList.toggle('talk',t);hit=hit||t}
+ if(sig!==spSig){spSig=sig;spEl.innerHTML=Object.entries(sp).map(([pos,{id,file,name}])=>`<div class="sp" data-id="${esc(id)}" data-name="${esc(name)}" data-pos="${esc(pos)}" style="--s:${SCALE[name]||1}">${has('ch',file)?`<img src="${esc(url('ch',file))}" alt="${esc(name)}">`:''}</div>`).join('')}
+ let hit=false;for(const el of spEl.children){const t=!!spkName&&el.dataset.name===spkName;el.classList.toggle('talk',t);hit=hit||t}
  spEl.classList.toggle('has-talk',hit);
 }
 function playFx(list){
  for(const n of list){
   if(n==='shake'){stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake');continue}
-  const d=document.createElement('div');d.className='f f-'+n;if(n==='stamp')d.textContent='등급 외';
-  fxEl.appendChild(d);setTimeout(()=>d.remove(),2600);
+  const d=document.createElement('div');d.className='f f-'+n;
+  if(n==='stamp')d.textContent='등급 외';
+  if(n==='bars')d.innerHTML='<i style="height:35%"></i><i style="height:55%;animation-delay:.15s"></i><i style="height:80%;animation-delay:.3s"></i><i style="height:100%;animation-delay:.45s"></i>';
+  if(n==='needle')d.innerHTML='<i></i>';
+  if(n==='autowrite')d.innerHTML='<i></i><i style="animation-delay:.4s;width:85%"></i><i style="animation-delay:.8s;width:92%"></i><i style="animation-delay:1.2s;width:60%"></i>';
+  if(n==='halfbeat')d.textContent=tx.textContent;
+  if(n==='silence'){for(const k in loopsOn)fadeTo(loopsOn[k],.08,400,()=>setTimeout(()=>loopsOn[k]&&fadeTo(loopsOn[k],.5,900),1600))}
+  fxEl.appendChild(d);setTimeout(()=>d.remove(),3200);
  }
 }
 const kind=t=>/^♪/.test(t)?'song':/^\[.*\]$/.test(t)?'sign':(/^'[^']*'$/.test(t)||/^‘[^’]*’$/.test(t))?'inner':'';
@@ -454,27 +489,32 @@ function type(text){
  if(REDUCED)finish();else step();
 }
 function finish(){cancelAnimationFrame(tRaf);tx.innerHTML=fmt(tChars.join(''));done()}
-function done(){typing=false;tb.classList.add('done');clearTimeout(autoT);if(auto&&mode==='play')autoT=setTimeout(()=>{if(auto&&mode==='play'&&!typing&&panel.hidden)next()},800+tChars.length*70)}
+function done(){typing=false;tb.classList.add('done');clearTimeout(autoT);if(auto&&mode==='play')autoT=setTimeout(()=>{if(auto&&mode==='play'&&!typing&&panel.hidden)next()},900+tChars.length*70)}
 function showCard(c){
  const el=$('card');el.innerHTML=`<span class="rep">𝄇</span><b>${esc(c.n)}</b><span class="rep">𝄆</span><p>${esc(c.loc)}</p><small>시점 · ${esc(c.povName)}</small>`;
  el.hidden=false;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(cardT);cardT=setTimeout(()=>{el.hidden=true},2800);
 }
+const pre=new Set();
+function preload(p){for(let i=p+1;i<Math.min(p+10,S.pages.length);i++){const st=S.pages[i].st;[['bg',st.bg],['cg',st.cg],['cg',st.cgo],...Object.values(st.sp).map(x=>['ch',x.file])].forEach(([k,n])=>{if(n&&has(k,n)&&!pre.has(k+n)){pre.add(k+n);const im=new Image();im.src=url(k,n)}})}}
 function show(p,anim){
- const pg=S.pages[p],s=S.steps[pg.si];pIdx=p;cur=pg.si;
+ const pg=S.pages[p],s=S.steps[pg.si],st=pg.st,P=pg.P;pIdx=p;cur=pg.si;
  const draw=()=>{
-  setBg(pg.st.bg,anim);
-  const spk=s.spk;setSprites(pg.st.sp,spk);
-  $('ov').classList.toggle('on',pg.st.ov==='sigil');
+  setBg(st.bg,anim);setZoom(st.zoom);setCg(st.cg,st.cgo,st.lia);
+  const spk=s.spk;setSprites(st.sp,SPK2SP[spk]||null);
+  for(const k of ['helm','mem','sigil','frost','door','peek','sil'])stage.classList.toggle(k,!!st[k]);
+  $('scene').classList.toggle('push',!!P.push);
+  if(anim&&P.fadeIn&&!REDUCED){blk.style.transition='none';blk.classList.add('on');void blk.offsetWidth;blk.style.transition='';requestAnimationFrame(()=>blk.classList.toggle('on',!!st.black))}else{blk.classList.toggle('on',!!st.black)}
   stage.classList.toggle('voice',spk==='voice');
   const k=kind(s.text);tx.className='tx '+k;
-  tb.dataset.pov=pg.st.chap?.pov||'';
-  if(spk&&spk!=='voice'){np.textContent=pg.st.names[spk]||CH[spk]?.n||spk;np.style.setProperty('--c',CH[spk]?.c||'#8fd3ff')}else np.textContent='';
-  if(anim&&pg.fx.length)playFx(pg.fx);
-  if(anim&&pg.chap)showCard(pg.chap);
+  tb.dataset.pov=st.chap?.pov||'';
+  if(spk&&spk!=='voice'){np.textContent=st.names[spk]||CH[spk]?.n||spk;np.style.setProperty('--c',CH[spk]?.c||'#8fd3ff')}else np.textContent='';
+  syncLoops(st.loops);
+  if(anim){P.sfx.forEach(playSfx);if(pg.chap)showCard(pg.chap)}
   if(anim&&k!=='sign')type(s.text);else{tChars=Array.from(s.text.replace(/ \/\/ /g,'\n'));finish()}
-  markChap(p);save(p);if(!panel.hidden&&tab==='script')markLog();
+  if(anim&&P.fx.length)playFx(P.fx);
+  markChap(p);save(p);preload(p);if(!panel.hidden&&tab==='script')markLog();
  };
- if(anim&&pg.cut&&!REDUCED){busy=true;stage.classList.remove('cutting');void stage.offsetWidth;stage.classList.add('cutting');setTimeout(()=>{busy=false;draw()},340)}else draw();
+ if(anim&&P.cut&&!REDUCED){busy=true;stage.classList.remove('cutting');void stage.offsetWidth;stage.classList.add('cutting');setTimeout(()=>{busy=false;draw()},340)}else draw();
 }
 function go(i){
  while(i<S.steps.length){
@@ -487,7 +527,13 @@ function go(i){
  }
  ending();
 }
-function next(){if(mode!=='play'||busy)return;$('card').hidden=true;if(typing){finish();return}go(cur+1)}
+function next(){
+ if(mode!=='play'||busy)return;$('card').hidden=true;
+ if(typing){finish();return}
+ const P=S.pages[pIdx]?.P;
+ if(P&&P.fadeOut&&!REDUCED){busy=true;blk.classList.add('on');setTimeout(()=>{busy=false;go(cur+1)},750);return}
+ go(cur+1);
+}
 function prev(){if(mode!=='play'||busy||pIdx<=0)return;show(pIdx-1,false)}
 function choose(s){
  const box=$('choice');setMode('choice');
@@ -496,18 +542,20 @@ function choose(s){
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();box.hidden=true;setMode('play');const lab=s.o[+b.dataset.k].lab;go(lab in S.labels?S.labels[lab]:cur+1)};
 }
 function ending(){
- setAuto(false);setMode('end');
- const demo=S!==MAIN;
- $('endT').textContent=demo?'연출 미리보기 끝':'상편 끝';
- $('endP').textContent=demo?'선택지와 휘성의 목소리 연출은 이렇게 들어갑니다. 실제 장면과 문구는 원고가 정해지면 넣습니다.':'하편(8~13장)은 다음 갱신에서 이어집니다.';
- $('endB').textContent=demo?'이야기로 돌아가기':'처음 화면으로';
- if(!demo)try{localStorage.removeItem(KEY)}catch(e){}
+ setAuto(false);setMode('end');syncLoops([]);
+ const demo=S!==MAIN,last=S.pages[S.pages.length-1]?.P.end;
+ if(demo){$('endT').textContent='연출 미리보기 끝';$('endP').textContent='선택지와 휘성의 목소리 연출은 이렇게 들어갑니다. 실제 장면과 문구는 원고가 정해지면 넣습니다.';$('endB').textContent='이야기로 돌아가기'}
+ else{const [t,sub]=(last||'신성하고 거룩하며 격조 높은 잠입작전 · 상편 - END').split(' · ');$('endT').textContent=t;$('endP').textContent=(sub||'상편 - END')+' · 하편(8~13장)은 다음 갱신에서 이어집니다.';$('endB').textContent='처음 화면으로';try{localStorage.removeItem(KEY)}catch(e){}}
+}
+function resetStage(){
+ for(const k of ['helm','mem','sigil','frost','door','peek','sil','voice'])stage.classList.remove(k);
+ $('scene').classList.remove('push');blk.classList.remove('on');setZoom(null);setCg(null,null,0);spSig='';setSprites({},null);
 }
 function toTitle(){
  setAuto(false);$('choice').hidden=true;$('card').hidden=true;
  if(S!==MAIN)S=MAIN;
- setMode('title');stage.classList.remove('voice');spSig='';setSprites({},null);$('ov').classList.remove('on');setBg('tower_night',true);$('slot').textContent='';
- const sv=saved(),rb=$('resume');
+ setMode('title');resetStage();syncLoops([]);setBg('계곡 원경-밤',true);
+ const sv=saved(),rb=$('resume2');
  if(MAIN&&sv>0&&sv<MAIN.pages.length){const c=[...MAIN.chaps].reverse().find(c=>c.p<=sv);rb.textContent='이어서 · '+(c?c.n+'장':'');rb.hidden=false}else rb.hidden=true;
  markChap(-1);
 }
@@ -519,7 +567,24 @@ function markChap(p){
  for(const li of $('chaps').children)li.classList.toggle('cur',!!c&&li.dataset.n===c.n);
 }
 
-/* ---------- 대본 · 일러스트 자리 패널 ---------- */
+/* ---------- 대본 · 리소스 패널 ---------- */
+const POSN={left:'좌',center:'중앙',right:'우'};
+function cueLabel(s){
+ const a=s.arg;
+ switch(s.t){
+  case 'bg':return ['배경 · '+a,!has('bg',a)];
+  case 'cg':return ['컷씬 · '+a,!has('cg',a)];
+  case 'cgo':return ['컷씬(겹침) · '+a,!has('cg',a)];
+  case 'cgend':return ['컷씬 끝'];
+  case 'show':{const i=a.indexOf(' '),f=a.slice(i+1);return ['스탠딩 · '+f+' ('+POSN[a.slice(0,i)]+')',!has('ch',f)]}
+  case 'hide':return [a?'퇴장 · '+a:'전원 퇴장'];
+  case 'sfx':return ['효과음 · '+a,!has('sfx',a)];
+  case 'bgm':return [a==='off'?'음악 끔':'음악 · '+a+' (준비 중)',a!=='off'];
+  case 'fx':return ['연출 · '+a];
+  case 'note':return ['메모 · '+a,true];
+ }
+ return null;
+}
 function openPanel(t){tab=t||tab;panel.hidden=false;setAuto(false);renderPanel();panel.querySelector(`[data-t="${tab}"]`).focus()}
 function closePanel(){panel.hidden=true;if(mode==='play')stage.focus({preventScroll:true})}
 function renderPanel(){
@@ -527,29 +592,28 @@ function renderPanel(){
  if(!MAIN){pb.innerHTML='<p class="hint">대본을 불러오는 중입니다.</p>';return}
  const T=MAIN;
  if(tab==='script'){
-  let prevPg=null,h=`<p class="hint">원고 1~7장을 문장 그대로 ${T.pages.length}개 화면으로 나눴습니다. 줄을 누르면 그 장면으로 갑니다. 앞의 # 번호는 가이드 시트의 번호와 같습니다. <b>화자 확인</b> 표시는 누가 한 말인지 원고만으로 확실하지 않아 추정한 줄입니다.</p>`;
+  let h=`<p class="hint">원고 1~7장을 문장 그대로 ${T.pages.length}개 화면으로 나눴습니다. 줄을 누르면 그 장면으로 갑니다. 앞의 # 번호는 가이드 시트의 번호와 같고, 칩은 가이드 시트에서 옮긴 연출입니다. 노란 칩은 확인이 필요하거나 아직 없는 리소스입니다.</p>`;
   T.pages.forEach((pg,p)=>{
-   const s=T.steps[pg.si],cues=[];
+   const s=T.steps[pg.si];
    if(pg.chap)h+=`<h4><span class="no">#${pg.chap.no}</span> <span class="rep">𝄇</span> ${esc(pg.chap.n)} <span class="rep">𝄆</span> ${esc(pg.chap.loc)}</h4>`;
-   if(pg.cut)h+=`<div class="cutrow"><span class="no">#${pg.cut}</span> 장면 구분</div>`;
-   if(!prevPg||prevPg.st.bg!==pg.st.bg)cues.push(['배경 · '+(BG[pg.st.bg]?.[0]||pg.st.bg)]);
-   const was=prevPg?Object.values(prevPg.st.sp).map(x=>x.id):[];
-   const ent=Object.values(pg.st.sp).map(x=>x.id).filter(id=>!was.includes(id));
-   if(ent.length)cues.push(['등장 · '+ent.map(id=>CH[id]?.n||id).join(', ')]);
-   if(pg.fx.length)cues.push(['효과 · '+pg.fx.map(f=>FXN[f]||f).join(', ')]);
-   if(s.uns)cues.push(['화자 확인','warn']);
+   if(pg.P.cutNo)h+=`<div class="cutrow"><span class="no">#${pg.P.cutNo}</span> 장면 구분</div>`;
+   const cues=pg.P.cmds.map(cueLabel).filter(Boolean);
+   if(s.uns)cues.push(['화자 확인',true]);
    const who=s.spk?(s.spk==='voice'?CH.voice.n:(pg.st.names[s.spk]||CH[s.spk]?.n||s.spk)):'';
    h+=`<button class="ln" data-p="${p}">${cues.length?`<span class="cues">${cues.map(([c,w])=>`<i${w?' class="warn"':''}>${esc(c)}</i>`).join('')}</span>`:''}<span class="who"><span class="no">#${pg.no}</span>${esc(who)}</span><span class="say">${fmt(s.text.replace(/ \/\/ /g,'\n'))}</span></button>`;
-   prevPg=pg;
   });
   pb.innerHTML=h;markLog(true);
  }else{
-  const bgUse={},chUse={};
-  T.pages.forEach(pg=>{const b=pg.st.bg;bgUse[b]=bgUse[b]||{n:0,ch:new Set()};bgUse[b].n++;bgUse[b].ch.add(pg.st.chap?.n);for(const {id,v} of Object.values(pg.st.sp)){const k=id+(v?'.'+v:'');chUse[k]=chUse[k]||{n:0,ch:new Set()};chUse[k].n++;chUse[k].ch.add(pg.st.chap?.n)}});
-  const row=(name,key,u,ready)=>`<tr><td>${esc(name)}<br><code>${esc(key)}</code></td><td>${[...u.ch].map(esc).join(', ')}장</td><td class="n">${u.n}</td><td>${ready?'들어감':'자리만'}</td></tr>`;
-  pb.innerHTML=`<div class="art"><p class="hint">상편에 필요한 배경 ${Object.keys(bgUse).length}곳과 스탠딩 ${Object.keys(chUse).length}명입니다. 파일 이름을 아래 영문 이름으로 맞춰 주시면 그대로 자리에 넣습니다. 엘리아는 1인칭 화자라 상편에서는 무대에 서지 않습니다.</p>
-<h4>배경</h4><table><thead><tr><th>장소</th><th>장</th><th>화면 수</th><th>상태</th></tr></thead><tbody>${Object.entries(bgUse).map(([k,u])=>row(BG[k]?.[0]||k,k,u,ART.bg[k])).join('')}</tbody></table>
-<h4>스탠딩</h4><table><thead><tr><th>인물</th><th>장</th><th>화면 수</th><th>상태</th></tr></thead><tbody>${Object.entries(chUse).sort((a,b)=>b[1].n-a[1].n).map(([k,u])=>row(CH[k.split('.')[0]]?.n||k,k,u,ART.ch[k])).join('')}</tbody></table></div>`;
+  const use={bg:{},cg:{},ch:{},sfx:{}},KIND={bg:'bg',cg:'cg',cgo:'cg',show:'ch',sfx:'sfx'};
+  T.pages.forEach(pg=>pg.P.cmds.forEach(s=>{const k=KIND[s.t];if(!k)return;const n=s.t==='show'?s.arg.slice(s.arg.indexOf(' ')+1):s.arg;use[k][n]=(use[k][n]||0)+1}));
+  const NM={bg:'배경',cg:'컷씬',ch:'스탠딩',sfx:'효과음'};
+  let h=`<div class="art"><p class="hint">대본이 부르는 리소스와 사이트에 들어 있는 파일을 맞춰 본 표입니다. 배경 음악은 아직 없습니다.</p>`;
+  for(const k of ['bg','cg','ch','sfx']){
+   const names=[...new Set([...Object.keys(use[k]),...Object.keys(ASSETS[k]||{})])].sort((a,b)=>a.localeCompare(b,'ko'));
+   const miss=names.filter(n=>use[k][n]&&!has(k,n)).length,spare=names.filter(n=>!use[k][n]).length;
+   h+=`<h4>${NM[k]} ${names.length-spare}종${miss?` · 없음 ${miss}`:''}${spare?` · 예비 ${spare}`:''}</h4><table><thead><tr><th>이름</th><th>쓰는 횟수</th><th>상태</th></tr></thead><tbody>${names.map(n=>`<tr><td>${esc(n)}</td><td class="n">${use[k][n]||0}</td><td${use[k][n]&&!has(k,n)?' class="miss"':''}>${has(k,n)?(use[k][n]?'들어감':'예비(대본에 없음)'):'파일 없음'}</td></tr>`).join('')}</tbody></table>`;
+  }
+  pb.innerHTML=h+'</div>';
  }
 }
 function markLog(scroll){
@@ -570,6 +634,7 @@ document.addEventListener('click',e=>{
  else if(a==='resume'){const sv=saved();if(MAIN&&sv>=0){S=MAIN;jump(sv)}}
  else if(a==='prev')prev();
  else if(a==='auto')setAuto(!auto);
+ else if(a==='mute')setMute(!muted);
  else if(a==='log')openPanel('script');
  else if(a==='close')closePanel();
  else if(a==='home'||a==='again')toTitle();
@@ -584,15 +649,11 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();next()}
  else if(e.key==='ArrowLeft'){e.preventDefault();prev()}
 });
-$('demoBtn').addEventListener('click',()=>{
- S=compile(parse(DEMO));document.getElementById('play').scrollIntoView({behavior:REDUCED?'auto':'smooth'});jump(0);
-});
-
+document.addEventListener('visibilitychange',()=>{if(document.hidden)syncLoops([]);else if(mode==='play'&&S)syncLoops(S.pages[pIdx]?.st.loops||[])});
 const DEMO=`== 0 | 연출 미리보기 | narrator
-[bg tower_night]
-[hide]
+[bg 대성당 종탑-자정]
 선택지 연출을 확인하기 위한 시험 장면입니다. 실제 이야기에는 아직 들어가 있지 않습니다.
-[fx star]
+[fx 휘성 반짝임]
 @voice 휘성의 목소리가 들어갈 자리
 [choice]
 - 첫 번째 선택지 -> a
@@ -604,6 +665,7 @@ const DEMO=`== 0 | 연출 미리보기 | narrator
 두 번째 선택지를 골랐을 때 이어지는 장면 자리입니다.
 [label e]
 [end]`;
+$('demoBtn').addEventListener('click',()=>{S=compile(parse(DEMO));resetStage();document.getElementById('play').scrollIntoView({behavior:REDUCED?'auto':'smooth'});jump(0)});
 
 /* ---------- 아카이브 ---------- */
 const RELAY=[
@@ -613,7 +675,7 @@ const RELAY=[
 $('entries').innerHTML=RELAY.map(e=>`<li class="entry"><div class="no">${esc(e.no)}</div><div>${e.title?`<h3>${esc(e.title)}</h3>`:'<h3 class="tbd">제목 미기재</h3>'}<p class="meta">${esc(e.meta)}</p>${e.ex?`<blockquote>${esc(e.ex)}</blockquote>`:''}</div><div class="acts">${e.play?'<button class="pri" data-a="read">비주얼 노벨로 읽기</button>':''}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">원글 보기</a>`:''}</div></li>`).join('');
 
 /* ---------- 시작 ---------- */
-setBg('tower_night',false);
+setBg('계곡 원경-밤',false);setMute(muted);
 const boot=data=>{
  fetch('elia-1.txt').then(r=>r.ok?r.text():Promise.reject(r.status)).then(src=>{
   MAIN=S=compile(parse(src));

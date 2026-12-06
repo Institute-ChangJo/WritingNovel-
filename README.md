@@ -9,49 +9,27 @@
 | --- | --- |
 | `index.html` | 사이트 전체 (비주얼 노벨 엔진, 세계관, 아카이브) |
 | `elia-1.txt` | 엘리아 편 상편(1~7장) 비주얼 노벨 대본 |
-| `img/bg/` | 배경 일러스트 |
-| `img/ch/` | 인물 스탠딩 일러스트 |
+| `assets/bg/` · `ch/` · `cg/` · `sfx/` | 배경 · 스탠딩 · 컷씬 · 효과음 (영문 번호 파일) |
+| `assets/manifest.json` | 한글 리소스 이름 → 파일 번호 대응표 (index.html 안의 `ASSETS`와 같음) |
 | `.nojekyll` | GitHub Pages가 파일을 가공하지 않고 그대로 올리게 하는 표시 |
 
 ## 대본 형식 (`elia-1.txt`)
 
-한 줄이 클릭 한 번입니다.
+가이드 시트(`최애돌비주얼노벨가이드시트_상편초안.xlsx`)의 배경/컷씬·스탠딩·연출 열을 옮긴 것입니다. 한 줄이 클릭 한 번입니다.
 
 ```
 == 2 | 마탑 32층 · 정례 회의실 | jerry     장 번호 | 장소 | 시점 인물
-[bg council]                               배경 바꾸기
-[show hael right]                          인물 등장 (left / center / right, 뒤에 표정)
-[hide hael]   [hide]                       인물 퇴장 / 전부 퇴장
-[name elia 리아]                           이름표 바꾸기
-[fx shake]                                 효과 (star, core, glow, flash, rise, pulse, portal, stamp, frost, ember)
-[cut]                                      장 안의 장면 전환 (원고의 𝄞)
-@hael “안 들어가?”                          대사 (@인물 ID)
-그 외의 줄                                  지문
-" // "                                     같은 화면 안의 줄바꿈
-```
-
-선택지(휘성의 목소리 연출용):
-
-```
-@voice 휘성의 목소리 문장
-[choice]
-- 선택지 문구 -> a
-- 선택지 문구 -> b
-[label a]
-...
-[jump e]
-```
-
-## 일러스트 넣기
-
-`index.html` 안의 `ART` 에 경로를 적으면 임시 그림 대신 실제 그림이 나옵니다.
-
-```js
-ART.bg.halo_door = 'img/bg/광륜의 방 문 앞.jpg';
-ART.ch['elia.기쁨'] = 'img/ch/엘리아-기쁨.png';
+[bg 마탑 32층 정례 회의실-낮]               배경
+[cg 두 개의 빛] / [cgo 가짜 이력서] / [cgend]   컷씬 / 겹치는 컷씬 / 컷씬 끝
+[show left 하엘-기본]                       스탠딩 (left / center / right)
+[hide 하엘]   [hide]                        퇴장 / 전원 퇴장
+[sfx 종 웅]                                 효과음 (바람·웅성거림·불타는·촛불·횃불·빗자루·물결은 반복 재생)
+[bgm 고요한 밤의 음악]                      배경 음악 (파일 준비 중)
+[fx 화면 흔들림]                            연출 (시트의 *표시 그대로)
+[name elia 리아]                            이름표 바꾸기
+@hael “안 들어가?”                          대사, 그 외의 줄은 지문
 ```
 
 ## 배포
 
-GitHub Pages 설정에서 `main` 브랜치의 루트(`/`)를 배포 대상으로 고르면
-`https://institute-changjo.github.io/WritingNovel-/` 에 올라갑니다.
+`main` 브랜치의 루트(`/`)를 GitHub Pages로 배포합니다: `https://institute-changjo.github.io/WritingNovel-/`
