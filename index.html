@@ -167,6 +167,67 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 @media(max-width:960px){.chars .ctabs{flex-direction:row;padding:24px 10px 30px;gap:8px}.chars .ctabs li{margin-top:0}.chars .ctabs button{width:150px}.chars .ctabs button[aria-selected=true]{translate:0 -10px}.chars .ctabs button[aria-selected=true] .disc{translate:0 -26px}.chars .ctabs button:hover{translate:0 -4px}.chars .ctabs button:hover .disc{translate:0 -12px}}
 @media (prefers-reduced-motion:reduce){.chars .ctabs .disc,.cstage .vinyl::before{animation:none!important}}
 </style>
+<style>
+/* 세계관: 사선 필름 */
+.filmzone{position:relative;height:clamp(540px,46vw,660px);margin:10px calc(-1*max(5vw,16px)) 40px}
+.film{position:absolute;z-index:1;left:-12%;right:-12%;top:52%;translate:0 -50%;rotate:-6deg;background:#121019;padding:34px 0 0;box-shadow:0 30px 60px rgba(40,20,90,.35);transition:translate 1.2s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.film:not(.on){translate:40% -50%;opacity:0}
+.film::before,.film::after{content:'';position:absolute;left:0;right:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='14'%3E%3Crect x='7' y='1' width='16' height='12' rx='3' fill='%23f6f1ff'/%3E%3C/svg%3E") repeat-x}
+.film::before{top:12px}
+.film::after{top:calc(34px + var(--fh,230px) + 12px)}
+.fedge{position:absolute;left:0;right:0;top:0;height:12px;display:flex;justify-content:space-around;font:700 8.5px/12px var(--en);letter-spacing:.2em;color:#ffb35a;opacity:.85;white-space:nowrap;overflow:hidden}
+.frames{display:flex;gap:16px;padding:0 0 0 16px;height:var(--fh,230px);overflow:hidden;margin-bottom:38px}
+.frame{flex:none;position:relative;height:100%;aspect-ratio:4/3;border:0;padding:0;border-radius:6px;overflow:hidden;background:#000;cursor:pointer;opacity:.55;filter:saturate(.7);transition:opacity .3s,filter .3s,translate .3s,box-shadow .3s}
+.frame.fill{cursor:default;opacity:.22;filter:grayscale(1) brightness(.7)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame .fn{position:absolute;left:8px;bottom:6px;font:700 10px/1 var(--en);letter-spacing:.2em;color:#ffb35a}
+.frame.main:hover{opacity:.85}
+.frame[aria-selected=true]{opacity:1;filter:none;translate:0 -6px;box-shadow:0 0 0 3px #fff,0 0 30px rgba(255,255,255,.35)}
+.fcap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:start;padding:0 0 30px;color:#fff;min-height:120px;padding-left:calc(12% / 1.24 + max(5vw,16px) + 10px);padding-right:calc(12% / 1.24 + max(5vw,16px))}
+.fcap .fk{grid-row:1/4;font:700 11px/1.3 var(--en);letter-spacing:.22em;color:#ffb35a;padding-top:8px}
+.fcap h3{font:400 clamp(30px,3.4vw,44px)/1.05 var(--disp);color:#fff}
+.fcap .nm{margin:0;font:14px/1.5 var(--serif);color:#c9c0ff}
+.fcap p{margin:0;font-size:15.5px;line-height:1.65;color:#e9e5ff;max-width:62ch}
+.fcap.swap>*{animation:capin .45s ease both}
+@keyframes capin{from{opacity:0;translate:0 8px}}
+.fcan{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 14px 18px rgba(40,20,90,.3))}
+@media(max-width:860px){.film{rotate:-3deg;left:-4%;right:-4%}.frames{overflow-x:auto;scroll-snap-type:x mandatory}.frame{scroll-snap-align:center}.fcap{grid-template-columns:minmax(0,1fr);padding-left:calc(4% + 20px);padding-right:calc(4% + 20px)}.fcap .fk{grid-row:auto}.filmzone{height:520px}}
+/* TV: 아카이브 슬라이드쇼 송출 */
+.synop{align-items:center}
+.tv{position:relative;padding-top:58px;max-width:620px;justify-self:center;width:100%}
+.tvant{position:absolute;left:50%;top:0;width:140px;height:64px;translate:-50% 0}
+.tvant::before,.tvant::after{content:'';position:absolute;bottom:0;width:3px;height:70px;background:linear-gradient(#bfb6dc,#6f6894);border-radius:2px;transform-origin:bottom}
+.tvant::before{left:66px;rotate:-32deg}.tvant::after{left:70px;rotate:28deg}
+.tvbody{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:16px;padding:20px;border-radius:30px;background:linear-gradient(160deg,#d8ccff,#b7a4ff 55%,#9e88f5);box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -6px 0 rgba(60,30,150,.2),0 24px 40px rgba(90,60,190,.3)}
+.tvbody::before{content:'';position:absolute;left:50%;top:-14px;width:60px;height:22px;translate:-50% 0;border-radius:30px 30px 6px 6px;background:#9e88f5}
+.tvscreen{position:relative;display:block;aspect-ratio:4/3;border-radius:34px/28px;overflow:hidden;background:#0d0b22;box-shadow:inset 0 0 0 8px #2b2656,inset 0 0 40px rgba(0,0,0,.8);text-decoration:none;color:#fff}
+.tvscreen::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.16),transparent 45%);border-radius:inherit}
+.tvslide{position:absolute;inset:8px;border-radius:28px/22px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(14px,2.4vw,26px);background-size:cover;background-position:center}
+.tvslide::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(13,11,34,.92),rgba(13,11,34,.35) 60%,rgba(13,11,34,.1))}
+.tvslide>*{position:relative}
+.tvslide .ep{font:700 11px/1 var(--en);letter-spacing:.22em;color:#ffb3da;margin-bottom:8px}
+.tvslide h4{margin:0 0 8px;font:400 clamp(20px,2.4vw,30px)/1.15 var(--disp)}
+.tvslide p{margin:0;font:clamp(12.5px,1.15vw,14.5px)/1.6 var(--serif);color:#e6e1ff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tvslide .go{margin-top:10px;font:600 11px/1 var(--en);letter-spacing:.16em;color:#9fdcff}
+.tvslide.in{animation:tvin .5s ease both}
+@keyframes tvin{0%{opacity:0;transform:scaleY(.02) scaleX(1.1);filter:brightness(3)}60%{opacity:1;transform:scaleY(1.04)}100%{transform:none;filter:none}}
+.tvnoise{position:absolute;inset:0;opacity:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='120' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:screen}
+.tvnoise.on{animation:noise .35s steps(4) both}
+@keyframes noise{0%{opacity:.9;background-position:0 0}50%{opacity:.8;background-position:-40px 30px}100%{opacity:0;background-position:30px -20px}}
+.tvch{position:absolute;right:26px;top:20px;font:700 14px/1 var(--en);color:#7dffb0;text-shadow:0 0 8px #7dffb0;letter-spacing:.1em}
+.tvlive{position:absolute;left:26px;top:20px;font:700 10px/1 var(--en);letter-spacing:.18em;color:#ff8ec7}
+.tvpanel{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0;border-radius:18px;background:rgba(43,38,86,.12)}
+.tvpanel i{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d0ff 40%,#8f7bff);box-shadow:0 4px 8px rgba(60,40,140,.3);position:relative}
+.tvpanel i::after{content:'';position:absolute;left:50%;top:6px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:#2b2656;transform-origin:50% 21px;rotate:var(--a,30deg)}
+.tvpanel .k2{width:42px;height:42px}.tvpanel .k2::after{height:13px;transform-origin:50% 15px;--a:-60deg}
+.tvpanel b{width:56px;height:4px;border-radius:2px;background:rgba(43,38,86,.35)}
+.tvpanel span{margin-top:auto;font:700 9px/1 var(--en);letter-spacing:.2em;color:#2b2656;opacity:.7}
+.tvlegs{display:flex;justify-content:space-between;padding:0 18%}
+.tvlegs::before,.tvlegs::after{content:'';width:12px;height:30px;background:#8f7bff;border-radius:0 0 6px 6px;rotate:12deg}
+.tvlegs::after{rotate:-12deg}
+@media(max-width:600px){.tvslide p{display:none}.tvlive{display:none}.tvslide h4{font-size:18px}}
+@media(max-width:860px){.tvbody{grid-template-columns:minmax(0,1fr) 54px;padding:14px}.tvpanel i{width:36px;height:36px}.tvpanel .k2{width:28px;height:28px}.tvpanel b{width:34px}}
+</style>
 <header class="top"><a class="mark" href="#top">최애돌<b>☆</b></a><nav aria-label="사이트"><a href="#chars">캐릭터</a><a href="#world">세계관·스토리</a><a href="#archive">아카이브</a><a href="#invite">초대장</a><a class="go" href="#play">플레이</a></nav></header>
 
 <section class="hero" id="top">
@@ -496,14 +557,23 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 
 <section class="band worldsec" id="world"><div class="wrap">
  <div class="sec-h st" data-en="WORLD" data-no="03"><span class="kick">세계관</span><h2>두 개의 빛 사이</h2><p>계곡을 사이에 두고 하늘의 별과 탑의 불이 마주 보고 있습니다.</p></div>
- <div class="wcards">
-  <article class="wcard"><img data-bg="대성당 대예배당-밤" alt=""><div><span class="wen">01 — THE KNIGHTS</span><h3>기사단</h3><p class="nm">〈신성하고 거룩하며 휘성으로 빛나는 위대한 존재의 아들들이 선택한 격조 높은 기사단〉</p><p>남쪽 하늘의 별 휘성을 위대한 존재의 눈길로 섬깁니다. 성가대는 베일 뒤에서 이름 없이 노래하고, 박수는 소음입니다.</p></div></article>
-  <article class="wcard"><img data-bg="계곡 원경-밤" alt=""><div><span class="wen">02 — THE VALLEY</span><h3>계곡</h3><p>두 빛 사이의 계곡 바닥은 깜깜합니다. 15년 전 '회색 밤' 이후로 재만 남았습니다.</p></div></article>
-  <article class="wcard"><img data-bg="마탑 32층 정례 회의실-낮" alt=""><div><span class="wen">03 — THE TOWER</span><h3>마탑</h3><p>다차원 문화교류국이 다른 세계의 사람들을 아이돌로 섭외해 무대에 세우고, 관객의 '열광'을 계측합니다. 탑 꼭대기의 '저 불'은 요즘 휘성보다 밝습니다.</p></div></article>
+ <div class="filmzone" id="filmzone">
+  <div class="film" id="film">
+   <div class="fedge" aria-hidden="true"><span>CHAEAEDOL 400</span><span>▸ 12A</span><span>SAFETY FILM</span><span>▸ 13</span><span>MULTIVERSE</span><span>▸ 13A</span><span>CHAEAEDOL 400</span><span>▸ 14</span></div>
+   <div class="frames" id="frames" role="tablist" aria-label="세계관"></div>
+   <div class="fcap" id="fcap" aria-live="polite"></div>
+  </div>
  </div>
  <div class="synop">
   <div class="txt"><p>일곱 해 전, 성가대의 마지막 음을 반 박자 길게 불러 제명된 견습성도 엘리아. 투구 아래에서 입모양으로만 노래하던 그에게 이단심문관 노엘이 임무를 내린다.</p><p>마탑의 아이돌 사업을 '우상 숭배'라 부르는 기사단의 스파이가 되어, 지하 7층 '등급 외 팀'에 잠입하라는 것. 가명은 리아.</p></div>
-  <ol class="scards" id="scards" aria-label="장 바로 가기"></ol>
+  <div class="tv" id="tv">
+   <div class="tvant" aria-hidden="true"></div>
+   <div class="tvbody">
+    <a class="tvscreen" href="#archive" aria-label="릴레이 아카이브로 가기"><div class="tvslide" id="tvslide"></div><div class="tvnoise" id="tvnoise"></div><span class="tvch" id="tvch">CH 01</span><span class="tvlive">● ON AIR</span></a>
+    <div class="tvpanel" aria-hidden="true"><i class="k1"></i><i class="k2"></i><b></b><b></b><b></b><b></b><span>RELAY TV</span></div>
+   </div>
+   <div class="tvlegs" aria-hidden="true"></div>
+  </div>
  </div>
 </div></section>
 
@@ -1104,11 +1174,56 @@ function clipCinfo(){const c=$('cinfo');if(c&&!c.querySelector('.clip'))c.insert
  const put=(sel,svg,st,ex='')=>{const h=document.querySelector(sel);if(!h)return;const d=document.createElement('div');d.className='deco '+ex;d.setAttribute('aria-hidden','true');d.style.cssText=st;d.innerHTML=svg;h.prepend(d)};
  put('#play',MIC,'left:-1vw;bottom:2%;width:min(15vw,230px);--bg:#fbeefa','bob');
  put('#play',SPK,'right:1vw;bottom:10%;width:min(11vw,170px);--bg:#fbeefa');
- put('#chars',AMP,'right:-3vw;bottom:-4%;width:min(26vw,380px);--bg:#eff3ff;--do:.6885');
- put('#chars',PHONES,'right:1vw;top:24%;width:min(16vw,230px);--do:.688','bob');
- put('#world',MIC,'right:-1vw;top:2%;width:min(24vw,360px);--bg:#eef3ff;--do:.6885','bob');
+ put('#chars',AMP,'right:-3vw;bottom:-4%;width:min(26vw,380px);--bg:#eff3ff;--do:.68');
+ put('#chars',PHONES,'right:1vw;top:24%;width:min(16vw,230px);--do:.68','bob');
+
  put('#archive',DESK,'right:-3vw;top:13%;width:min(28vw,420px);--do:.68');
  put('#archive',SPK,'right:3vw;bottom:-60px;width:min(8vw,110px);--do:.68');
+}
+
+/* ---------- 세계관 필름 · TV ---------- */
+{
+ const W=[
+  {bg:'대성당 대예배당-밤',k:'01 — THE KNIGHTS',t:'기사단',nm:'〈신성하고 거룩하며 휘성으로 빛나는 위대한 존재의 아들들이 선택한 격조 높은 기사단〉',d:'남쪽 하늘의 별 휘성을 위대한 존재의 눈길로 섬깁니다. 성가대는 베일 뒤에서 이름 없이 노래하고, 박수는 소음입니다.'},
+  {bg:'계곡 원경-밤',k:'02 — THE VALLEY',t:'계곡',d:"두 빛 사이의 계곡 바닥은 깜깜합니다. 15년 전 '회색 밤' 이후로 재만 남았습니다."},
+  {bg:'마탑 32층 정례 회의실-낮',k:'03 — THE TOWER',t:'마탑',d:"다차원 문화교류국이 다른 세계의 사람들을 아이돌로 섭외해 무대에 세우고, 관객의 '열광'을 계측합니다. 탑 꼭대기의 '저 불'은 요즘 휘성보다 밝습니다."}];
+ const FILL=['대성당 종탑-자정','순례의 문','칸토 시장 광장-낮','마탑 관문 터미널','대성당 회랑-밤','지하 7층 등급 외 팀 연습실 앞'];
+ const im=n=>has('bg',n)?`<img src="${url('bg',n)}" alt="" loading="lazy">`:'';
+ const fill=a=>a.map((n,k)=>`<div class="frame fill" aria-hidden="true">${im(n)}<span class="fn">${k+8}A</span></div>`).join('');
+ $('frames').innerHTML=fill(FILL.slice(0,2))+W.map((w,k)=>`<button class="frame main" role="tab" data-w="${k}" aria-label="${esc(w.t)}">${im(w.bg)}<span class="fn">${String(k+12).padStart(2,'0')}</span></button>`).join('')+fill(FILL.slice(2));
+ const cap=$('fcap');
+ const center=(b,sm)=>{const fr=$('frames');fr.scrollTo({left:b.offsetLeft+b.offsetWidth/2-fr.clientWidth/2,behavior:sm?'smooth':'instant'})};
+ const pick=(k,sm=true)=>{const w=W[k];const sel=document.querySelector(`.frame.main[data-w="${k}"]`);if(sel)center(sel,sm);for(const b of document.querySelectorAll('.frame.main'))b.setAttribute('aria-selected',String(+b.dataset.w===k));
+  cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap');
+  cap.innerHTML=`<span class="fk">FRAME ${String(k+12).padStart(2,'0')}<br>${esc(w.k.split('— ')[1])}</span><h3>${esc(w.t)}</h3>${w.nm?`<p class="nm">${esc(w.nm)}</p>`:''}<p>${esc(w.d)}</p>`};
+ $('frames').addEventListener('click',e=>{const b=e.target.closest('.frame.main');if(b)pick(+b.dataset.w)});
+ requestAnimationFrame(()=>pick(1,false));
+ const fz=$('filmzone'),film=$('film');
+ const fh=()=>{film.style.setProperty('--fh',Math.round(Math.min(220,Math.max(150,fz.clientWidth*.15)))+'px');const s=document.querySelector('.frame.main[aria-selected=true]');if(s)center(s,false)};fh();addEventListener('resize',fh);
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){film.classList.add('on');o.disconnect()}},{threshold:.2}).observe(fz);
+ // 필름 통 (진하게)
+ const CAN=(lab,c)=>`<svg viewBox="0 0 172 230"><defs><linearGradient id="cm${lab}" x1="0" x2="1"><stop offset="0" stop-color="#2b2656"/><stop offset=".35" stop-color="#8a83b8"/><stop offset=".55" stop-color="#4a4378"/><stop offset="1" stop-color="#1c1838"/></linearGradient><linearGradient id="cl${lab}" x1="0" x2="1"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset=".4" stop-color="#fff"/><stop offset=".6" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".8"/></linearGradient></defs>
+  <rect x="70" y="4" width="30" height="26" rx="4" fill="url(#cm${lab})"/><path d="M76 8 V26 M84 8 V26 M92 8 V26" stroke="#1c1838" stroke-width="2"/>
+  <rect x="22" y="26" width="126" height="24" rx="8" fill="url(#cm${lab})"/><rect x="28" y="48" width="114" height="140" fill="url(#cl${lab})"/>
+  ${Array.from({length:9},(_,i)=>`<rect x="28" y="${60+i*14}" width="114" height="4" fill="#fff" opacity=".18"/>`).join('')}
+  <rect x="40" y="88" width="90" height="46" rx="4" fill="#fff" opacity=".92"/><text x="85" y="109" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="12" fill="#2b2656">CHAEAEDOL</text><text x="85" y="126" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="600" font-size="10" fill="#2b2656">400 · 36EXP</text>
+  <rect x="22" y="186" width="126" height="24" rx="8" fill="url(#cm${lab})"/><rect x="142" y="70" width="8" height="90" rx="2" fill="#1c1838"/>
+  <path d="M148 80 H164 Q170 80 170 86 V150 Q170 160 160 160 H148 Z" fill="#c8742e"/>${Array.from({length:5},(_,i)=>`<rect x="160" y="${88+i*13}" width="6" height="7" rx="1.5" fill="#f6f1ff"/>`).join('')}
+ </svg>`;
+ const REEL=`<svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="106" fill="#2b2656"/><circle cx="110" cy="110" r="96" fill="#5a3a24"/>${Array.from({length:14},(_,i)=>`<circle cx="110" cy="110" r="${92-i*3.4}" fill="none" stroke="#7a4f30" stroke-width=".8" opacity=".7"/>`).join('')}<circle cx="110" cy="110" r="46" fill="#9f97cc"/>${Array.from({length:5},(_,i)=>{const a=i*72*Math.PI/180;return `<circle cx="${(110+Math.cos(a)*28).toFixed(1)}" cy="${(110+Math.sin(a)*28).toFixed(1)}" r="11" fill="#2b2656"/>`}).join('')}<circle cx="110" cy="110" r="10" fill="#f6f1ff"/></svg>`;
+ const place=(svg,st)=>{const d=document.createElement('div');d.className='fcan';d.setAttribute('aria-hidden','true');d.style.cssText=st;d.innerHTML=svg;fz.appendChild(d)};
+ place(CAN('a','#ff8ec7'),'right:max(6vw,20px);top:-8px;width:clamp(70px,8vw,120px);rotate:14deg');
+ place(REEL,'left:max(3vw,10px);bottom:-30px;width:clamp(110px,13vw,190px);rotate:-10deg;z-index:0');
+ place(CAN('b','#6ec3ff'),'right:max(14vw,60px);bottom:-36px;width:clamp(60px,7vw,100px);rotate:-78deg');
+ place(CAN('c','#ffc94d'),'left:max(16vw,80px);top:-4px;width:clamp(54px,6vw,86px);rotate:-16deg');
+
+ // TV 송출: 아카이브 슬라이드쇼
+ const SL=RELAY.map((r,k)=>({ep:'EP.'+String(k+1).padStart(2,'0')+' · '+r.no,t:r.title||'제목 확인 중',x:r.ex||r.meta,bg:k===0?'광륜의 방 문 앞':'칸토 시계탑 정류장-낮'}));
+ let ti=0;const ts=$('tvslide'),tn=$('tvnoise');
+ const tvShow=i=>{ti=(i+SL.length)%SL.length;const v=SL[ti];tn.classList.remove('on');void tn.offsetWidth;tn.classList.add('on');
+  setTimeout(()=>{ts.style.backgroundImage=has('bg',v.bg)?`url("${url('bg',v.bg)}")`:'';ts.innerHTML=`<span class="ep">${esc(v.ep)}</span><h4>${esc(v.t)}</h4><p>${esc(v.x)}</p><span class="go">▶ 이어 쓴 이야기들 보기</span>`;$('tvch').textContent='CH '+String(ti+1).padStart(2,'0');ts.classList.remove('in');void ts.offsetWidth;ts.classList.add('in')},140)};
+ tvShow(0);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>tvShow(ti+1),5200);
 }
 /* ---------- 타이포 연출: 리본 글자, 스크롤·마우스 깊이 ---------- */
 {
@@ -1160,7 +1275,7 @@ const boot=data=>{
  fetch('elia-1.txt').then(r=>r.ok?r.text():Promise.reject(r.status)).then(src=>{
   MAIN=S=compile(parse(src));
   $('chaps').innerHTML=MAIN.chaps.map((c,k)=>`<li data-n="${esc(c.n)}" style="--k:${k}"><button data-chap="${c.p}" aria-label="${esc(c.n)}장 · ${esc(c.loc)}" title="${esc(c.loc)}"><span class="rn">𝄇 ${esc(c.n)} 𝄆</span></button></li>`).join('');
-  $('scards').innerHTML=MAIN.chaps.map(c=>{const bg=MAIN.pages[c.p].st.bg;return `<li><button data-chap="${c.p}" data-scroll="1">${bg&&has('bg',bg)?`<img src="${url('bg',bg)}" alt="">`:''}<span><b>${esc(c.n)}장</b>${esc(c.loc)}</span></button></li>`}).join('');
+  if($('scards'))$('scards').innerHTML=MAIN.chaps.map(c=>{const bg=MAIN.pages[c.p].st.bg;return `<li><button data-chap="${c.p}" data-scroll="1">${bg&&has('bg',bg)?`<img src="${url('bg',bg)}" alt="">`:''}<span><b>${esc(c.n)}장</b>${esc(c.loc)}</span></button></li>`}).join('');
   toTitle();
   if(data&&data.p>=0&&data.p<MAIN.pages.length)jump(data.p);
  }).catch(()=>{$('tsub').textContent='대본 파일을 불러오지 못했습니다. 새로고침해 주세요.'});
