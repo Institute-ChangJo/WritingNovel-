@@ -365,6 +365,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 .invspec dt{font:600 10.5px/1 var(--en);letter-spacing:.22em;color:#b49cff;margin-bottom:7px}
 .invspec dd{margin:0;font:17px/1.4 var(--serif)}
 .invbtn{display:flex;flex-wrap:wrap;gap:10px}
+.invbtn .btn::before{content:none!important}
 .invbtn .btn{min-height:48px;font-size:17px;padding:0 22px}
 .invbtn .btn.sec{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.25)}
 .invbtn .btn.sec[aria-pressed=false]{opacity:.6}
@@ -1037,11 +1038,11 @@ async function start(){
   ({RenderPass}=await import('three/addons/postprocessing/RenderPass.js'));
   ({UnrealBloomPass}=await import('three/addons/postprocessing/UnrealBloomPass.js'));
   ({OutputPass}=await import('three/addons/postprocessing/OutputPass.js'));
- }catch(e){return fallback()}
+ }catch(e){return fallback('import '+e)}
  await fontsReady();
- let F,B;try{[F,B]=await Promise.all([front(),back()])}catch(e){return fallback()}
+ let F,B;try{[F,B]=await Promise.all([front(),back()])}catch(e){return fallback('canvas '+e)}
  let renderer;
- try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true})}catch(e){return fallback()}
+ try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true})}catch(e){return fallback('webgl '+e)}
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  const scene=new THREE.Scene();scene.background=new THREE.Color('#0b1040');
@@ -1114,7 +1115,8 @@ async function start(){
   ctl.update();composer.render();
  });
 }
-function fallback(){
+function fallback(why){
+ stageEl.dataset.err=why||'';console.warn('invitation fallback',why);
  loadEl.hidden=true;cv.hidden=true;const im=document.getElementById('invFallback');im.src=window.assetUrl('cg','쇼케이스 초대권');im.hidden=false;
  for(const id of ['invFlip','invSpin','invSave'])document.getElementById(id).hidden=true;
 }
