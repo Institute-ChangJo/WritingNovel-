@@ -979,11 +979,11 @@ async function front(){
   const im=await loadImg(window.assetUrl('cg','쇼케이스 초대권'));g.drawImage(im,0,0,CW,CH);
  }
  // 테두리 박 (재질)
- q.lineWidth=60*s;q.strokeStyle='rgb(255,30,255)';rr(q,30*s,30*s,CW-60*s,CH-60*s,36*s);q.stroke();
+ q.lineWidth=60*s;q.strokeStyle='rgb(255,64,255)';rr(q,30*s,30*s,CW-60*s,CH-60*s,36*s);q.stroke();
  q.lineWidth=6*s;rr(q,56*s,56*s,CW-112*s,CH-112*s,16*s);q.stroke();
  q.lineWidth=5*s;rr(q,84*s,292*s,348*s,401*s,6*s);q.stroke();
  // 별 박
- for(let i=0;i<70;i++){const x=rnd()*CW,y=rnd()*CH,R=(6+rnd()*22)*s;star(q,x,y,R,R*.3);q.fillStyle='rgb(255,20,255)';q.fill()}
+ for(let i=0;i<70;i++){const x=rnd()*CW,y=rnd()*CH,R=(6+rnd()*22)*s;star(q,x,y,R,R*.3);q.fillStyle='rgb(255,80,110)';q.fill()}
  // 글자 상자
  const bx=88*s,by=295*s,bw=340*s,cx=bx+bw/2;
  g.textAlign='center';g.textBaseline='alphabetic';
@@ -1007,7 +1007,7 @@ async function back(){
  const gr=g.createLinearGradient(0,0,CW,CH);gr.addColorStop(0,'#2b2656');gr.addColorStop(.55,'#4b3fb0');gr.addColorStop(1,'#a76ad8');g.fillStyle=gr;g.fillRect(0,0,CW,CH);
  // 방사형 빛줄기
  g.save();g.translate(CW/2,CH*.46);for(let i=0;i<36;i++){g.rotate(Math.PI/18);g.fillStyle=i%2?'rgba(255,255,255,.035)':'rgba(255,255,255,.0)';g.beginPath();g.moveTo(0,0);g.lineTo(CW,-60*s);g.lineTo(CW,60*s);g.fill()}g.restore();
- q.fillStyle='rgb(120,70,200)';q.fillRect(0,0,CW,CH);           // 뒷면 전체가 은은한 박
+ q.fillStyle='rgb(70,80,170)';q.fillRect(0,0,CW,CH);           // 뒷면 전체가 은은한 박
  // 큰 별
  star(g,CW/2,CH*.4,190*s,62*s,8);g.fillStyle='rgba(255,255,255,.12)';g.fill();
  star(q,CW/2,CH*.4,190*s,62*s,8);q.fillStyle='rgb(255,20,255)';q.fill();
@@ -1021,8 +1021,8 @@ async function back(){
  g.font=`600 ${14*s}px Unbounded, sans-serif`;spaced(g,'ARK-SHOWCASE  0041  B7F-RANKOUT',CW/2,y+100*s,4*s);
  // 테두리
  g.lineWidth=4*s;g.strokeStyle='rgba(255,255,255,.55)';rr(g,50*s,50*s,CW-100*s,CH-100*s,20*s);g.stroke();
- q.lineWidth=60*s;q.strokeStyle='rgb(255,30,255)';rr(q,30*s,30*s,CW-60*s,CH-60*s,36*s);q.stroke();
- for(let i=0;i<90;i++){const xx=rnd()*CW,yy=rnd()*CH,R=(5+rnd()*18)*s;star(q,xx,yy,R,R*.3);q.fillStyle='rgb(255,20,255)';q.fill()}
+ q.lineWidth=60*s;q.strokeStyle='rgb(255,64,255)';rr(q,30*s,30*s,CW-60*s,CH-60*s,36*s);q.stroke();
+ for(let i=0;i<90;i++){const xx=rnd()*CW,yy=rnd()*CH,R=(5+rnd()*18)*s;star(q,xx,yy,R,R*.3);q.fillStyle='rgb(255,80,110)';q.fill()}
  return [c,m];
 }
 
@@ -1044,10 +1044,10 @@ async function start(){
  let renderer;
  try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true})}catch(e){return fallback('webgl '+e)}
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.85;
  const scene=new THREE.Scene();scene.background=new THREE.Color('#0b1040');
- const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.9;
- const cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,4.2);
+ const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,3.1);
 
  const W=1.44,H=1,T=.014,Rr=.055,ani=renderer.capabilities.getMaxAnisotropy();
  const tex=(cnv,color)=>{const t=new THREE.CanvasTexture(cnv);if(color)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ani;return t};
@@ -1058,7 +1058,7 @@ async function start(){
  edge.position.z=-T/2;card.add(edge);
  const mkFace=([c,m],sign)=>{
   const map=tex(c,true),pbr=tex(m,false);
-  const mat=new THREE.MeshPhysicalMaterial({map,roughness:1,metalness:1,roughnessMap:pbr,metalnessMap:pbr,iridescence:1,iridescenceMap:pbr,iridescenceIOR:1.45,iridescenceThicknessRange:[120,780],clearcoat:1,clearcoatRoughness:.06,specularIntensity:1});
+  const mat=new THREE.MeshPhysicalMaterial({map,roughness:1,metalness:1,envMapIntensity:.8,roughnessMap:pbr,metalnessMap:pbr,iridescence:1,iridescenceMap:pbr,iridescenceIOR:1.45,iridescenceThicknessRange:[120,780],clearcoat:1,clearcoatRoughness:.06,specularIntensity:1});
   const mesh=new THREE.Mesh(face(),mat);mesh.position.z=sign*(T/2+.0004);if(sign<0)mesh.rotation.y=Math.PI;card.add(mesh);
   // 홀로그램 박: 보는 각도에 따라 무지개가 흐르는 덧층
   const holo=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
@@ -1070,19 +1070,19 @@ async function start(){
      vec3 R=reflect(-V,N);
      float h=vUv.x*.9+vUv.y*.6+R.x*1.6+R.y*1.1+uPtr.x*.4+uTime*.03;
      vec3 rb=.5+.5*cos(6.2831*(h+vec3(0.,.33,.67)));
-     float grat=.55+.45*sin((vUv.x*1.44+vUv.y)*420.+R.x*30.);
+     float grat=.6+.4*sin((vUv.x*1.44+vUv.y)*150.+R.x*30.);
      float m=texture2D(uMask,vUv).r;
      float sweep=pow(max(0.,1.-abs(fract(vUv.x*.7-vUv.y*.4+R.x*.9+uTime*.05)-.5)*2.),6.);
-     float a=(m*.6+.07)*grat*(.35+fres*1.4)+m*sweep*.9;
+     float a=(m*.42+.015)*grat*(.25+fres*1.2)+m*sweep*.45;
      gl_FragColor=vec4(rb*a,1.);}`});
   const hm=new THREE.Mesh(face(),holo);hm.position.z=sign*(T/2+.0012);if(sign<0)hm.rotation.y=Math.PI;card.add(hm);
   return holo;
  };
  const holos=[mkFace(F,1),mkFace(B,-1)];
  // 움직이는 조명 (반사 하이라이트가 표면을 훑음)
- const key=new THREE.PointLight('#ffffff',9,0,2);scene.add(key);
- const rimA=new THREE.PointLight('#ff8ec7',6,0,2);rimA.position.set(-2.2,1.4,1.2);scene.add(rimA);
- const rimB=new THREE.PointLight('#7fd3ff',6,0,2);rimB.position.set(2.2,-1.2,1.4);scene.add(rimB);
+ const key=new THREE.PointLight('#ffffff',2.2,0,2);scene.add(key);
+ const rimA=new THREE.PointLight('#ff8ec7',2.4,0,2);rimA.position.set(-2.2,1.4,1.2);scene.add(rimA);
+ const rimB=new THREE.PointLight('#7fd3ff',2.4,0,2);rimB.position.set(2.2,-1.2,1.4);scene.add(rimB);
  scene.add(new THREE.AmbientLight('#8a80ff',.25));
  // 떠다니는 별가루
  const sc=document.createElement('canvas');sc.width=sc.height=64;{const g=sc.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,240,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);star(g,32,32,30,4);g.fillStyle='#fff';g.fill()}
@@ -1092,8 +1092,8 @@ async function start(){
 
  const ctl=new OrbitControls(cam,cv);ctl.enablePan=false;ctl.enableZoom=false;ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.rotateSpeed=.8;ctl.autoRotate=true;ctl.autoRotateSpeed=1.6;
  const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,cam));
- const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.55,.5,.82);composer.addPass(bloom);composer.addPass(new OutputPass());
- const size=()=>{const w=stageEl.clientWidth,h=stageEl.clientHeight;renderer.setSize(w,h,false);composer.setSize(w,h);cam.aspect=w/h;cam.position.setLength(w/h<1.3?5.4:4.2);cam.updateProjectionMatrix()};
+ const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.32,.45,.92);composer.addPass(bloom);composer.addPass(new OutputPass());
+ const size=()=>{const w=stageEl.clientWidth,h=stageEl.clientHeight;renderer.setSize(w,h,false);composer.setSize(w,h);cam.aspect=w/h;cam.position.setLength(w/h<1.3?4.1:3.1);cam.updateProjectionMatrix()};
  new ResizeObserver(size).observe(stageEl);size();
  const ptr=new THREE.Vector2();stageEl.addEventListener('pointermove',e=>{const r=stageEl.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1)});
  let flipT=0,flipTo=0;
