@@ -84,7 +84,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 .hero .tmp{position:absolute;right:16px;bottom:10px;z-index:4;font-size:13px;color:rgba(60,50,120,.7)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:128px}.hero-art{grid-column:1;grid-row:2;height:62svh;min-height:360px}.hero-art .h2{display:none}.hero-art .h1{left:50%;translate:-50% 0}.hero-copy{padding-bottom:0}}
 </style>
-<header class="top"><a class="mark" href="#top">최애돌<b>☆</b></a><nav aria-label="사이트"><a href="#invite">초대장</a><a href="#chars">캐릭터</a><a href="#world">세계관·스토리</a><a href="#archive">아카이브</a><a class="go" href="#play">플레이</a></nav></header>
+<header class="top"><a class="mark" href="#top">최애돌<b>☆</b></a><nav aria-label="사이트"><a href="#chars">캐릭터</a><a href="#world">세계관·스토리</a><a href="#archive">아카이브</a><a href="#invite">초대장</a><a class="go" href="#play">플레이</a></nav></header>
 
 <section class="hero" id="top">
  <div class="sky" id="sky" aria-hidden="true"></div>
@@ -346,64 +346,30 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 .foot a{color:#5b4bd8}
 </style>
 <style>
-.invite{position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#2c2a86,#0e1450 50%,#070b2e)}
-.invite::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 8% 20%,#fff,transparent),radial-gradient(1px 1px at 22% 76%,#fff,transparent),radial-gradient(1.5px 1.5px at 52% 10%,#fff,transparent),radial-gradient(1px 1px at 70% 84%,#fff,transparent),radial-gradient(1.5px 1.5px at 94% 30%,#fff,transparent);opacity:.6}
-.invite .sec-h::before{color:#fff;opacity:.14}
+.invite{position:relative;overflow:hidden;min-height:max(112svh,760px);background:#0b1040;isolation:isolate}
+.invite::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(110,90,255,.28),transparent 60%),linear-gradient(180deg,rgba(11,16,64,.9),transparent 26%,transparent 80%,rgba(11,16,64,.85))}
+.invs{position:absolute;inset:0;cursor:grab}
+.invs:active{cursor:grabbing}
+.invs canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.invs #invFallback{position:absolute;left:50%;top:55%;translate:-50% -50%;width:min(80%,760px);filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.invh{position:relative;z-index:2;padding:clamp(56px,7vw,96px) max(5vw,16px) 0;pointer-events:none}
+.invite .sec-h::before{color:#fff;opacity:.12}
 .invite .sec-h::after{color:#c9b8ff}
 .invite .sec-h h2{background:linear-gradient(90deg,#c9b8ff,#ffb3da 55%,#9fdcff);-webkit-background-clip:text;background-clip:text}
 .invite .kick{background:rgba(255,255,255,.1);color:#e6dcff;border-color:rgba(255,255,255,.25)}
-.invg{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center}
-.invs{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#0b1040;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 80px rgba(0,0,0,.45);cursor:grab;touch-action:pan-y}
-.invs:active{cursor:grabbing}
-.invs canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.invs #invFallback{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
-.invload,.invhint{position:absolute;margin:0;left:50%;translate:-50% 0;font:600 12px/1 var(--en);letter-spacing:.2em;color:rgba(230,220,255,.7);pointer-events:none}
-.invload{top:50%;font:15px var(--sans);letter-spacing:0}
-.invhint{bottom:16px}
-.invspec{margin:0 0 22px;display:grid;gap:0;border-top:1px solid var(--line)}
-.invspec div{padding:12px 0;border-bottom:1px solid var(--line)}
-.invspec dt{font:600 10.5px/1 var(--en);letter-spacing:.22em;color:#b49cff;margin-bottom:7px}
-.invspec dd{margin:0;font:17px/1.4 var(--serif)}
-.invbtn{display:flex;flex-wrap:wrap;gap:10px}
-.invbtn .btn::before{content:none!important}
-.invbtn .btn{min-height:48px;font-size:17px;padding:0 22px}
-.invbtn .btn.sec{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.25)}
-.invbtn .btn.sec[aria-pressed=false]{opacity:.6}
-@media(max-width:900px){.invg{grid-template-columns:minmax(0,1fr)}.invs{aspect-ratio:4/3.4}}
+.invload{position:absolute;z-index:2;left:50%;top:55%;translate:-50% -50%;margin:0;color:rgba(230,220,255,.75);pointer-events:none}
+.invfoot{position:absolute;z-index:2;left:0;right:0;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.invhint{font:600 11px/1 var(--en);letter-spacing:.28em;color:rgba(230,220,255,.55)}
+.invsave{pointer-events:auto;min-height:32px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:rgba(240,236,255,.8);font-size:12.5px;cursor:pointer}
+.invsave:hover{background:rgba(255,255,255,.14)}
 </style>
-<section class="band invite dark" id="invite">
- <div class="wrap">
-  <div class="sec-h" data-en="INVITATION" data-no="02"><span class="kick">초대장</span><h2>신인 쇼케이스 초대권</h2><p>마탑 공식 아이돌 사무소가 기사단 앞으로 보낸 바로 그 초대권. 끌어서 돌려 보고, 빛에 비춰 홀로그램을 확인해 보세요.</p></div>
-  <div class="invg">
-   <div class="invs" id="invStage">
-    <canvas id="invCv" aria-label="회전시킬 수 있는 홀로그램 초대권"></canvas>
-    <img id="invFallback" alt="쇼케이스 초대권" hidden>
-    <p class="invload" id="invLoad">초대권을 꺼내는 중…</p>
-    <p class="invhint" aria-hidden="true">드래그해서 돌리기</p>
-   </div>
-   <div class="invside">
-    <dl class="invspec">
-     <div><dt>ISSUER</dt><dd>마탑 공식 아이돌 사무소</dd></div>
-     <div><dt>EVENT</dt><dd>신인 쇼케이스</dd></div>
-     <div><dt>LINE-UP</dt><dd>등급 외 팀</dd></div>
-     <div><dt>TO</dt><dd>그 긴 이름의 기사단 귀하</dd></div>
-     <div><dt>NOTE</dt><dd>박수는 선택입니다.</dd></div>
-    </dl>
-    <div class="invbtn">
-     <button class="btn pri" id="invFlip">뒤집기</button>
-     <button class="btn sec" id="invSpin" aria-pressed="true">자동 회전</button>
-     <button class="btn sec" id="invSave">이미지로 저장</button>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
+
 
 <section class="band chars" id="chars">
  <div class="bigname" id="bigname" aria-hidden="true">ELIA</div>
  <div class="cno" aria-hidden="true"><b id="cnoN">01</b><span>/ 08</span></div>
  <div class="wrap">
-  <div class="sec-h" data-en="CHARACTER" data-no="03"><span class="kick">캐릭터</span><h2>무대에 서는 사람들</h2><p>상편까지 등장하는 기사단과 마탑의 인물들입니다. 표정 버튼으로 스탠딩 일러스트를 바꿔 볼 수 있어요.</p></div>
+  <div class="sec-h" data-en="CHARACTER" data-no="02"><span class="kick">캐릭터</span><h2>무대에 서는 사람들</h2><p>상편까지 등장하는 기사단과 마탑의 인물들입니다. 표정 버튼으로 스탠딩 일러스트를 바꿔 볼 수 있어요.</p></div>
   <div class="cgrid">
    <ul class="ctabs" id="ctabs" role="tablist" aria-label="캐릭터"></ul>
    <div class="cstage" id="cstage"><div class="glow"></div></div>
@@ -413,7 +379,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 </section>
 
 <section class="band worldsec" id="world"><div class="wrap">
- <div class="sec-h st" data-en="WORLD" data-no="04"><span class="kick">세계관</span><h2>두 개의 빛 사이</h2><p>계곡을 사이에 두고 하늘의 별과 탑의 불이 마주 보고 있습니다.</p></div>
+ <div class="sec-h st" data-en="WORLD" data-no="03"><span class="kick">세계관</span><h2>두 개의 빛 사이</h2><p>계곡을 사이에 두고 하늘의 별과 탑의 불이 마주 보고 있습니다.</p></div>
  <div class="wcards">
   <article class="wcard"><img data-bg="대성당 대예배당-밤" alt=""><div><span class="wen">01 — THE KNIGHTS</span><h3>기사단</h3><p class="nm">〈신성하고 거룩하며 휘성으로 빛나는 위대한 존재의 아들들이 선택한 격조 높은 기사단〉</p><p>남쪽 하늘의 별 휘성을 위대한 존재의 눈길로 섬깁니다. 성가대는 베일 뒤에서 이름 없이 노래하고, 박수는 소음입니다.</p></div></article>
   <article class="wcard"><img data-bg="계곡 원경-밤" alt=""><div><span class="wen">02 — THE VALLEY</span><h3>계곡</h3><p>두 빛 사이의 계곡 바닥은 깜깜합니다. 15년 전 '회색 밤' 이후로 재만 남았습니다.</p></div></article>
@@ -427,10 +393,19 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 
 <div class="ribbons rv" aria-hidden="true"><div class="rb r1"><p></p></div></div>
 <section id="archive" class="band archive"><div class="wrap">
- <div class="sec-h" data-en="ARCHIVE" data-no="05"><span class="kick">릴레이 아카이브</span><h2>이어 쓴 이야기들</h2><p>투고된 순서대로 각 편의 한 대목과 원글 링크를 모았습니다.</p></div>
+ <div class="sec-h" data-en="ARCHIVE" data-no="04"><span class="kick">릴레이 아카이브</span><h2>이어 쓴 이야기들</h2><p>투고된 순서대로 각 편의 한 대목과 원글 링크를 모았습니다.</p></div>
  <ol class="entries" id="entries"></ol>
  <p class="note">다른 투고작은 제목·필명·원글 링크를 받는 대로 회차 순서에 맞춰 추가합니다.</p>
 </div></section>
+<section class="invite dark" id="invite">
+ <div class="invs" id="invStage">
+  <canvas id="invCv" aria-label="회전시킬 수 있는 홀로그램 초대권"></canvas>
+  <img id="invFallback" alt="쇼케이스 초대권" hidden>
+ </div>
+ <div class="wrap invh"><div class="sec-h" data-en="INVITATION" data-no="05"><span class="kick">초대장</span><h2>신인 쇼케이스 초대권</h2><p>마탑 공식 아이돌 사무소가 기사단 앞으로 보낸 바로 그 초대권. 끌어서 돌려 보세요.</p></div></div>
+ <p class="invload" id="invLoad">초대권을 꺼내는 중…</p>
+ <div class="invfoot"><span class="invhint" aria-hidden="true">DRAG TO ROTATE</span><button class="invsave" id="invSave">이미지로 저장</button></div>
+</section>
 <footer class="band foot"><div class="fbig" aria-hidden="true">CHAEAEDOL☆</div><div class="wrap"><div class="logo2">최애돌☆</div><p>최애돌☆ 릴레이 팬 아카이브 · 수록된 각 편의 저작권은 해당 작가에게 있습니다.</p><p>효과음: 대부분 ElevenLabs Sound Effects로 제작 (<a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a>), 일부 CC0 음원.</p></div></footer>
 
 
@@ -1093,25 +1068,29 @@ async function start(){
  const ctl=new OrbitControls(cam,cv);ctl.enablePan=false;ctl.enableZoom=false;ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.rotateSpeed=.8;ctl.autoRotate=true;ctl.autoRotateSpeed=1.6;
  const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,cam));
  const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.32,.45,.92);composer.addPass(bloom);composer.addPass(new OutputPass());
- const size=()=>{const w=stageEl.clientWidth,h=stageEl.clientHeight;renderer.setSize(w,h,false);composer.setSize(w,h);cam.aspect=w/h;cam.position.setLength(w/h<1.3?4.1:3.1);cam.updateProjectionMatrix()};
+ let baseY=0;const headEl=document.querySelector('#invite .invh');
+ const size=()=>{const w=stageEl.clientWidth,h=stageEl.clientHeight;renderer.setSize(w,h,false);composer.setSize(w,h);cam.aspect=w/h;
+  const top=headEl.offsetHeight+20,bot=64,avail=Math.max(160,h-top-bot);
+  const px=Math.min(avail*.86,w*.84/W);           // 카드 세로 픽셀
+  const visH=h/px,d=visH/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)));
+  cam.position.setLength(d);cam.setViewOffset(w,h,0,-((top+avail/2)-h/2),w,h);cam.updateProjectionMatrix()};
  new ResizeObserver(size).observe(stageEl);size();
  const ptr=new THREE.Vector2();stageEl.addEventListener('pointermove',e=>{const r=stageEl.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1)});
- let flipT=0,flipTo=0;
- document.getElementById('invFlip').onclick=()=>{flipTo+=Math.PI};
- const spinB=document.getElementById('invSpin');spinB.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;spinB.setAttribute('aria-pressed',String(ctl.autoRotate))};
+ let flipT=0;
  const dlP=window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
  document.getElementById('invSave').onclick=async()=>{composer.render();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const dl=await dlP;
   if(dl){try{await dl.save({filename:'chaeaedol-invitation.png',data:blob})}catch(e){}return}
   const a=document.createElement('a');a.download='chaeaedol-invitation.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
- const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(calm){ctl.autoRotate=false;spinB.setAttribute('aria-pressed','false')}
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(calm)ctl.autoRotate=false;
+ ctl.addEventListener('start',()=>{ctl.autoRotate=false});ctl.addEventListener('end',()=>{clearTimeout(ctl._t);if(!calm)ctl._t=setTimeout(()=>{ctl.autoRotate=true},4000)});
+ cv.style.touchAction='pan-y';
  let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(stageEl);
  loadEl.hidden=true;
  const clock=new THREE.Clock();
  renderer.setAnimationLoop(()=>{
   if(!vis)return;
   const t=clock.getElapsedTime();
-  flipT+=(flipTo-flipT)*.08;
-  card.rotation.y=flipT+(calm?0:Math.sin(t*.6)*.05);card.rotation.x=calm?0:Math.sin(t*.8)*.04;card.position.y=calm?0:Math.sin(t*1.1)*.03;
+   card.rotation.y=flipT+(calm?0:Math.sin(t*.6)*.05);card.rotation.x=calm?0:Math.sin(t*.8)*.04;card.position.y=calm?0:Math.sin(t*1.1)*.03;
   key.position.set(Math.cos(t*.7)*2.4+ptr.x*1.5,Math.sin(t*.9)*1.4+ptr.y*1.2,2.2);
   for(const h of holos){h.uniforms.uTime.value=t;h.uniforms.uPtr.value.copy(ptr)}
   dust.rotation.y=t*.02;const a=pg.attributes.position.array;for(let i=0;i<N;i++){a[i*3+1]+=.0012+Math.sin(t+ph[i])*.0006;if(a[i*3+1]>2)a[i*3+1]=-2}pg.attributes.position.needsUpdate=true;
@@ -1121,7 +1100,7 @@ async function start(){
 function fallback(why){
  stageEl.dataset.err=why||'';console.warn('invitation fallback',why);
  loadEl.hidden=!/debug/.test(location.search);loadEl.textContent='3D 불가: '+why;cv.hidden=true;const im=document.getElementById('invFallback');im.src=window.assetUrl('cg','쇼케이스 초대권');im.hidden=false;
- for(const id of ['invFlip','invSpin','invSave'])document.getElementById(id).hidden=true;
+ document.getElementById('invSave').hidden=true;
 }
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();start()}},{rootMargin:'400px'}).observe(stageEl);
 </script>
