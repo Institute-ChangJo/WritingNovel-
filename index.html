@@ -117,7 +117,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 .clip.paper{width:22px;top:-22px;rotate:var(--r,-8deg)}
 /* 음향 장비 줄무늬 캐리커처 */
 .deco{position:absolute;z-index:0;pointer-events:none;color:var(--dc,#9d86f5);opacity:var(--do,.7);overflow:visible}
-.deco .ln{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.deco .gl{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .deco .lb{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round}
 .deco .lt{fill:none;stroke:currentColor;stroke-width:.9}
 .deco .bg{fill:var(--bg,#fff)}
@@ -1112,64 +1112,64 @@ function clipCinfo(){const c=$('cinfo');if(c&&!c.querySelector('.clip'))c.insert
  // 음향 장비
  // 실사풍 선화: 가는 선 + 줄무늬 음영 + 망사
  const rng=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
- const knob=(x,y,r,a=-40)=>`<circle class="bg" cx="${x}" cy="${y}" r="${r}"/><circle class="ln" cx="${x}" cy="${y}" r="${r}"/><circle class="lt" cx="${x}" cy="${y}" r="${r*.62}"/><path class="ln" d="M${x} ${y} L${(x+Math.cos((a-90)*Math.PI/180)*r*.85).toFixed(1)} ${(y+Math.sin((a-90)*Math.PI/180)*r*.85).toFixed(1)}"/>`;
+ const knob=(x,y,r,a=-40)=>`<circle class="bg" cx="${x}" cy="${y}" r="${r}"/><circle class="gl" cx="${x}" cy="${y}" r="${r}"/><circle class="lt" cx="${x}" cy="${y}" r="${r*.62}"/><path class="gl" d="M${x} ${y} L${(x+Math.cos((a-90)*Math.PI/180)*r*.85).toFixed(1)} ${(y+Math.sin((a-90)*Math.PI/180)*r*.85).toFixed(1)}"/>`;
  const screw=(x,y)=>`<circle class="lt" cx="${x}" cy="${y}" r="3"/><path class="lt" d="M${x-2} ${y-2}L${x+2} ${y+2}"/>`;
  const MIC=`<svg viewBox="0 0 440 540">
   <path class="lb" d="M330 530 L362 330"/><path class="lb" d="M346 530 L376 332"/>${rng(9,i=>`<path class="lt" d="M${333+i*3.3} ${510-i*20} l14 3"/>`)}
-  <circle class="bg" cx="369" cy="330" r="15"/><circle class="ln" cx="369" cy="330" r="15"/><circle class="ln" cx="369" cy="330" r="6"/>
+  <circle class="bg" cx="369" cy="330" r="15"/><circle class="gl" cx="369" cy="330" r="15"/><circle class="gl" cx="369" cy="330" r="6"/>
   <path class="lb" d="M362 318 L304 262"/><path class="lb" d="M374 322 L314 254"/>${rng(7,i=>`<path class="lt" d="M${360-i*8.5} ${314-i*8} l10 -9"/>`)}
-  <path class="ln" d="M255 400 C255 470 300 470 330 520" stroke-width="3"/>
+  <path class="gl" d="M255 400 C255 470 300 470 330 520" stroke-width="3"/>
   <g transform="translate(0 6)">
-   <ellipse class="bg" cx="250" cy="228" rx="84" ry="20"/><ellipse class="ln" cx="250" cy="228" rx="84" ry="20"/><ellipse class="lt" cx="250" cy="228" rx="76" ry="15"/>
+   <ellipse class="bg" cx="250" cy="228" rx="84" ry="20"/><ellipse class="gl" cx="250" cy="228" rx="84" ry="20"/><ellipse class="lt" cx="250" cy="228" rx="76" ry="15"/>
    ${rng(4,i=>{const a=[-70,-25,25,70][i];return `<path class="lt" d="M${250+a} ${222-Math.abs(a)/14} L${250+a*0.55} ${150+ (i%2)*120}"/>`})}
    <path class="bg" d="M206 70 Q206 24 250 24 Q294 24 294 70 V178 H206 Z"/>
    <path class="ms" d="M206 70 Q206 24 250 24 Q294 24 294 70 V178 H206 Z"/>
-   <path class="ln" d="M206 70 Q206 24 250 24 Q294 24 294 70 V178 H206 Z"/>
+   <path class="gl" d="M206 70 Q206 24 250 24 Q294 24 294 70 V178 H206 Z"/>
    ${rng(5,i=>`<path class="lt" d="M${214+i*18} ${i?32:52} V178" opacity=".7"/>`)}
-   <rect class="bg" x="202" y="178" width="96" height="14" rx="2"/><rect class="ln" x="202" y="178" width="96" height="14" rx="2"/>
-   <rect class="bg" x="208" y="192" width="84" height="170" rx="6"/><rect class="st" x="262" y="192" width="30" height="170"/><rect class="ln" x="208" y="192" width="84" height="170" rx="6"/>
-   <path class="lt" d="M218 196 V358"/><rect class="ln" x="232" y="236" width="36" height="12" rx="2"/><circle class="fc" cx="250" cy="216" r="3"/>
-   <rect class="ln" x="230" y="300" width="14" height="22" rx="3"/><rect class="ln" x="256" y="300" width="14" height="22" rx="3"/><path class="ln" d="M237 304 V312 M263 312 V318"/>
-   <path class="bg" d="M224 362 H276 L270 396 H230 Z"/><path class="ln" d="M224 362 H276 L270 396 H230 Z"/><path class="lt" d="M227 374 H273 M229 386 H271"/>
+   <rect class="bg" x="202" y="178" width="96" height="14" rx="2"/><rect class="gl" x="202" y="178" width="96" height="14" rx="2"/>
+   <rect class="bg" x="208" y="192" width="84" height="170" rx="6"/><rect class="st" x="262" y="192" width="30" height="170"/><rect class="gl" x="208" y="192" width="84" height="170" rx="6"/>
+   <path class="lt" d="M218 196 V358"/><rect class="gl" x="232" y="236" width="36" height="12" rx="2"/><circle class="fc" cx="250" cy="216" r="3"/>
+   <rect class="gl" x="230" y="300" width="14" height="22" rx="3"/><rect class="gl" x="256" y="300" width="14" height="22" rx="3"/><path class="gl" d="M237 304 V312 M263 312 V318"/>
+   <path class="bg" d="M224 362 H276 L270 396 H230 Z"/><path class="gl" d="M224 362 H276 L270 396 H230 Z"/><path class="lt" d="M227 374 H273 M229 386 H271"/>
   </g>
-  <path class="ln" d="M174 300 C190 330 160 360 205 372" stroke-width="2"/>${rng(10,i=>{const t=i/9,x=174+t*31+Math.sin(t*3)*-12,y=300+t*72;return `<ellipse class="lt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="2.2"/>`})}
+  <path class="gl" d="M174 300 C190 330 160 360 205 372" stroke-width="2"/>${rng(10,i=>{const t=i/9,x=174+t*31+Math.sin(t*3)*-12,y=300+t*72;return `<ellipse class="lt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="2.2"/>`})}
   <ellipse class="bg" cx="110" cy="176" rx="82" ry="100"/><ellipse class="ms" cx="110" cy="176" rx="82" ry="100"/><ellipse class="st" cx="132" cy="176" rx="58" ry="94" opacity=".55"/>
   <ellipse class="lb" cx="110" cy="176" rx="82" ry="100"/><ellipse class="lt" cx="110" cy="176" rx="74" ry="91"/>
-  <path class="ln" d="M150 266 L174 300"/><rect class="bg" x="160" y="280" width="20" height="14" rx="3" transform="rotate(35 170 287)"/><rect class="ln" x="160" y="280" width="20" height="14" rx="3" transform="rotate(35 170 287)"/>
+  <path class="gl" d="M150 266 L174 300"/><rect class="bg" x="160" y="280" width="20" height="14" rx="3" transform="rotate(35 170 287)"/><rect class="gl" x="160" y="280" width="20" height="14" rx="3" transform="rotate(35 170 287)"/>
  </svg>`;
  const AMP=`<svg viewBox="0 0 440 480">
   <rect class="bg" x="20" y="18" width="400" height="112" rx="10"/><rect class="st" x="20" y="18" width="400" height="20" rx="10"/><rect class="lb" x="20" y="18" width="400" height="112" rx="10"/>
-  <path class="ln" d="M180 18 Q220 0 260 18" stroke-width="5"/><rect class="ln" x="34" y="44" width="372" height="74" rx="4"/>
-  <rect class="ln" x="44" y="54" width="70" height="22" rx="2"/><path class="lt" d="M50 65 H108"/>
+  <path class="gl" d="M180 18 Q220 0 260 18" stroke-width="5"/><rect class="gl" x="34" y="44" width="372" height="74" rx="4"/>
+  <rect class="gl" x="44" y="54" width="70" height="22" rx="2"/><path class="lt" d="M50 65 H108"/>
   ${rng(8,i=>knob(140+i*30,82,10,-130+i*34))}${rng(8,i=>`<path class="lt" d="M${133+i*30} 102 h14"/>`)}
-  <circle class="ln" cx="60" cy="100" r="7"/><circle class="fc" cx="60" cy="100" r="2.5"/><circle class="ln" cx="88" cy="100" r="7"/><circle class="fc" cx="88" cy="100" r="2.5"/>
-  <rect class="ln" x="384" y="58" width="12" height="22" rx="3"/><path class="ln" d="M390 62 V70"/><circle class="fc" cx="390" cy="96" r="4"/>
+  <circle class="gl" cx="60" cy="100" r="7"/><circle class="fc" cx="60" cy="100" r="2.5"/><circle class="gl" cx="88" cy="100" r="7"/><circle class="fc" cx="88" cy="100" r="2.5"/>
+  <rect class="gl" x="384" y="58" width="12" height="22" rx="3"/><path class="gl" d="M390 62 V70"/><circle class="fc" cx="390" cy="96" r="4"/>
   <rect class="bg" x="20" y="140" width="400" height="330" rx="10"/><rect class="lb" x="20" y="140" width="400" height="330" rx="10"/>
-  <rect class="cl" x="40" y="160" width="360" height="290" rx="4"/><rect class="ln" x="40" y="160" width="360" height="290" rx="4"/><path class="lt" d="M220 160 V450 M40 305 H400" opacity=".6"/>
-  <rect class="bg" x="170" y="172" width="100" height="26" rx="4"/><rect class="ln" x="170" y="172" width="100" height="26" rx="4"/><path class="lt" d="M182 185 H258"/>
-  ${[[20,140,1,1],[420,140,-1,1],[20,470,1,-1],[420,470,-1,-1]].map(([x,y,a,b])=>`<path class="bg" d="M${x} ${y} h${28*a} v${10*b} h${-18*a} v${18*b} h${-10*a} Z"/><path class="ln" d="M${x} ${y} h${28*a} v${10*b} h${-18*a} v${18*b} h${-10*a} Z"/>`).join('')}
+  <rect class="cl" x="40" y="160" width="360" height="290" rx="4"/><rect class="gl" x="40" y="160" width="360" height="290" rx="4"/><path class="lt" d="M220 160 V450 M40 305 H400" opacity=".6"/>
+  <rect class="bg" x="170" y="172" width="100" height="26" rx="4"/><rect class="gl" x="170" y="172" width="100" height="26" rx="4"/><path class="lt" d="M182 185 H258"/>
+  ${[[20,140,1,1],[420,140,-1,1],[20,470,1,-1],[420,470,-1,-1]].map(([x,y,a,b])=>`<path class="bg" d="M${x} ${y} h${28*a} v${10*b} h${-18*a} v${18*b} h${-10*a} Z"/><path class="gl" d="M${x} ${y} h${28*a} v${10*b} h${-18*a} v${18*b} h${-10*a} Z"/>`).join('')}
  </svg>`;
  const SPK=`<svg viewBox="0 0 240 400">
   <path class="bg" d="M28 10 H212 L230 28 V372 L212 390 H28 L10 372 V28 Z"/><path class="st" d="M200 10 H212 L230 28 V372 L212 390 H200 Z"/><path class="lb" d="M28 10 H212 L230 28 V372 L212 390 H28 L10 372 V28 Z"/><path class="lt" d="M28 22 H212 M22 28 V372"/>
-  <rect class="bg" x="72" y="40" width="96" height="84" rx="30"/><rect class="ln" x="72" y="40" width="96" height="84" rx="30"/><rect class="lt" x="82" y="50" width="76" height="64" rx="24"/>
-  <circle class="ms" cx="120" cy="82" r="18"/><circle class="ln" cx="120" cy="82" r="18"/><circle class="lt" cx="120" cy="82" r="24"/>
-  <g class="cone"><circle class="bg" cx="120" cy="240" r="86"/><circle class="ln" cx="120" cy="240" r="86"/><circle class="lt" cx="120" cy="240" r="78"/>
-   <circle class="ln" cx="120" cy="240" r="70"/><circle class="st" cx="120" cy="240" r="62"/>${rng(16,i=>{const a=i*Math.PI/8;return `<path class="lt" d="M${(120+Math.cos(a)*30).toFixed(1)} ${(240+Math.sin(a)*30).toFixed(1)} L${(120+Math.cos(a)*62).toFixed(1)} ${(240+Math.sin(a)*62).toFixed(1)}"/>`})}
-   <circle class="bg" cx="120" cy="240" r="28"/><circle class="ln" cx="120" cy="240" r="28"/><path class="lt" d="M104 230 Q120 220 136 230"/></g>
+  <rect class="bg" x="72" y="40" width="96" height="84" rx="30"/><rect class="gl" x="72" y="40" width="96" height="84" rx="30"/><rect class="lt" x="82" y="50" width="76" height="64" rx="24"/>
+  <circle class="ms" cx="120" cy="82" r="18"/><circle class="gl" cx="120" cy="82" r="18"/><circle class="lt" cx="120" cy="82" r="24"/>
+  <g class="cone"><circle class="bg" cx="120" cy="240" r="86"/><circle class="gl" cx="120" cy="240" r="86"/><circle class="lt" cx="120" cy="240" r="78"/>
+   <circle class="gl" cx="120" cy="240" r="70"/><circle class="st" cx="120" cy="240" r="62"/>${rng(16,i=>{const a=i*Math.PI/8;return `<path class="lt" d="M${(120+Math.cos(a)*30).toFixed(1)} ${(240+Math.sin(a)*30).toFixed(1)} L${(120+Math.cos(a)*62).toFixed(1)} ${(240+Math.sin(a)*62).toFixed(1)}"/>`})}
+   <circle class="bg" cx="120" cy="240" r="28"/><circle class="gl" cx="120" cy="240" r="28"/><path class="lt" d="M104 230 Q120 220 136 230"/></g>
   ${[[34,156],[206,156],[34,324],[206,324]].map(([x,y])=>screw(x,y)).join('')}
-  <rect class="bg" x="84" y="344" width="72" height="22" rx="11"/><rect class="ln" x="84" y="344" width="72" height="22" rx="11"/><rect class="st" x="90" y="350" width="60" height="10" rx="5"/>
+  <rect class="bg" x="84" y="344" width="72" height="22" rx="11"/><rect class="gl" x="84" y="344" width="72" height="22" rx="11"/><rect class="st" x="90" y="350" width="60" height="10" rx="5"/>
  </svg>`;
  const PHONES=`<svg viewBox="0 0 380 360">
-  <path class="lb" d="M58 200 C46 30 334 30 322 200"/><path class="ln" d="M72 196 C64 62 316 62 308 196"/><path class="bg" d="M116 74 C160 44 220 44 264 74 L254 92 C214 66 166 66 126 92 Z"/><path class="st" d="M116 74 C160 44 220 44 264 74 L254 92 C214 66 166 66 126 92 Z"/><path class="ln" d="M116 74 C160 44 220 44 264 74 L254 92 C214 66 166 66 126 92 Z"/>
-  ${[[60,1],[320,-1]].map(([x,d])=>`<rect class="bg" x="${x-7}" y="150" width="14" height="50" rx="3"/><rect class="ln" x="${x-7}" y="150" width="14" height="50" rx="3"/>${rng(5,i=>`<path class="lt" d="M${x-4} ${158+i*8} h8"/>`)}
-   <path class="ln" d="M${x-26*d} 206 Q${x} 196 ${x+26*d} 206" /><path class="ln" d="M${x-26*d} 206 V236 M${x+26*d} 206 V236"/>
-   <ellipse class="bg" cx="${x}" cy="270" rx="44" ry="66"/><ellipse class="st" cx="${x+8*d}" cy="270" rx="30" ry="60"/><ellipse class="lb" cx="${x}" cy="270" rx="44" ry="66"/><ellipse class="ln" cx="${x}" cy="270" rx="34" ry="54"/><circle class="ln" cx="${x}" cy="270" r="12"/>`).join('')}
-  <path class="ln" d="M60 336 C60 356 90 356 110 350" stroke-width="2.2"/>
+  <path class="lb" d="M58 200 C46 30 334 30 322 200"/><path class="gl" d="M72 196 C64 62 316 62 308 196"/><path class="bg" d="M116 74 C160 44 220 44 264 74 L254 92 C214 66 166 66 126 92 Z"/><path class="st" d="M116 74 C160 44 220 44 264 74 L254 92 C214 66 166 66 126 92 Z"/><path class="gl" d="M116 74 C160 44 220 44 264 74 L254 92 C214 66 166 66 126 92 Z"/>
+  ${[[60,1],[320,-1]].map(([x,d])=>`<rect class="bg" x="${x-7}" y="150" width="14" height="50" rx="3"/><rect class="gl" x="${x-7}" y="150" width="14" height="50" rx="3"/>${rng(5,i=>`<path class="lt" d="M${x-4} ${158+i*8} h8"/>`)}
+   <path class="gl" d="M${x-26*d} 206 Q${x} 196 ${x+26*d} 206" /><path class="gl" d="M${x-26*d} 206 V236 M${x+26*d} 206 V236"/>
+   <ellipse class="bg" cx="${x}" cy="270" rx="44" ry="66"/><ellipse class="st" cx="${x+8*d}" cy="270" rx="30" ry="60"/><ellipse class="lb" cx="${x}" cy="270" rx="44" ry="66"/><ellipse class="gl" cx="${x}" cy="270" rx="34" ry="54"/><circle class="gl" cx="${x}" cy="270" r="12"/>`).join('')}
+  <path class="gl" d="M60 336 C60 356 90 356 110 350" stroke-width="2.2"/>
  </svg>`;
  const DESK=`<svg viewBox="0 0 500 300">
-  <path class="bg" d="M30 240 L70 30 H430 L470 240 Z"/><path class="lb" d="M30 240 L70 30 H430 L470 240 Z"/><path class="bg" d="M30 240 H470 V268 H30 Z"/><path class="st" d="M30 240 H470 V268 H30 Z"/><path class="ln" d="M30 240 H470 V268 H30 Z"/>
-  <rect class="ln" x="360" y="42" width="60" height="44" rx="3"/>${rng(2,c=>rng(8,r=>`<rect class="${r<5?'lt':'fc'}" x="${372+c*22}" y="${76-r*4.4}" width="14" height="2.4"/>`))}
-  ${rng(8,i=>{const x=88+i*34+ (i*0.0),k=`${knob(x,52,7.5,-120+i*28)}${knob(x,74,7.5,40-i*20)}${knob(x,96,7.5,-60+i*15)}`;const fy=170-((i*29)%60);return k+`<rect class="ln" x="${x-9}" y="112" width="18" height="9" rx="2"/><path class="ln" d="M${x} 128 V226"/>${rng(6,t=>`<path class="lt" d="M${x+5} ${134+t*17} h5"/>`)}<rect class="bg" x="${x-11}" y="${fy}" width="22" height="16" rx="3"/><rect class="ln" x="${x-11}" y="${fy}" width="22" height="16" rx="3"/><path class="lt" d="M${x-8} ${fy+8} h16"/>`})}
+  <path class="bg" d="M30 240 L70 30 H430 L470 240 Z"/><path class="lb" d="M30 240 L70 30 H430 L470 240 Z"/><path class="bg" d="M30 240 H470 V268 H30 Z"/><path class="st" d="M30 240 H470 V268 H30 Z"/><path class="gl" d="M30 240 H470 V268 H30 Z"/>
+  <rect class="gl" x="360" y="42" width="60" height="44" rx="3"/>${rng(2,c=>rng(8,r=>`<rect class="${r<5?'lt':'fc'}" x="${372+c*22}" y="${76-r*4.4}" width="14" height="2.4"/>`))}
+  ${rng(8,i=>{const x=88+i*34+ (i*0.0),k=`${knob(x,52,7.5,-120+i*28)}${knob(x,74,7.5,40-i*20)}${knob(x,96,7.5,-60+i*15)}`;const fy=170-((i*29)%60);return k+`<rect class="gl" x="${x-9}" y="112" width="18" height="9" rx="2"/><path class="gl" d="M${x} 128 V226"/>${rng(6,t=>`<path class="lt" d="M${x+5} ${134+t*17} h5"/>`)}<rect class="bg" x="${x-11}" y="${fy}" width="22" height="16" rx="3"/><rect class="gl" x="${x-11}" y="${fy}" width="22" height="16" rx="3"/><path class="lt" d="M${x-8} ${fy+8} h16"/>`})}
  </svg>`;
  const put=(sel,svg,st,ex='')=>{const h=document.querySelector(sel);if(!h)return;const d=document.createElement('div');d.className='deco '+ex;d.setAttribute('aria-hidden','true');d.style.cssText=st;d.innerHTML=svg;h.prepend(d)};
  put('#play',MIC,'left:-1vw;bottom:2%;width:min(15vw,230px);--bg:#fbeefa','bob');
@@ -1177,7 +1177,7 @@ function clipCinfo(){const c=$('cinfo');if(c&&!c.querySelector('.clip'))c.insert
  put('#chars',AMP,'right:-3vw;bottom:-4%;width:min(26vw,380px);--bg:#eff3ff;--do:.68');
  put('#chars',PHONES,'right:1vw;top:24%;width:min(16vw,230px);--do:.68','bob');
 
- put('#archive',DESK,'right:-3vw;top:13%;width:min(28vw,420px);--do:.68');
+ put('#chars',DESK,'left:-2vw;bottom:-3%;width:min(24vw,360px);--bg:#f1f3ff;--do:.68');
  put('#archive',SPK,'right:3vw;bottom:-60px;width:min(8vw,110px);--do:.68');
 }
 
