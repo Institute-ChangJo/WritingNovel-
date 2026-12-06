@@ -40,6 +40,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="ol" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceGraphic" operator="dilate" radius="1.6" result="d"/><feComposite in="d" in2="SourceGraphic" operator="out"/></filter><filter id="ol2" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceGraphic" operator="dilate" radius="1" result="d"/><feComposite in="d" in2="SourceGraphic" operator="out"/></filter>
 <radialGradient id="gS"><stop offset="0" stop-color="#fff7dc" stop-opacity=".95"/><stop offset=".22" stop-color="#fff1c4" stop-opacity=".35"/><stop offset="1" stop-color="#fff1c4" stop-opacity="0"/></radialGradient>
 <radialGradient id="gC"><stop offset="0" stop-color="#d4f3ff" stop-opacity=".95"/><stop offset=".28" stop-color="#6fc6ff" stop-opacity=".42"/><stop offset="1" stop-color="#6fc6ff" stop-opacity="0"/></radialGradient>
 </defs></svg>
@@ -58,10 +59,10 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 .sky i{position:absolute;width:var(--z);height:var(--z);background:#fff;border-radius:50%;box-shadow:0 0 calc(var(--z)*3) rgba(255,255,255,.9);animation:tw var(--d) ease-in-out infinite alternate;animation-delay:var(--l)}
 .sky b{position:absolute;width:var(--z);height:var(--z);background:var(--c);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 6px rgba(255,255,255,.9));animation:tw var(--d) ease-in-out infinite alternate;animation-delay:var(--l)}
 @keyframes tw{from{opacity:.25;scale:.6}to{opacity:1;scale:1}}
-.beam{position:absolute;bottom:-10%;width:34vw;height:120%;background:linear-gradient(to top,rgba(255,255,255,.55),rgba(255,255,255,0) 80%);clip-path:polygon(44% 100%,56% 100%,100% 0,0 0);transform-origin:50% 100%;mix-blend-mode:soft-light;pointer-events:none;animation:sway 9s ease-in-out infinite alternate}
-.beam.b1{left:30%;rotate:-18deg}
-.beam.b2{left:52%;rotate:16deg;animation-delay:-4s}
-@keyframes sway{to{rotate:6deg}}
+.beams{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.beam{position:absolute;bottom:14%;left:var(--x);width:var(--w,9vw);height:115%;translate:-50% 0;transform-origin:50% 100%;rotate:var(--a);background:linear-gradient(to top,#fff,rgba(255,252,240,.7) 25%,rgba(255,255,255,.25) 60%,rgba(255,255,255,0) 95%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);filter:blur(1.5px);opacity:.9;mix-blend-mode:screen;animation:sweep var(--d) ease-in-out infinite alternate;animation-delay:var(--l)}
+.beam::after{content:'';position:absolute;left:50%;bottom:-6px;width:28px;height:14px;translate:-50% 0;border-radius:50%;background:#fff;box-shadow:0 0 24px 10px rgba(255,255,255,.8)}
+@keyframes sweep{to{rotate:var(--b)}}
 .city{position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none}
 .city svg{width:100%;height:100%;display:block}
 .hero-art{position:relative;z-index:2;align-self:end;height:min(88svh,820px);min-height:420px;grid-column:2;grid-row:1}
@@ -87,8 +88,8 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 
 <section class="hero" id="top">
  <div class="sky" id="sky" aria-hidden="true"></div>
- <div class="beam b1" aria-hidden="true"></div><div class="beam b2" aria-hidden="true"></div>
- <div class="hbig" data-depth=".35" aria-hidden="true"><span>MULTI</span><span>VERSE</span><span class="o">IDOL☆</span></div>
+ <div class="beams" id="beams" aria-hidden="true"></div>
+ <div class="hbig" data-depth=".35" aria-hidden="true"><span>MULTI</span><span class="st">VERSE</span><span class="o">IDOL☆</span></div>
  <div class="city" id="city" aria-hidden="true"></div>
  <div class="hvert" aria-hidden="true">MULTI-DIMENSIONAL IDOL RECRUITMENT RELAY — EPISODE : ELIA — B7F RANK-OUT TEAM</div>
  <div class="hero-copy">
@@ -249,7 +250,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 @media(max-width:980px){.chaps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.chaps li{scroll-snap-align:start}}
 </style>
 <section id="play" class="play dark" aria-label="비주얼 노벨">
-<div class="sec-h play-h" data-en="STORY PLAY" data-no="01"><span class="kick">스토리 플레이</span><h2>엘리아 편 · 상편</h2></div>
+<div class="sec-h play-h st" data-en="STORY PLAY" data-no="01"><span class="kick">스토리 플레이</span><h2>엘리아 편 · 상편</h2></div>
 <div class="stage titlemode" id="stage" tabindex="0" aria-label="비주얼 노벨 무대. 클릭하거나 스페이스, 오른쪽 화살표로 넘깁니다">
  <div class="scene" id="scene">
   <div class="bgw" id="bgw"><div class="bg on" id="bgA"></div><div class="bg" id="bgB"></div><div class="poster" aria-hidden="true"><b>다차원 아이돌 모집 공고</b></div></div>
@@ -358,7 +359,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 </section>
 
 <section class="band worldsec" id="world"><div class="wrap">
- <div class="sec-h" data-en="WORLD" data-no="03"><span class="kick">세계관</span><h2>두 개의 빛 사이</h2><p>계곡을 사이에 두고 하늘의 별과 탑의 불이 마주 보고 있습니다.</p></div>
+ <div class="sec-h st" data-en="WORLD" data-no="03"><span class="kick">세계관</span><h2>두 개의 빛 사이</h2><p>계곡을 사이에 두고 하늘의 별과 탑의 불이 마주 보고 있습니다.</p></div>
  <div class="wcards">
   <article class="wcard"><img data-bg="대성당 대예배당-밤" alt=""><div><span class="wen">01 — THE KNIGHTS</span><h3>기사단</h3><p class="nm">〈신성하고 거룩하며 휘성으로 빛나는 위대한 존재의 아들들이 선택한 격조 높은 기사단〉</p><p>남쪽 하늘의 별 휘성을 위대한 존재의 눈길로 섬깁니다. 성가대는 베일 뒤에서 이름 없이 노래하고, 박수는 소음입니다.</p></div></article>
   <article class="wcard"><img data-bg="계곡 원경-밤" alt=""><div><span class="wen">02 — THE VALLEY</span><h3>계곡</h3><p>두 빛 사이의 계곡 바닥은 깜깜합니다. 15년 전 '회색 밤' 이후로 재만 남았습니다.</p></div></article>
@@ -383,17 +384,19 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 /* ---------- 타이포그래피 레이어 (밀도·공간감) ---------- */
 .sec-h{position:relative;isolation:isolate;padding-top:clamp(34px,5vw,70px)}
 .band{padding-top:clamp(36px,5vw,72px)}
-.sec-h[data-en]::before{content:attr(data-en);position:absolute;z-index:-1;left:-.06em;top:0;font:900 clamp(64px,13vw,200px)/.82 var(--en);letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(150,120,255,.32);translate:var(--px,0) 0;pointer-events:none}
+.sec-h[data-en]::before{content:attr(data-en);position:absolute;z-index:-1;left:-.06em;top:0;font:900 clamp(64px,13vw,200px)/.82 var(--en);letter-spacing:-.04em;white-space:nowrap;color:#9678ff;opacity:.38;filter:url(#ol);translate:var(--px,0) 0;pointer-events:none}
+.sec-h.st::before{filter:none;opacity:1;color:transparent;background:repeating-linear-gradient(180deg,var(--s1,rgba(150,120,255,.3)) 0 .022em,transparent .022em .052em);-webkit-background-clip:text;background-clip:text}
 .sec-h[data-no]::after{content:attr(data-no) ' / ' attr(data-en);position:absolute;right:0;top:clamp(40px,5.4vw,78px);font:600 12px/1 var(--en);letter-spacing:.24em;color:#8f7bff;padding-left:72px;background:linear-gradient(90deg,transparent 0 6px,currentColor 6px 60px,transparent 60px) left center/100% 1px no-repeat}
 .sec-h h2{font-size:clamp(38px,5.6vw,66px)}
-.play-h::before{-webkit-text-stroke-color:rgba(255,255,255,.16)!important}
+.play-h::before{--s1:rgba(255,255,255,.2)}
 .play-h::after{color:#c9b8ff!important}
 @media(max-width:620px){.sec-h[data-no]::after{display:none}}
 .chars .sec-h::after{display:none}
 /* hero */
 .hbig{position:absolute;z-index:1;right:-1vw;top:13%;display:flex;flex-direction:column;align-items:flex-end;font:900 clamp(70px,13.5vw,210px)/.84 var(--en);letter-spacing:-.05em;color:rgba(255,255,255,.62);pointer-events:none;text-shadow:0 0 40px rgba(180,156,255,.35)}
 .hbig span{display:block}
-.hbig .o{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.95);text-shadow:none}
+.hbig .o{color:#fff;filter:url(#ol);text-shadow:none}
+.hbig .st{color:transparent;background:repeating-linear-gradient(180deg,rgba(255,255,255,.95) 0 .024em,transparent .024em .054em);-webkit-background-clip:text;background-clip:text;text-shadow:none}
 .hero .city{z-index:1}
 .hvert{position:absolute;z-index:3;left:max(1.2vw,8px);top:120px;bottom:40px;writing-mode:vertical-rl;font:600 11px/1 var(--en);letter-spacing:.32em;color:rgba(60,50,130,.55);white-space:nowrap;overflow:hidden}
 .hen{font:600 12px/1.2 var(--en);letter-spacing:.22em;color:#6a5cff}
@@ -404,29 +407,29 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 .hdata dd{margin:0;font:400 17px/1 var(--disp);color:var(--ink);white-space:nowrap}
 @media(max-width:860px){.hbig{top:auto;bottom:30%;opacity:.8}.hvert{display:none}.hdata{display:none}}
 /* ribbons */
-.ribbons{position:relative;z-index:5;height:clamp(64px,7vw,96px);margin:-36px 0 -40px;pointer-events:none;overflow:hidden}
+.ribbons{position:relative;z-index:25;height:clamp(64px,7vw,96px);margin:-36px 0 -40px;pointer-events:none}
 .rb{position:absolute;left:-5%;width:110%;padding:10px 0;overflow:hidden;white-space:nowrap}
 .rb p{margin:0;display:inline-block;font:800 clamp(15px,1.6vw,20px)/1 var(--en);letter-spacing:.14em;animation:mq 38s linear infinite}
 .rb.r1{top:4%;rotate:-2deg;background:linear-gradient(90deg,#8f7bff,#ff8ec7);color:#fff;box-shadow:0 10px 30px rgba(120,90,220,.3)}
-.rb.r2{top:46%;rotate:1.2deg;background:#fff;color:#6a5cff;z-index:-1;border-block:1px solid rgba(150,120,255,.3)}
+.rb.r2{top:56%;rotate:1.2deg;background:#fff;color:#6a5cff;z-index:-1;border-block:1px solid rgba(150,120,255,.3)}
 .rb.r2 p{animation-direction:reverse;animation-duration:46s}
 .ribbons.rv{margin:-30px 0 -30px;height:70px}
 .ribbons.rv .rb.r1{background:linear-gradient(90deg,#3fa6ec,#b49cff);rotate:1.4deg}
 @keyframes mq{to{translate:-50% 0}}
 /* characters */
-.chars .bigname{top:42%;bottom:auto;right:auto;left:50%;translate:-50% 0;font:900 clamp(80px,17vw,260px)/1 var(--en);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2.5px color-mix(in srgb,var(--cc,#b49cff) 70%,transparent);opacity:1;transition:-webkit-text-stroke-color .4s}
+.chars .bigname{top:42%;bottom:auto;right:auto;left:50%;translate:-50% 0;font:900 clamp(80px,17vw,260px)/1 var(--en);letter-spacing:-.05em;color:var(--cc,#b49cff);filter:url(#ol);opacity:.8;transition:-webkit-text-stroke-color .4s}
 .cno{position:absolute;right:max(5vw,16px);top:clamp(48px,7vw,104px);font:600 13px/1 var(--en);letter-spacing:.18em;color:#8f7bff;display:flex;align-items:baseline;gap:8px}
-.cno b{font:900 clamp(40px,5vw,72px)/1 var(--en);color:transparent;-webkit-text-stroke:1.5px #8f7bff;letter-spacing:-.04em}
+.cno b{font:900 clamp(40px,5vw,72px)/1 var(--en);color:transparent;background:repeating-linear-gradient(180deg,#8f7bff 0 .03em,transparent .03em .065em);-webkit-background-clip:text;background-clip:text;letter-spacing:-.04em}
 .cinfo h3::after{content:attr(data-en);display:block;margin-top:6px;font:600 12px/1 var(--en);letter-spacing:.26em;color:color-mix(in srgb,var(--c) 70%,#2b2656)}
 /* world */
 .wen{display:block;font:600 11px/1 var(--en);letter-spacing:.24em;color:rgba(255,255,255,.8);margin-bottom:10px}
 .wcard h3{font-size:36px}
 /* archive */
 .entry .no{font:400 24px/1.2 var(--disp);color:#7a63e0}
-.entry .no::before{content:'EP.' attr(data-i);display:block;font:900 clamp(30px,3vw,42px)/1 var(--en);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px #b49cff;margin-bottom:6px}
+.entry .no::before{content:'EP.' attr(data-i);display:block;font:900 clamp(30px,3vw,42px)/1 var(--en);letter-spacing:-.04em;color:#b49cff;filter:url(#ol2);margin-bottom:6px}
 /* footer */
 .foot{position:relative;overflow:hidden;padding-top:clamp(70px,12vw,170px)!important}
-.fbig{position:absolute;left:50%;top:-.08em;translate:-50% 0;font:900 clamp(60px,15.5vw,250px)/1 var(--en);letter-spacing:-.05em;white-space:nowrap;color:rgba(255,255,255,.55);pointer-events:none}
+.fbig{position:absolute;left:50%;top:-.08em;translate:-50% 0;font:900 clamp(60px,15.5vw,250px)/1 var(--en);letter-spacing:-.05em;white-space:nowrap;color:transparent;background:repeating-linear-gradient(180deg,rgba(255,255,255,.8) 0 .02em,transparent .02em .048em);-webkit-background-clip:text;background-clip:text;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.rb p{animation:none}}
 </style>
 <style>
@@ -827,6 +830,7 @@ $('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-
  const C=['#fff','#ffe9a6','#ffd1ec','#d6ecff'];
  for(let i=0;i<14;i++)h+=`<b style="left:${(R()*100).toFixed(1)}%;top:${(R()*58).toFixed(1)}%;--z:${(R()*18+10).toFixed(0)}px;--c:${C[i%4]};--d:${(R()*3+2.5).toFixed(1)}s;--l:-${(R()*4).toFixed(1)}s"></b>`;
  sky.innerHTML=h;
+ $('beams').innerHTML=[[7,-24,-6,11],[20,-10,8,8],[33,-30,-14,13],[60,12,26,9],[76,4,-10,12],[92,22,34,10]].map(([x,a,b,d],k)=>`<i class="beam" style="--x:${x}%;--a:${a}deg;--b:${b}deg;--d:${d}s;--l:-${k*1.7}s;--w:${7+k%3*2}vw"></i>`).join('');
  const W=1600,H=400;let back='',front='',win='';
  for(let x=-20;x<W;){const w=50+R()*90,t=120+R()*170;back+=`<rect x="${x|0}" y="${H-t|0}" width="${w|0}" height="${t|0}" rx="4"/>`;x+=w+6}
  for(let x=-10;x<W;){const w=60+R()*110,t=50+R()*120;front+=`<rect x="${x|0}" y="${H-t|0}" width="${w|0}" height="${t|0}" rx="6"/>`;for(let k=0;k<6;k++)if(R()<.7)win+=`<rect x="${x+8+R()*(w-20)|0}" y="${H-t+10+R()*(t-30)|0}" width="6" height="9" rx="1.5"/>`;x+=w+4}
