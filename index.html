@@ -1117,7 +1117,7 @@ async function start(){
 }
 function fallback(why){
  stageEl.dataset.err=why||'';console.warn('invitation fallback',why);
- loadEl.hidden=true;cv.hidden=true;const im=document.getElementById('invFallback');im.src=window.assetUrl('cg','쇼케이스 초대권');im.hidden=false;
+ loadEl.hidden=!/debug/.test(location.search);loadEl.textContent='3D 불가: '+why;cv.hidden=true;const im=document.getElementById('invFallback');im.src=window.assetUrl('cg','쇼케이스 초대권');im.hidden=false;
  for(const id of ['invFlip','invSpin','invSave'])document.getElementById(id).hidden=true;
 }
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();start()}},{rootMargin:'400px'}).observe(stageEl);
