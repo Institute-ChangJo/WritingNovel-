@@ -6,7 +6,7 @@
 <title>최애돌☆ 릴레이 아카이브</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Nanum+Pen+Script&family=Noto+Music&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Nanum+Pen+Script&family=Noto+Music&family=Unbounded:wght@400;600;800;900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* VOICE occasion — 서브컬처 게임 소개 사이트. 반짝이고 다정한 별빛 파스텔
@@ -15,7 +15,7 @@
    COLOUR 라벤더 화이트 #f7f4ff, 잉크 #2b2656, 하늘 #6ec3ff, 라벤더 #b49cff, 핑크 #ff9fcf, 별 금색 #ffd76b
    TYPE Jua(로고·제목) + Gowun Batang(이야기) + Pretendard(UI)
    LAYOUT 키 비주얼 → 플레이(어두운 띠) → 캐릭터 → 세계관·스토리 → 아카이브 */
-:root{color-scheme:light;--bg:#f7f4ff;--ink:#2b2656;--mute:#6b6894;--line:rgba(60,50,130,.14);--sky:#3fa6ec;--lav:#b49cff;--pink:#ff9fcf;--gold:#ffd76b;--serif:'Gowun Batang',serif;--sans:'Pretendard Variable',Pretendard,system-ui,sans-serif;--disp:'Jua','Pretendard Variable',sans-serif;--music:'Noto Music','Segoe UI Symbol',serif;--pen:'Nanum Pen Script',cursive;--sw:min(100%,calc(72svh*16/9))}
+:root{color-scheme:light;--bg:#f7f4ff;--ink:#2b2656;--mute:#6b6894;--line:rgba(60,50,130,.14);--sky:#3fa6ec;--lav:#b49cff;--pink:#ff9fcf;--gold:#ffd76b;--serif:'Gowun Batang',serif;--sans:'Pretendard Variable',Pretendard,system-ui,sans-serif;--disp:'Jua','Pretendard Variable',sans-serif;--music:'Noto Music','Segoe UI Symbol',serif;--pen:'Nanum Pen Script',cursive;--en:'Unbounded','Pretendard Variable',sans-serif;--sw:min(100%,calc(72svh*16/9))}
 :root[data-theme=dark]{color-scheme:light}
 @media (orientation:landscape) and (max-height:520px){:root{--sw:min(100%,calc(100svh*16/9))}}
 .dark{--ink:#eef1fb;--mute:#aeb8dc;--line:rgba(238,241,251,.16);--sky:#8fd3ff;color:var(--ink)}
@@ -88,8 +88,11 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 <section class="hero" id="top">
  <div class="sky" id="sky" aria-hidden="true"></div>
  <div class="beam b1" aria-hidden="true"></div><div class="beam b2" aria-hidden="true"></div>
+ <div class="hbig" data-depth=".35" aria-hidden="true"><span>MULTI</span><span>VERSE</span><span class="o">IDOL☆</span></div>
  <div class="city" id="city" aria-hidden="true"></div>
+ <div class="hvert" aria-hidden="true">MULTI-DIMENSIONAL IDOL RECRUITMENT RELAY — EPISODE : ELIA — B7F RANK-OUT TEAM</div>
  <div class="hero-copy">
+  <span class="hen" aria-hidden="true">CHAEAEDOL☆ RELAY NOVEL / VISUAL NOVEL EDITION</span>
   <span class="kick">다차원 아이돌 섭외 릴레이 소설</span>
   <h1 class="logo">최애돌<span>☆</span></h1>
   <div class="ep">신성하고 거룩하며 격조 높은 잠입작전</div>
@@ -97,8 +100,10 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
   <div class="cta"><a class="btn pri" href="#play">상편 플레이</a><a class="btn sec" href="#chars">캐릭터 보기</a></div>
  </div>
  <div class="hero-art" id="heroArt"><div class="halo"></div></div>
+ <dl class="hdata" aria-label="공개 정보"><div><dt>EPISODE</dt><dd>엘리아 편</dd></div><div><dt>CHAPTER</dt><dd>1–7 상편</dd></div><div><dt>CODENAME</dt><dd>리아</dd></div><div><dt>FLOOR</dt><dd>B7 등급 외</dd></div></dl>
  <span class="tmp">키 비주얼 준비 중 · 임시 화면</span>
 </section>
+<div class="ribbons" aria-hidden="true"><div class="rb r1"><p></p></div><div class="rb r2"><p></p></div></div>
 
 <style>
 .play{padding:0 max(4vw,16px) clamp(36px,5vw,64px)}
@@ -244,7 +249,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 @media(max-width:980px){.chaps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.chaps li{scroll-snap-align:start}}
 </style>
 <section id="play" class="play dark" aria-label="비주얼 노벨">
-<div class="sec-h play-h"><span class="kick">스토리 플레이</span><h2>엘리아 편 · 상편</h2></div>
+<div class="sec-h play-h" data-en="STORY PLAY" data-no="01"><span class="kick">스토리 플레이</span><h2>엘리아 편 · 상편</h2></div>
 <div class="stage titlemode" id="stage" tabindex="0" aria-label="비주얼 노벨 무대. 클릭하거나 스페이스, 오른쪽 화살표로 넘깁니다">
  <div class="scene" id="scene">
   <div class="bgw" id="bgw"><div class="bg on" id="bgA"></div><div class="bg" id="bgB"></div><div class="poster" aria-hidden="true"><b>다차원 아이돌 모집 공고</b></div></div>
@@ -340,9 +345,10 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 .foot a{color:#5b4bd8}
 </style>
 <section class="band chars" id="chars">
- <div class="bigname" id="bigname" aria-hidden="true">CHARACTER</div>
+ <div class="bigname" id="bigname" aria-hidden="true">ELIA</div>
+ <div class="cno" aria-hidden="true"><b id="cnoN">01</b><span>/ 08</span></div>
  <div class="wrap">
-  <div class="sec-h"><span class="kick">캐릭터</span><h2>무대에 서는 사람들</h2><p>상편까지 등장하는 기사단과 마탑의 인물들입니다. 표정 버튼으로 스탠딩 일러스트를 바꿔 볼 수 있어요.</p></div>
+  <div class="sec-h" data-en="CHARACTER" data-no="02"><span class="kick">캐릭터</span><h2>무대에 서는 사람들</h2><p>상편까지 등장하는 기사단과 마탑의 인물들입니다. 표정 버튼으로 스탠딩 일러스트를 바꿔 볼 수 있어요.</p></div>
   <div class="cgrid">
    <ul class="ctabs" id="ctabs" role="tablist" aria-label="캐릭터"></ul>
    <div class="cstage" id="cstage"><div class="glow"></div></div>
@@ -352,11 +358,11 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 </section>
 
 <section class="band worldsec" id="world"><div class="wrap">
- <div class="sec-h"><span class="kick">세계관</span><h2>두 개의 빛 사이</h2><p>계곡을 사이에 두고 하늘의 별과 탑의 불이 마주 보고 있습니다.</p></div>
+ <div class="sec-h" data-en="WORLD" data-no="03"><span class="kick">세계관</span><h2>두 개의 빛 사이</h2><p>계곡을 사이에 두고 하늘의 별과 탑의 불이 마주 보고 있습니다.</p></div>
  <div class="wcards">
-  <article class="wcard"><img data-bg="대성당 대예배당-밤" alt=""><div><h3>기사단</h3><p class="nm">〈신성하고 거룩하며 휘성으로 빛나는 위대한 존재의 아들들이 선택한 격조 높은 기사단〉</p><p>남쪽 하늘의 별 휘성을 위대한 존재의 눈길로 섬깁니다. 성가대는 베일 뒤에서 이름 없이 노래하고, 박수는 소음입니다.</p></div></article>
-  <article class="wcard"><img data-bg="계곡 원경-밤" alt=""><div><h3>계곡</h3><p>두 빛 사이의 계곡 바닥은 깜깜합니다. 15년 전 '회색 밤' 이후로 재만 남았습니다.</p></div></article>
-  <article class="wcard"><img data-bg="마탑 32층 정례 회의실-낮" alt=""><div><h3>마탑</h3><p>다차원 문화교류국이 다른 세계의 사람들을 아이돌로 섭외해 무대에 세우고, 관객의 '열광'을 계측합니다. 탑 꼭대기의 '저 불'은 요즘 휘성보다 밝습니다.</p></div></article>
+  <article class="wcard"><img data-bg="대성당 대예배당-밤" alt=""><div><span class="wen">01 — THE KNIGHTS</span><h3>기사단</h3><p class="nm">〈신성하고 거룩하며 휘성으로 빛나는 위대한 존재의 아들들이 선택한 격조 높은 기사단〉</p><p>남쪽 하늘의 별 휘성을 위대한 존재의 눈길로 섬깁니다. 성가대는 베일 뒤에서 이름 없이 노래하고, 박수는 소음입니다.</p></div></article>
+  <article class="wcard"><img data-bg="계곡 원경-밤" alt=""><div><span class="wen">02 — THE VALLEY</span><h3>계곡</h3><p>두 빛 사이의 계곡 바닥은 깜깜합니다. 15년 전 '회색 밤' 이후로 재만 남았습니다.</p></div></article>
+  <article class="wcard"><img data-bg="마탑 32층 정례 회의실-낮" alt=""><div><span class="wen">03 — THE TOWER</span><h3>마탑</h3><p>다차원 문화교류국이 다른 세계의 사람들을 아이돌로 섭외해 무대에 세우고, 관객의 '열광'을 계측합니다. 탑 꼭대기의 '저 불'은 요즘 휘성보다 밝습니다.</p></div></article>
  </div>
  <div class="synop">
   <div class="txt"><p>일곱 해 전, 성가대의 마지막 음을 반 박자 길게 불러 제명된 견습성도 엘리아. 투구 아래에서 입모양으로만 노래하던 그에게 이단심문관 노엘이 임무를 내린다.</p><p>마탑의 아이돌 사업을 '우상 숭배'라 부르는 기사단의 스파이가 되어, 지하 7층 '등급 외 팀'에 잠입하라는 것. 가명은 리아.</p></div>
@@ -364,14 +370,65 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
  </div>
 </div></section>
 
+<div class="ribbons rv" aria-hidden="true"><div class="rb r1"><p></p></div></div>
 <section id="archive" class="band archive"><div class="wrap">
- <div class="sec-h"><span class="kick">릴레이 아카이브</span><h2>이어 쓴 이야기들</h2><p>투고된 순서대로 각 편의 한 대목과 원글 링크를 모았습니다.</p></div>
+ <div class="sec-h" data-en="ARCHIVE" data-no="04"><span class="kick">릴레이 아카이브</span><h2>이어 쓴 이야기들</h2><p>투고된 순서대로 각 편의 한 대목과 원글 링크를 모았습니다.</p></div>
  <ol class="entries" id="entries"></ol>
  <p class="note">다른 투고작은 제목·필명·원글 링크를 받는 대로 회차 순서에 맞춰 추가합니다.</p>
 </div></section>
-<footer class="band foot"><div class="wrap"><div class="logo2">최애돌☆</div><p>최애돌☆ 릴레이 팬 아카이브 · 수록된 각 편의 저작권은 해당 작가에게 있습니다.</p><p>효과음: 대부분 ElevenLabs Sound Effects로 제작 (<a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a>), 일부 CC0 음원.</p></div></footer>
+<footer class="band foot"><div class="fbig" aria-hidden="true">CHAEAEDOL☆</div><div class="wrap"><div class="logo2">최애돌☆</div><p>최애돌☆ 릴레이 팬 아카이브 · 수록된 각 편의 저작권은 해당 작가에게 있습니다.</p><p>효과음: 대부분 ElevenLabs Sound Effects로 제작 (<a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a>), 일부 CC0 음원.</p></div></footer>
 
 
+<style>
+/* ---------- 타이포그래피 레이어 (밀도·공간감) ---------- */
+.sec-h{position:relative;isolation:isolate;padding-top:clamp(34px,5vw,70px)}
+.band{padding-top:clamp(36px,5vw,72px)}
+.sec-h[data-en]::before{content:attr(data-en);position:absolute;z-index:-1;left:-.06em;top:0;font:900 clamp(64px,13vw,200px)/.82 var(--en);letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(150,120,255,.32);translate:var(--px,0) 0;pointer-events:none}
+.sec-h[data-no]::after{content:attr(data-no) ' / ' attr(data-en);position:absolute;right:0;top:clamp(40px,5.4vw,78px);font:600 12px/1 var(--en);letter-spacing:.24em;color:#8f7bff;padding-left:72px;background:linear-gradient(90deg,transparent 0 6px,currentColor 6px 60px,transparent 60px) left center/100% 1px no-repeat}
+.sec-h h2{font-size:clamp(38px,5.6vw,66px)}
+.play-h::before{-webkit-text-stroke-color:rgba(255,255,255,.16)!important}
+.play-h::after{color:#c9b8ff!important}
+@media(max-width:620px){.sec-h[data-no]::after{display:none}}
+.chars .sec-h::after{display:none}
+/* hero */
+.hbig{position:absolute;z-index:1;right:-1vw;top:13%;display:flex;flex-direction:column;align-items:flex-end;font:900 clamp(70px,13.5vw,210px)/.84 var(--en);letter-spacing:-.05em;color:rgba(255,255,255,.62);pointer-events:none;text-shadow:0 0 40px rgba(180,156,255,.35)}
+.hbig span{display:block}
+.hbig .o{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.95);text-shadow:none}
+.hero .city{z-index:1}
+.hvert{position:absolute;z-index:3;left:max(1.2vw,8px);top:120px;bottom:40px;writing-mode:vertical-rl;font:600 11px/1 var(--en);letter-spacing:.32em;color:rgba(60,50,130,.55);white-space:nowrap;overflow:hidden}
+.hen{font:600 12px/1.2 var(--en);letter-spacing:.22em;color:#6a5cff}
+.hdata{position:absolute;z-index:4;left:max(5vw,16px);bottom:26px;display:flex;gap:0;margin:0;background:rgba(255,255,255,.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:14px;overflow:hidden}
+.hdata div{padding:10px 18px;border-left:1px solid rgba(150,120,255,.22)}
+.hdata div:first-child{border-left:0}
+.hdata dt{font:600 10px/1 var(--en);letter-spacing:.2em;color:#8f7bff;margin-bottom:6px}
+.hdata dd{margin:0;font:400 17px/1 var(--disp);color:var(--ink);white-space:nowrap}
+@media(max-width:860px){.hbig{top:auto;bottom:30%;opacity:.8}.hvert{display:none}.hdata{display:none}}
+/* ribbons */
+.ribbons{position:relative;z-index:5;height:clamp(64px,7vw,96px);margin:-36px 0 -40px;pointer-events:none;overflow:hidden}
+.rb{position:absolute;left:-5%;width:110%;padding:10px 0;overflow:hidden;white-space:nowrap}
+.rb p{margin:0;display:inline-block;font:800 clamp(15px,1.6vw,20px)/1 var(--en);letter-spacing:.14em;animation:mq 38s linear infinite}
+.rb.r1{top:4%;rotate:-2deg;background:linear-gradient(90deg,#8f7bff,#ff8ec7);color:#fff;box-shadow:0 10px 30px rgba(120,90,220,.3)}
+.rb.r2{top:46%;rotate:1.2deg;background:#fff;color:#6a5cff;z-index:-1;border-block:1px solid rgba(150,120,255,.3)}
+.rb.r2 p{animation-direction:reverse;animation-duration:46s}
+.ribbons.rv{margin:-30px 0 -30px;height:70px}
+.ribbons.rv .rb.r1{background:linear-gradient(90deg,#3fa6ec,#b49cff);rotate:1.4deg}
+@keyframes mq{to{translate:-50% 0}}
+/* characters */
+.chars .bigname{top:42%;bottom:auto;right:auto;left:50%;translate:-50% 0;font:900 clamp(80px,17vw,260px)/1 var(--en);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2.5px color-mix(in srgb,var(--cc,#b49cff) 70%,transparent);opacity:1;transition:-webkit-text-stroke-color .4s}
+.cno{position:absolute;right:max(5vw,16px);top:clamp(48px,7vw,104px);font:600 13px/1 var(--en);letter-spacing:.18em;color:#8f7bff;display:flex;align-items:baseline;gap:8px}
+.cno b{font:900 clamp(40px,5vw,72px)/1 var(--en);color:transparent;-webkit-text-stroke:1.5px #8f7bff;letter-spacing:-.04em}
+.cinfo h3::after{content:attr(data-en);display:block;margin-top:6px;font:600 12px/1 var(--en);letter-spacing:.26em;color:color-mix(in srgb,var(--c) 70%,#2b2656)}
+/* world */
+.wen{display:block;font:600 11px/1 var(--en);letter-spacing:.24em;color:rgba(255,255,255,.8);margin-bottom:10px}
+.wcard h3{font-size:36px}
+/* archive */
+.entry .no{font:400 24px/1.2 var(--disp);color:#7a63e0}
+.entry .no::before{content:'EP.' attr(data-i);display:block;font:900 clamp(30px,3vw,42px)/1 var(--en);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px #b49cff;margin-bottom:6px}
+/* footer */
+.foot{position:relative;overflow:hidden;padding-top:clamp(70px,12vw,170px)!important}
+.fbig{position:absolute;left:50%;top:-.08em;translate:-50% 0;font:900 clamp(60px,15.5vw,250px)/1 var(--en);letter-spacing:-.05em;white-space:nowrap;color:rgba(255,255,255,.55);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.rb p{animation:none}}
+</style>
 <style>
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);z-index:40;background:#080e33;border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.45)}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -760,7 +817,7 @@ const RELAY=[
  {no:'엘리아 편',title:'신성하고 거룩하며 격조 높은 잠입작전',meta:'원고 1~13장 · 비주얼 노벨 상편(1~7장) 공개',ex:'입모양으로만 부르는 노래는 아무에게도 닿지 않습니다. 그래서 금지되어 있지도 않습니다.',play:1,url:''},
  {no:'다음 편',title:'',meta:'원글 링크만 받은 상태입니다. 제목과 필명은 확인 후 적습니다.',ex:'',url:'https://arca.live/b/writingnovel/190378038'}
 ];
-$('entries').innerHTML=RELAY.map(e=>`<li class="entry"><div class="no">${esc(e.no)}</div><div>${e.title?`<h3>${esc(e.title)}</h3>`:'<h3 class="tbd">제목 미기재</h3>'}<p class="meta">${esc(e.meta)}</p>${e.ex?`<blockquote>${esc(e.ex)}</blockquote>`:''}</div><div class="acts">${e.play?'<button class="pri" data-a="read">비주얼 노벨로 읽기</button>':''}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">원글 보기</a>`:''}</div></li>`).join('');
+$('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-i="${String(i+1).padStart(2,'0')}">${esc(e.no)}</div><div>${e.title?`<h3>${esc(e.title)}</h3>`:'<h3 class="tbd">제목 미기재</h3>'}<p class="meta">${esc(e.meta)}</p>${e.ex?`<blockquote>${esc(e.ex)}</blockquote>`:''}</div><div class="acts">${e.play?'<button class="pri" data-a="read">비주얼 노벨로 읽기</button>':''}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">원글 보기</a>`:''}</div></li>`).join('');
 
 
 /* ---------- 첫 화면 장식 ---------- */
@@ -777,16 +834,29 @@ $('entries').innerHTML=RELAY.map(e=>`<li class="entry"><div class="no">${esc(e.n
  $('heroArt').insertAdjacentHTML('beforeend',[['엘리아-평상복-미소','h1'],['제리-기본','h2']].map(([f,c])=>has('ch',f)?`<img class="${c}" src="${url('ch',f)}" alt="">`:'').join(''));
  for(const im of document.querySelectorAll('img[data-bg]'))if(has('bg',im.dataset.bg))im.src=url('bg',im.dataset.bg);
 }
+
+/* ---------- 타이포 연출: 리본 글자, 스크롤·마우스 깊이 ---------- */
+{
+ const T='CHAEAEDOL☆  MULTIVERSE IDOL RELAY  ★  신성하고 거룩하며 격조 높은 잠입작전  ★  ELIA → RIA  ★  B7F RANK-OUT TEAM  ★  STAGE IS OPEN  ★  ';
+ for(const p of document.querySelectorAll('.rb p'))p.textContent=T.repeat(6);
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const heads=[...document.querySelectorAll('.sec-h[data-en]')];
+ let q=0;const tick=()=>{q=0;const vh=innerHeight;for(const h of heads){const r=h.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;h.style.setProperty('--px',((r.top-vh*.5)*-.18).toFixed(1)+'px')}};
+ if(!calm){addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(tick)},{passive:true});tick();
+  const hero=$('top'),L=[[hero.querySelector('.hbig'),-26],[$('sky'),-10],[$('city'),8],[$('heroArt'),18]];
+  hero.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;for(const [el,d] of L)if(el)el.style.translate=`${(x*d).toFixed(1)}px ${(y*d*.5).toFixed(1)}px`});
+ }
+}
 /* ---------- 캐릭터 소개 ---------- */
 const CAST=[
- {id:'엘리아',side:'기사단',role:'견습성도 · 전 성가대 제41번',c:'#8fd3ff',desc:'마지막 음을 반 박자 길게 부른 일로 성가대에서 제명되어, 일곱 해 동안 투구 아래에서 입모양으로만 노래했다. 이단심문관의 명령으로 가명 \'리아\'를 쓰고 마탑에 잠입한다.',q:'입모양으로만 부르는 노래는 아무에게도 닿지 않습니다.',v:['평상복-미소','평상복-기본','평상복-긴장','평상복-놀람','갑옷-기본','갑옷-슬픔','투구']},
- {id:'제리',side:'마탑',role:'수습법사 · 등급 외 팀 임시 팀장',c:'#ff9a66',desc:'수습만 6년째인 마법사. 쓸 줄 아는 마법은 수정구 충전, 작은 불꽃, 작은 빛 세 가지. 매일 연습실 온도 일지를 쓴다.',q:'아직 시작하지 않은 거지, 우리가 재는 게 없는 거 아닙니다.',v:['기본','기쁨','열정','당황','서리-기본']},
- {id:'하엘',side:'마탑',role:'지도법사 · 제리의 입탑 동기',c:'#a9b9dc',desc:'제리와 같은 해에 탑에 들어와 석 달 전 지도법사가 되었다. 처음 회의에 나온 제리 옆에 앉아 통역을 자처한다.',q:'오늘은 네 옆에서 통역해 줄게. 처음이잖아.',v:['기본','걱정','쓸쓸']},
- {id:'문화교류국장',side:'마탑',role:'다차원 문화교류국장 · 아이돌 사업 총괄',c:'#ae92ff',desc:'요즘 탑에서 제일 잘나가는 사람. 보고는 숫자로 시작해서 숫자로 끝난다.',q:'거짓말은 하지 않았어요.',v:['기본','미소','손뼉']},
- {id:'마탑주',side:'마탑',role:'마탑의 주인',c:'#ffcf6b',desc:'모습 없이 빛무리로만 말한다. 남자인지 여자인지, 늙었는지 젊었는지 알 수 없는 목소리.',q:'문을 열 수 있는 건 나뿐이야.',v:['밝음','희미'],small:1},
- {id:'노엘',side:'기사단',role:'이단심문관',c:'#8d93b0',desc:'낮고 차갑고 한 번도 높아지지 않는 목소리. 엘리아를 옛 번호로 불러 잠입 임무를 맡긴다.',q:'그 번호는 아직 그대의 것이니라.',v:['기본','냉정','옅은 미소']},
- {id:'대단장',side:'기사단',role:"'휘성의 장자'",c:'#9fb8ff',desc:'기사단을 이끄는 대단장. 대예배에서 탑을 강탈한 자들과의 전쟁을 선포한다.',q:'이 전쟁은 칼의 전쟁이 아니요, 진실의 전쟁이니라.',v:['기본','격앙']},
- {id:'창구 아저씨',side:'마탑',role:'마탑 관문 통관 창구 담당',c:'#e0b080',desc:'등급 외 판정 도장을 찍고, 지하로 내려가는 지원자에게 단디 입으라고 일러 준다. 늘 보온병을 들고 다닌다.',q:'판정을 못 하니까 차라도 줘야제.',v:['기본','갸웃','걱정']}
+ {id:'엘리아',en:'ELIA',side:'기사단',role:'견습성도 · 전 성가대 제41번',c:'#8fd3ff',desc:'마지막 음을 반 박자 길게 부른 일로 성가대에서 제명되어, 일곱 해 동안 투구 아래에서 입모양으로만 노래했다. 이단심문관의 명령으로 가명 \'리아\'를 쓰고 마탑에 잠입한다.',q:'입모양으로만 부르는 노래는 아무에게도 닿지 않습니다.',v:['평상복-미소','평상복-기본','평상복-긴장','평상복-놀람','갑옷-기본','갑옷-슬픔','투구']},
+ {id:'제리',en:'JERRY',side:'마탑',role:'수습법사 · 등급 외 팀 임시 팀장',c:'#ff9a66',desc:'수습만 6년째인 마법사. 쓸 줄 아는 마법은 수정구 충전, 작은 불꽃, 작은 빛 세 가지. 매일 연습실 온도 일지를 쓴다.',q:'아직 시작하지 않은 거지, 우리가 재는 게 없는 거 아닙니다.',v:['기본','기쁨','열정','당황','서리-기본']},
+ {id:'하엘',en:'HAEL',side:'마탑',role:'지도법사 · 제리의 입탑 동기',c:'#a9b9dc',desc:'제리와 같은 해에 탑에 들어와 석 달 전 지도법사가 되었다. 처음 회의에 나온 제리 옆에 앉아 통역을 자처한다.',q:'오늘은 네 옆에서 통역해 줄게. 처음이잖아.',v:['기본','걱정','쓸쓸']},
+ {id:'문화교류국장',en:'DIRECTOR',side:'마탑',role:'다차원 문화교류국장 · 아이돌 사업 총괄',c:'#ae92ff',desc:'요즘 탑에서 제일 잘나가는 사람. 보고는 숫자로 시작해서 숫자로 끝난다.',q:'거짓말은 하지 않았어요.',v:['기본','미소','손뼉']},
+ {id:'마탑주',en:'ARKMAGE',side:'마탑',role:'마탑의 주인',c:'#ffcf6b',desc:'모습 없이 빛무리로만 말한다. 남자인지 여자인지, 늙었는지 젊었는지 알 수 없는 목소리.',q:'문을 열 수 있는 건 나뿐이야.',v:['밝음','희미'],small:1},
+ {id:'노엘',en:'NOEL',side:'기사단',role:'이단심문관',c:'#8d93b0',desc:'낮고 차갑고 한 번도 높아지지 않는 목소리. 엘리아를 옛 번호로 불러 잠입 임무를 맡긴다.',q:'그 번호는 아직 그대의 것이니라.',v:['기본','냉정','옅은 미소']},
+ {id:'대단장',en:'GRAND MASTER',side:'기사단',role:"'휘성의 장자'",c:'#9fb8ff',desc:'기사단을 이끄는 대단장. 대예배에서 탑을 강탈한 자들과의 전쟁을 선포한다.',q:'이 전쟁은 칼의 전쟁이 아니요, 진실의 전쟁이니라.',v:['기본','격앙']},
+ {id:'창구 아저씨',en:'GATE CLERK',side:'마탑',role:'마탑 관문 통관 창구 담당',c:'#e0b080',desc:'등급 외 판정 도장을 찍고, 지하로 내려가는 지원자에게 단디 입으라고 일러 준다. 늘 보온병을 들고 다닌다.',q:'판정을 못 하니까 차라도 줘야제.',v:['기본','갸웃','걱정']}
 ];
 let ci=0,cv=0;
 function drawChar(){
@@ -794,9 +864,9 @@ function drawChar(){
  const st=$('cstage');st.style.setProperty('--c',c.c);
  st.querySelector('img')?.remove();
  if(has('ch',f))st.insertAdjacentHTML('beforeend',`<img class="${c.small?'small':''}" src="${url('ch',f)}" alt="${esc(c.id)}">`);
- $('bigname').textContent=c.id;
+ $('bigname').textContent=c.en;$('chars').style.setProperty('--cc',c.c);$('cnoN').textContent=String(ci+1).padStart(2,'0');document.querySelector('.cno span').textContent='/ '+String(CAST.length).padStart(2,'0');
  const inf=$('cinfo');inf.style.setProperty('--c',c.c);inf.style.setProperty('--sc',c.side==='기사단'?'#5e8fe0':'#a17bf0');
- inf.innerHTML=`<span class="side">${esc(c.side)}</span><h3>${esc(c.id)}</h3><p class="role">${esc(c.role)}</p><p class="desc">${esc(c.desc)}</p><blockquote>${esc(c.q)}</blockquote><div class="vars" role="group" aria-label="표정">${c.v.map((v,k)=>`<button data-v="${k}" aria-pressed="${k===cv}">${esc(v)}</button>`).join('')}</div>`;
+ inf.innerHTML=`<span class="side">${esc(c.side)}</span><h3 data-en="${esc(c.en)}">${esc(c.id)}</h3><p class="role">${esc(c.role)}</p><p class="desc">${esc(c.desc)}</p><blockquote>${esc(c.q)}</blockquote><div class="vars" role="group" aria-label="표정">${c.v.map((v,k)=>`<button data-v="${k}" aria-pressed="${k===cv}">${esc(v)}</button>`).join('')}</div>`;
  for(const b of $('ctabs').querySelectorAll('button'))b.setAttribute('aria-selected',String(+b.dataset.c===ci));
  for(let k=1;k<c.v.length;k++){const n=c.id+'-'+c.v[k];if(has('ch',n)){const im=new Image();im.src=url('ch',n)}}
 }
