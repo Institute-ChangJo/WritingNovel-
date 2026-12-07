@@ -1257,7 +1257,7 @@ $('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-
  const R=[{"k": "haeyul", "x": 1077, "y": 88, "w": 347, "h": 827, "d": 0.35, "t": [0.98, 0.98, 1.03], "s": 1.0, "wa": 0.8}, {"k": "cherry", "x": 1268, "y": 160, "w": 454, "h": 878, "d": 0.45, "t": [1.0, 0.97, 0.97], "s": 0.86, "wa": 0.9}, {"k": "sian", "x": 1108, "y": 461, "w": 758, "h": 619, "d": 0.75, "t": [1.07, 1.0, 0.93], "s": 1.0, "wa": 1.25}, {"k": "elia", "x": 706, "y": 255, "w": 734, "h": 825, "d": 1.0, "t": [1.0, 1.0, 1.0], "s": 1.0, "wa": 1.0}];
  const art=$('heroArt');art.classList.add('kvm');
  const st=document.createElement('div');st.className='kvstage';st.setAttribute('aria-hidden','true');
- st.innerHTML='<canvas></canvas>'+R.map(r=>`<img src="assets/kv/${r.k}.webp?v=a1a08596" alt="" draggable="false" style="left:${r.x/19.2}%;top:${r.y/10.8}%;width:${r.w/19.2}%;height:${r.h/10.8}%">`).join('');
+ st.innerHTML='<canvas></canvas>'+R.map(r=>`<img src="assets/kv/${r.k}.webp?v=b3a12b99" alt="" draggable="false" style="left:${r.x/19.2}%;top:${r.y/10.8}%;width:${r.w/19.2}%;height:${r.h/10.8}%">`).join('');
  art.appendChild(st);
  const imgs=[...st.querySelectorAll('img')],cv=st.querySelector('canvas');
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1288,7 +1288,7 @@ $('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-
   const k=cv.width/1920;SRC.forEach((im,i)=>{if(!T[i])return;const w=Math.max(1,Math.round(R[i].w*k)),h=Math.max(1,Math.round(R[i].h*k));if(w>=im.naturalWidth){gl.bindTexture(gl.TEXTURE_2D,T[i][0]);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);return}
    const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,w,h);
    gl.bindTexture(gl.TEXTURE_2D,T[i][0]);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c)})};
- if(initGL())Promise.all(R.map(r=>Promise.all([load(`assets/kv/${r.k}.webp?v=a1a08596`),load(`assets/kv/${r.k}-n.webp?v=a1a08596`)]))).then(L=>{
+ if(initGL())Promise.all(R.map(r=>Promise.all([load(`assets/kv/${r.k}.webp?v=b3a12b99`),load(`assets/kv/${r.k}-n.webp?v=b3a12b99`)]))).then(L=>{
    try{SRC=L.map(([c])=>c);T=L.map(([c,n])=>[tex(c,true),tex(n,false)]);if(gl.getError())throw 0;fit();st.classList.add('gl');new ResizeObserver(fit).observe(st)}catch(err){gl=null}
   }).catch(()=>{gl=null});
  const frame=t=>{
@@ -1302,6 +1302,36 @@ $('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-
   }else{const k=st.clientWidth/1920;imgs.forEach((im,i)=>{im.style.transform=`translate(${(O[i].x*k).toFixed(2)}px,${(O[i].y*k).toFixed(2)}px) rotate(${O[i].a.toFixed(4)}rad)`})}
  };
  requestAnimationFrame(frame);
+ // 초대장용: 배경 + 인물(2.5D 조명) 완성본을 원하는 크기로 그려 줌
+ window.kvRender=async(W)=>{
+  const H=Math.round(W*9/16),k=W/1920;
+  const [bg,...L]=await Promise.all([load('assets/kv/bg.webp?v=b3a12b99'),...R.map(r=>Promise.all([load(`assets/kv/${r.k}.webp?v=b3a12b99`),load(`assets/kv/${r.k}-n.webp?v=b3a12b99`)]))]);
+  const out=document.createElement('canvas');out.width=W;out.height=H;const g=out.getContext('2d');
+  g.filter='blur('+(1.6*k).toFixed(1)+'px) saturate(.9) brightness(.97)';g.drawImage(bg,-6,-6,W+12,H+12);g.filter='none';
+  // 접지 그림자 (스테이지 좌표: 중심 x,y, 반지름 rx,ry, 진하기)
+  g.save();g.globalCompositeOperation='multiply';
+  for(const [x,y,rx,ry,a] of [[1190,816,95,14,.55],[1240,1078,150,30,.5],[1480,1050,260,46,.45],[1560,960,150,38,.35]]){
+   const gr=g.createRadialGradient(x*k,y*k,0,x*k,y*k,rx*k);gr.addColorStop(0,`rgba(60,40,90,${a})`);gr.addColorStop(1,'rgba(60,40,90,0)');
+   g.setTransform(1,0,0,ry/rx,0,y*k*(1-ry/rx));g.fillStyle=gr;g.beginPath();g.arc(x*k,y*k,rx*k,0,Math.PI*2);g.fill();g.setTransform(1,0,0,1,0,0)}
+  g.restore();
+  const c2=document.createElement('canvas');c2.width=W;c2.height=H;
+  const G=c2.getContext('webgl',{premultipliedAlpha:true,alpha:true,preserveDrawingBuffer:true});
+  let ok=false;
+  if(G)try{
+   const sh=(t,src)=>{const o=G.createShader(t);G.shaderSource(o,src);G.compileShader(o);if(!G.getShaderParameter(o,G.COMPILE_STATUS))throw 0;return o};
+   const Pr=G.createProgram();G.attachShader(Pr,sh(G.VERTEX_SHADER,VS));G.attachShader(Pr,sh(G.FRAGMENT_SHADER,FS));G.linkProgram(Pr);G.useProgram(Pr);
+   const u={};for(const n of['uR','uO','uA','uC','uN','uT','uS','uW','uL'])u[n]=G.getUniformLocation(Pr,n);
+   const b=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,b);G.bufferData(G.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),G.STATIC_DRAW);
+   const al=G.getAttribLocation(Pr,'a');G.enableVertexAttribArray(al);G.vertexAttribPointer(al,2,G.FLOAT,false,0,0);
+   G.enable(G.BLEND);G.blendFunc(G.ONE,G.ONE_MINUS_SRC_ALPHA);G.viewport(0,0,W,H);G.uniform1i(u.uC,0);G.uniform1i(u.uN,1);G.uniform2f(u.uL,-.72,.62);
+   const tx=(im,pre)=>{const t=G.createTexture();G.bindTexture(G.TEXTURE_2D,t);G.pixelStorei(G.UNPACK_PREMULTIPLY_ALPHA_WEBGL,pre);G.texImage2D(G.TEXTURE_2D,0,G.RGBA,G.RGBA,G.UNSIGNED_BYTE,im);for(const [a,v] of [[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR],[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE]])G.texParameteri(G.TEXTURE_2D,a,v);return t};
+   R.forEach((r,i)=>{const tc=tx(L[i][0],true),tn=tx(L[i][1],false);G.activeTexture(G.TEXTURE0);G.bindTexture(G.TEXTURE_2D,tc);G.activeTexture(G.TEXTURE1);G.bindTexture(G.TEXTURE_2D,tn);
+    G.uniform4f(u.uR,r.x,r.y,r.w,r.h);G.uniform2f(u.uO,0,0);G.uniform1f(u.uA,0);G.uniform3fv(u.uT,r.t);G.uniform1f(u.uS,r.s);G.uniform1f(u.uW,r.wa);G.drawArrays(G.TRIANGLE_STRIP,0,4)});
+   ok=!G.getError();
+  }catch(err){ok=false}
+  if(ok)g.drawImage(c2,0,0);else R.forEach((r,i)=>g.drawImage(L[i][0],r.x*k,r.y*k,r.w*k,r.h*k));
+  return out;
+ };
 }
 
 /* ---------- 장식: 집게·클립, 음향 장비 ---------- */
@@ -1620,6 +1650,20 @@ async function front(){
  const m=document.createElement('canvas');m.width=CW;m.height=CH;const q=m.getContext('2d');
  q.fillStyle='rgb(40,120,0)';q.fillRect(0,0,CW,CH);           // 기본: 반광택 종이
  const s=CW/1440;
+ if(window.kvRender&&!KV_ART){
+  const kv=await window.kvRender(Math.round(CH*16/9));g.drawImage(kv,CW-kv.width,0);
+  const bn=await loadImg('assets/kv/banner.webp?v=b3a12b99');const bh=CH*.52,bw=bh*bn.width/bn.height,bx=60*s,by=(CH-bh)/2;
+  g.save();g.shadowColor='rgba(10,10,40,.45)';g.shadowBlur=30*s;g.globalAlpha=.85;g.drawImage(bn,bx,by,bw,bh);g.restore();
+  const gr=g.createLinearGradient(0,0,CW,CH);['#cfe8ff','#ffd6f0','#e6dcff','#d6fff2','#fff1c4'].forEach((col,i,a)=>gr.addColorStop(i/(a.length-1),col));
+  g.lineWidth=46*s;g.strokeStyle=gr;rr(g,23*s,23*s,CW-46*s,CH-46*s,40*s);g.stroke();
+  g.lineWidth=3*s;g.strokeStyle='#fff';rr(g,52*s,52*s,CW-104*s,CH-104*s,20*s);g.stroke();
+  // 재질: 배너는 무지개박 + 금박 부분은 더 금속처럼
+  q.fillStyle='rgb(150,70,150)';q.fillRect(bx,by,bw,bh);q.save();q.globalCompositeOperation='lighter';q.globalAlpha=.55;q.drawImage(bn,bx,by,bw,bh);q.restore();
+  q.lineWidth=60*s;q.strokeStyle='rgb(255,64,255)';rr(q,30*s,30*s,CW-60*s,CH-60*s,36*s);q.stroke();
+  q.lineWidth=6*s;rr(q,56*s,56*s,CW-112*s,CH-112*s,16*s);q.stroke();
+  for(let i=0;i<70;i++){const x=rnd()*CW,y=rnd()*CH,R=(6+rnd()*22)*s;star(q,x,y,R,R*.3);q.fillStyle='rgb(255,80,110)';q.fill()}
+  return [c,m];
+ }
  if(KV_ART){
   const im=await loadImg(KV_ART);const k=Math.max(CW/im.width,CH/im.height);g.drawImage(im,(CW-im.width*k)/2,(CH-im.height*k)/2,im.width*k,im.height*k);
   const gr=g.createLinearGradient(0,0,CW,CH);['#cfe8ff','#ffd6f0','#e6dcff','#d6fff2','#fff1c4'].forEach((col,i,a)=>gr.addColorStop(i/(a.length-1),col));
