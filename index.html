@@ -1257,7 +1257,7 @@ $('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-
  const R=[{"k": "haeyul", "x": 1077, "y": 88, "w": 347, "h": 827, "d": 0.35, "t": [0.98, 0.98, 1.03], "s": 1.0, "wa": 0.8}, {"k": "cherry", "x": 1268, "y": 159, "w": 458, "h": 921, "d": 0.45, "t": [1.0, 0.97, 0.97], "s": 0.86, "wa": 0.8}, {"k": "sian", "x": 1108, "y": 461, "w": 758, "h": 619, "d": 0.75, "t": [1.07, 1.0, 0.93], "s": 1.0, "wa": 1.25}, {"k": "elia", "x": 706, "y": 255, "w": 734, "h": 825, "d": 1.0, "t": [1.0, 1.0, 1.0], "s": 1.0, "wa": 1.0}];
  const art=$('heroArt');art.classList.add('kvm');
  const st=document.createElement('div');st.className='kvstage';st.setAttribute('aria-hidden','true');
- st.innerHTML='<canvas></canvas>'+R.map(r=>`<img src="assets/kv/${r.k}.webp" alt="" draggable="false" style="left:${r.x/19.2}%;top:${r.y/10.8}%;width:${r.w/19.2}%;height:${r.h/10.8}%">`).join('');
+ st.innerHTML='<canvas></canvas>'+R.map(r=>`<img src="assets/kv/${r.k}.webp?v=d933bc89" alt="" draggable="false" style="left:${r.x/19.2}%;top:${r.y/10.8}%;width:${r.w/19.2}%;height:${r.h/10.8}%">`).join('');
  art.appendChild(st);
  const imgs=[...st.querySelectorAll('img')],cv=st.querySelector('canvas');
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1288,7 +1288,7 @@ $('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-
   const k=cv.width/1920;SRC.forEach((im,i)=>{if(!T[i])return;const w=Math.max(1,Math.round(R[i].w*k)),h=Math.max(1,Math.round(R[i].h*k));if(w>=im.naturalWidth){gl.bindTexture(gl.TEXTURE_2D,T[i][0]);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);return}
    const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,w,h);
    gl.bindTexture(gl.TEXTURE_2D,T[i][0]);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c)})};
- if(initGL())Promise.all(R.map(r=>Promise.all([load(`assets/kv/${r.k}.webp`),load(`assets/kv/${r.k}-n.webp`)]))).then(L=>{
+ if(initGL())Promise.all(R.map(r=>Promise.all([load(`assets/kv/${r.k}.webp?v=d933bc89`),load(`assets/kv/${r.k}-n.webp?v=d933bc89`)]))).then(L=>{
    try{SRC=L.map(([c])=>c);T=L.map(([c,n])=>[tex(c,true),tex(n,false)]);if(gl.getError())throw 0;fit();st.classList.add('gl');new ResizeObserver(fit).observe(st)}catch(err){gl=null}
   }).catch(()=>{gl=null});
  const frame=t=>{
