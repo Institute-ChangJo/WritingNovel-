@@ -362,18 +362,18 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
  <div class="hvert" aria-hidden="true">MULTI-DIMENSIONAL IDOL RECRUITMENT RELAY — EPISODE : ELIA — B7F RANK-OUT TEAM</div>
  <div class="hero-copy">
   <span class="hen" aria-hidden="true">CHAEAEDOL☆ RELAY NOVEL / VISUAL NOVEL EDITION</span>
-  <span class="kick">다차원 아이돌 섭외 릴레이 소설</span>
+  <span class="kick">다차원 아이돌 릴레이 소설</span>
   <h1 class="logo">최애돌<span>☆</span></h1>
   <div class="hslide" id="hslide" aria-live="polite">
-   <span class="epno" id="hEpNo">EP.01 · 엘리아 편</span>
+   <span class="epno" id="hEpNo">EP.05 · 엘리아 1편</span>
    <div class="ep" id="hEp">신성하고 거룩하며 격조 높은 잠입작전</div>
-   <p id="hDesc">노래를 금지당한 견습성도 엘리아가 가명 '리아'로 마탑의 아이돌 팀에 잠입한다. 웹 커뮤니티 릴레이 소설을 비주얼 노벨로 다시 엮었습니다.</p>
+   <p id="hDesc">노래를 금지당한 기사단의 견습성도 엘리아가 마탑의 아이돌 팀에 잠입했습니다. 지하실에서 시작하는 스파이 아이돌 생활, 잘 해낼 수 있을까요?</p>
    <div class="cta" id="hCta"><a class="btn pri" href="#play">상편 플레이</a><a class="btn sec" href="#chars">캐릭터 보기</a></div>
   </div>
  </div>
  <div class="hero-art" id="heroArt"><div class="halo"></div></div>
  <div class="hero-soon" id="heroSoon" hidden aria-hidden="true"><b>?</b><span>NEXT STAGE</span></div>
- <div class="epnav"><span class="epcount" id="epCount">01 / 02</span><button class="epnext" id="epNext" aria-label="다음 에피소드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><i>NEXT EP</i></button></div>
+ <div class="epnav"><span class="epcount" id="epCount">06 / 09</span><button class="epnext" id="epNext" aria-label="다음 에피소드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><i>NEXT EP</i></button></div>
  <span class="tmp">키 비주얼 준비 중 · 임시 화면</span>
 </section>
 <div class="ribbons" aria-hidden="true"><div class="rb r1"><p></p></div><div class="rb r2"><p></p></div></div>
@@ -1173,10 +1173,17 @@ $('demoBtn').addEventListener('click',()=>{S=compile(parse(DEMO));resetStage();d
 
 /* ---------- 아카이브 ---------- */
 const RELAY=[
- {no:'엘리아 편',title:'신성하고 거룩하며 격조 높은 잠입작전',meta:'원고 1~13장 · 비주얼 노벨 상편(1~7장) 공개',ex:'입모양으로만 부르는 노래는 아무에게도 닿지 않습니다. 그래서 금지되어 있지도 않습니다.',play:1,url:''},
- {no:'다음 편',title:'',meta:'원글 링크만 받은 상태입니다. 제목과 필명은 확인 후 적습니다.',ex:'',url:'https://arca.live/b/writingnovel/190378038'}
+ {ep:'00',no:'이야기의 시작',title:'프롤로그',meta:'',ex:'',url:''},
+ {ep:'01',no:'왕의 노래 편',title:'킹이 스타가 되기까지',meta:'',ex:'',url:''},
+ {ep:'02',no:'해율 섭외 편',title:'또 다른 나',meta:'',ex:'',url:''},
+ {ep:'03',no:'김기장 섭외 편',title:'별과 항해하는 사람, 별이 되다',meta:'',ex:'',url:''},
+ {ep:'04',no:'시안 섭외 편',title:'아무도 없다던 곳에서',meta:'',ex:'',url:''},
+ {ep:'05',no:'엘리아 1편',title:'신성하고 거룩하며 격조 높은 잠입작전',meta:'원고 1~13장 · 비주얼 노벨 상편(1~7장) 공개',ex:'입모양으로만 부르는 노래는 아무에게도 닿지 않습니다. 그래서 금지되어 있지도 않습니다.',play:1,url:''},
+ {ep:'06',no:'봄이 편',title:'순챈에 돌릴 떡 만들다가 실패함',meta:'',ex:'',url:'https://arca.live/b/writingnovel/190378038'},
+ {ep:'07',no:'문현중 교수 섭외 편',title:'교수님TS물약먹여서은발로리농농이',meta:'',ex:'',url:''},
+ {ep:'08',no:'엘리아 2편',title:'마탑의 꼭대기에서 거절을 외치다',meta:'',ex:'',url:''}
 ];
-$('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-i="${String(i+1).padStart(2,'0')}">${esc(e.no)}</div><div>${e.title?`<h3>${esc(e.title)}</h3>`:'<h3 class="tbd">제목 미기재</h3>'}<p class="meta">${esc(e.meta)}</p>${e.ex?`<blockquote>${esc(e.ex)}</blockquote>`:''}</div><div class="acts">${e.play?'<button class="pri" data-a="read">비주얼 노벨로 읽기</button>':''}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">원글 보기</a>`:''}</div></li>`).join('');
+$('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-i="${esc(e.ep)}">${esc(e.no)}</div><div>${e.title?`<h3>${esc(e.title)}</h3>`:'<h3 class="tbd">제목 미기재</h3>'}${e.meta?`<p class="meta">${esc(e.meta)}</p>`:''}${e.ex?`<blockquote>${esc(e.ex)}</blockquote>`:''}</div><div class="acts">${e.play?'<button class="pri" data-a="read">비주얼 노벨로 읽기</button>':''}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">원글 보기</a>`:''}</div></li>`).join('');
 
 
 /* ---------- 첫 화면 장식 ---------- */
@@ -1199,15 +1206,13 @@ $('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-
 
 /* ---------- 첫 화면: 에피소드 넘기기 · 머리 쓰다듬기 ---------- */
 {
- const EPS=[
-  {no:'EP.01 · 엘리아 편',ep:'신성하고 거룩하며 격조 높은 잠입작전',desc:"노래를 금지당한 견습성도 엘리아가 가명 '리아'로 마탑의 아이돌 팀에 잠입한다. 웹 커뮤니티 릴레이 소설을 비주얼 노벨로 다시 엮었습니다.",cta:'<a class="btn pri" href="#play">상편 플레이</a><a class="btn sec" href="#chars">캐릭터 보기</a>',art:1},
-  ...RELAY.slice(1).map((r,k)=>({no:'EP.'+String(k+2).padStart(2,'0')+' · '+r.no,ep:r.title||'제목 확인 중',desc:r.ex||'릴레이의 다음 무대. 원글에서 먼저 만나 보세요.',cta:r.url?`<a class="btn pri" href="${esc(r.url)}" target="_blank" rel="noopener">원글 보기</a><a class="btn sec" href="#archive">아카이브</a>`:'<a class="btn sec" href="#archive">아카이브</a>',art:0}))
- ];
- let ei=0;const sl=$('hslide'),art=$('heroArt'),soon=$('heroSoon');
+ const EPS=RELAY.map(r=>r.play?{no:'EP.'+r.ep+' · '+r.no,ep:r.title,desc:"노래를 금지당한 기사단의 견습성도 엘리아가 마탑의 아이돌 팀에 잠입했습니다. 지하실에서 시작하는 스파이 아이돌 생활, 잘 해낼 수 있을까요?",cta:'<a class="btn pri" href="#play">상편 플레이</a><a class="btn sec" href="#chars">캐릭터 보기</a>',art:1}
+  :{no:'EP.'+r.ep+' · '+r.no,ep:r.title||'제목 확인 중',desc:r.ex||'릴레이의 또 다른 무대. 원글에서 먼저 만나 보세요.',cta:r.url?`<a class="btn pri" href="${esc(r.url)}" target="_blank" rel="noopener">원글 보기</a><a class="btn sec" href="#archive">아카이브</a>`:'<a class="btn sec" href="#archive">아카이브</a>',art:0});
+ let ei=Math.max(0,RELAY.findIndex(r=>r.play));const sl=$('hslide'),art=$('heroArt'),soon=$('heroSoon');
  const showEp=i=>{ei=(i+EPS.length)%EPS.length;const e=EPS[ei];sl.classList.add('out');art.classList.toggle('out',!e.art);
   setTimeout(()=>{$('hEpNo').textContent=e.no;$('hEp').textContent=e.ep;$('hDesc').textContent=e.desc;$('hCta').innerHTML=e.cta;sl.classList.remove('out');soon.hidden=!!e.art;$('epCount').textContent=String(ei+1).padStart(2,'0')+' / '+String(EPS.length).padStart(2,'0')},300)};
  $('epNext').onclick=()=>showEp(ei+1);
- $('epCount').textContent='01 / '+String(EPS.length).padStart(2,'0');
+ $('epCount').textContent=String(ei+1).padStart(2,'0')+' / '+String(EPS.length).padStart(2,'0');
 
  // 엘리아 스탠딩 → 캔버스로 바꿔 머리 부분을 쓰다듬을 수 있게
  const img=art.querySelector('img.h1');
@@ -1355,14 +1360,17 @@ function clipCinfo(){const c=$('cinfo');if(c&&!c.querySelector('.clip'))c.insert
 
 /* ---------- 세계관 필름 · TV ---------- */
 {
+ // img: 새 세계관 일러스트가 들어오면 해당 배경 이름으로 바꾸면 됨
  const W=[
-  {bg:'대성당 대예배당-밤',k:'01 — THE KNIGHTS',t:'기사단',nm:'〈신성하고 거룩하며 휘성으로 빛나는 위대한 존재의 아들들이 선택한 격조 높은 기사단〉',d:'남쪽 하늘의 별 휘성을 위대한 존재의 눈길로 섬깁니다. 성가대는 베일 뒤에서 이름 없이 노래하고, 박수는 소음입니다.'},
-  {bg:'계곡 원경-밤',k:'02 — THE VALLEY',t:'계곡',d:"두 빛 사이의 계곡 바닥은 깜깜합니다. 15년 전 '회색 밤' 이후로 재만 남았습니다."},
-  {bg:'마탑 32층 정례 회의실-낮',k:'03 — THE TOWER',t:'마탑',d:"다차원 문화교류국이 다른 세계의 사람들을 아이돌로 섭외해 무대에 세우고, 관객의 '열광'을 계측합니다. 탑 꼭대기의 '저 불'은 요즘 휘성보다 밝습니다."}];
- const FILL=['대성당 종탑-자정','순례의 문','칸토 시장 광장-낮','마탑 관문 터미널','대성당 회랑-밤','지하 7층 등급 외 팀 연습실 앞'];
+  {bg:'대성당 대예배당-밤',k:'01 — THE KNIGHTS',t:'기사단',nm:'공식 명칭은 〈신성하고 거룩하며 휘성으로 빛나는 위대한 존재의 아들들이 선택한 격조 높은 기사단〉',d:'교단의 여러 지파 중 하나이지만, 마탑에서 시작됐다고 알려져 있습니다. 기사단은 남쪽 하늘의 별 휘성을 위대한 존재의 눈길로 받아들여 섬깁니다. 요즘 그 휘성은 점점 어두워지고 있습니다.'},
+  {bg:'계곡 원경-밤',k:'02 — THE VALLEY',t:'계곡',d:"마탑과 기사단 사이의 계곡 바닥은 깜깜합니다. 원래 이곳에는 마을이 있었지만, 15년 전 '회색 밤' 이후로 재만 남았습니다."},
+  {bg:'마탑 32층 정례 회의실-낮',k:'03 — THE MAGIC TOWER',t:'마탑',d:'진리를 추구하는 마법사들의 탑, 마탑입니다. 세계의 진실에 대한 여러 가지 해답을 추구합니다. 최근 기술력이 폭발적으로 늘어 여러 이세계에 차원문을 열 수 있을 정도로 마법공학이 발달했습니다.'},
+  {bg:'세계관-행성 동결',fb:'대성당 서쪽 회랑-해 질 녘',k:'04 — THE FREEZE',t:'행성 동결',d:'교황은 신탁을 받았습니다. 그들이 사는 창백한 작은 별이 1년 이내로 빛을 잃고 모든 생명체가 죽으리라는 재앙을. 교황은 마탑 측에 아이돌 팀을 꾸려 보자고 제안했습니다.'},
+  {bg:'세계관-다차원 아이돌 프로젝트',fb:'마탑 관문 터미널',k:'05 — MULTIVERSE IDOL PROJECT',t:'다차원 아이돌 프로젝트',d:'행성 동결 문제를 해결하기 위해 마탑의 문화교류국이 나섰습니다. 차원교통국과 협력하여 다른 세계의 사람들을 아이돌로 섭외해 무대에 세우는 〈다차원 아이돌 프로젝트〉 사업, 과연 차가워지기만 하는 세상을 따뜻하게 할 수 있을까요?'}];
+ const FILL=['대성당 종탑-자정','순례의 문','칸토 시장 광장-낮','대성당 회랑-밤','지하 7층 등급 외 팀 연습실 앞','이단심문소'];
  const im=n=>has('bg',n)?`<img src="${url('bg',n)}" alt="" loading="lazy">`:'';
  const fill=a=>a.map((n,k)=>`<div class="frame fill" aria-hidden="true">${im(n)}<span class="fn">${k+8}A</span></div>`).join('');
- $('frames').innerHTML=fill(FILL.slice(0,2))+W.map((w,k)=>`<button class="frame main" role="tab" data-w="${k}" aria-label="${esc(w.t)}">${im(w.bg)}<span class="fn">${String(k+12).padStart(2,'0')}</span></button>`).join('')+fill(FILL.slice(2));
+ $('frames').innerHTML=fill(FILL.slice(0,2))+W.map((w,k)=>`<button class="frame main" role="tab" data-w="${k}" aria-label="${esc(w.t)}">${im(has('bg',w.bg)?w.bg:w.fb)}<span class="fn">${String(k+12).padStart(2,'0')}</span></button>`).join('')+fill(FILL.slice(2));
  const cap=$('fcap');
  const center=(b,sm)=>{const fr=$('frames');fr.scrollTo({left:b.offsetLeft+b.offsetWidth/2-fr.clientWidth/2,behavior:sm?'smooth':'instant'})};
  const pick=(k,sm=true)=>{const w=W[k];const sel=document.querySelector(`.frame.main[data-w="${k}"]`);if(sel)center(sel,sm);for(const b of document.querySelectorAll('.frame.main'))b.setAttribute('aria-selected',String(+b.dataset.w===k));
@@ -1390,11 +1398,13 @@ function clipCinfo(){const c=$('cinfo');if(c&&!c.querySelector('.clip'))c.insert
  place(CAN('c','#ffc94d'),'left:max(16vw,80px);top:-4px;width:clamp(54px,6vw,86px);rotate:-16deg');
 
  // TV 송출: 아카이브 슬라이드쇼
- const SL=RELAY.map((r,k)=>({ep:'EP.'+String(k+1).padStart(2,'0')+' · '+r.no,t:r.title||'제목 확인 중',x:r.ex||r.meta,bg:k===0?'광륜의 방 문 앞':'칸토 시계탑 정류장-낮'}));
+ const TVBG=['계곡 원경-밤','칸토 시장 광장-낮','마탑 관문 터미널','칸토 시계탑 정류장-낮','순례의 문','광륜의 방 문 앞','지하 7층 등급 외 팀 연습실 앞','마탑 32층 정례 회의실-낮','마탑 계단-위층'];
+ const SL=RELAY.map((r,k)=>({ep:'EP.'+r.ep+' · '+r.no,t:r.title||'제목 확인 중',x:r.ex||r.meta||'원글 링크는 준비되는 대로 연결합니다.',bg:TVBG[k%TVBG.length]}));
+ let ti0=Math.max(0,RELAY.findIndex(r=>r.play));
  let ti=0;const ts=$('tvslide'),tn=$('tvnoise');
  const tvShow=i=>{ti=(i+SL.length)%SL.length;const v=SL[ti];tn.classList.remove('on');void tn.offsetWidth;tn.classList.add('on');
   setTimeout(()=>{ts.style.backgroundImage=has('bg',v.bg)?`url("${url('bg',v.bg)}")`:'';ts.innerHTML=`<span class="ep">${esc(v.ep)}</span><h4>${esc(v.t)}</h4><p>${esc(v.x)}</p><span class="go">▶ 이어 쓴 이야기들 보기</span>`;$('tvch').textContent='CH '+String(ti+1).padStart(2,'0');ts.classList.remove('in');void ts.offsetWidth;ts.classList.add('in')},140)};
- tvShow(0);
+ tvShow(ti0);
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>tvShow(ti+1),5200);
 }
 
@@ -1451,7 +1461,7 @@ function clipCinfo(){const c=$('cinfo');if(c&&!c.querySelector('.clip'))c.insert
 }
 /* ---------- 타이포 연출: 리본 글자, 스크롤·마우스 깊이 ---------- */
 {
- const T='CHAEAEDOL☆  MULTIVERSE IDOL RELAY  ★  신성하고 거룩하며 격조 높은 잠입작전  ★  ELIA → RIA  ★  B7F RANK-OUT TEAM  ★  STAGE IS OPEN  ★  ';
+ const T='CHAEAEDOL☆  MULTIVERSE IDOL RELAY  ★  신성하고 거룩하며 격조 높은 잠입작전  ★  PUT YOUR IDOL  ★  B7F RANK-OUT TEAM  ★  STAGE IS OPEN  ★  ';
  for(const p of document.querySelectorAll('.rb p'))p.textContent=T.repeat(6);
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const heads=[...document.querySelectorAll('.sec-h[data-en]')];
