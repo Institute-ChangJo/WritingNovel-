@@ -371,7 +371,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 <style>
 /* ---------- 행성 동결: 빈자리에 박힌 눈송이 ---------- */
 .hero,.play,.chars,.worldsec,.archive,.foot{isolation:isolate}
-.flakes{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.flakes.flakes.flakes{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .flk{position:absolute;left:0;top:0;width:var(--s);height:var(--s);translate:-50% -50%;rotate:var(--r);opacity:var(--o);color:#93b3ec;
  filter:drop-shadow(0 1px 0 rgba(255,255,255,.95)) drop-shadow(0 -1px 0 rgba(70,70,150,.22))}
 .flk svg{display:block;width:100%;height:100%;overflow:visible}
@@ -1521,7 +1521,7 @@ function clipCinfo(){const c=$('cinfo');if(c&&!c.querySelector('.clip'))c.insert
    rects.push([r.left-box.left,r.top-box.top,r.right-box.left,r.bottom-box.top])});
   const soft=[];sec.querySelectorAll('.sec-h[data-en]').forEach(el=>{const r=el.getBoundingClientRect(),c=getComputedStyle(el,'::before'),w=parseFloat(c.width)||0,h=parseFloat(c.height)||0;
    if(w&&h)soft.push([r.left-box.left,r.top-box.top,r.left-box.left+w,r.top-box.top+h])});
-  const R=rng(seed),mob=W<700,want=Math.min(mob?9:20,Math.round(W*H/(mob?32000:46000))),out=[],pad=mob?8:14;
+  const R=rng(seed),mob=W<700,want=Math.min(mob?10:28,Math.round(W*H/(mob?32000:46000))),out=[],pad=mob?8:14;
   for(let t=0;t<want*60&&out.length<want;t++){
    const q=R(),big=q<.16,mid=!big&&q<.45,s=big?(mob?44:66)+R()*(mob?36:96):mid?(mob?24:30)+R()*(mob?14:24):(mob?9:10)+R()*(mob?12:14),h=s/2;
    const x=pad+h+R()*(W-2*(pad+h)),y=pad+h+R()*(H-2*(pad+h));
