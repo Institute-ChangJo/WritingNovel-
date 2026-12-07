@@ -1655,7 +1655,9 @@ async function front(){
   const bn=await loadImg('assets/kv/banner.webp?v=');
   // 카드 안쪽 테두리(52)와 엘리아 머리 왼쪽 끝(스테이지 x≈800) 사이 가운데
   const kk=kv.width/1920,ex=800*kk+(CW-kv.width),inL=52*s,gap=ex-inL,bw=gap*.84,bh=bw*bn.height/bn.width,bx=inL+(gap-bw)/2,by=(CH-bh)/2;
-  g.save();g.shadowColor='rgba(10,10,40,.35)';g.shadowBlur=26*s;g.globalAlpha=.75;g.drawImage(bn,bx,by,bw,bh);g.restore();BAN=[bx/CW,1-(by+bh)/CH,(bx+bw)/CW,1-by/CH];
+  // 배너 자체는 조명을 받지 않는 별도 판으로 얹음(아래 mkFace). 여기서는 그림자만
+  g.save();g.shadowColor='rgba(10,10,40,.35)';g.shadowBlur=26*s;g.shadowOffsetX=10000;g.fillStyle='#000';g.fillRect(bx-10000,by,bw,bh);g.restore();
+  BAN=[bx/CW,1-(by+bh)/CH,(bx+bw)/CW,1-by/CH];BAN_IMG=bn;
   const gr=g.createLinearGradient(0,0,CW,CH);['#cfe8ff','#ffd6f0','#e6dcff','#d6fff2','#fff1c4'].forEach((col,i,a)=>gr.addColorStop(i/(a.length-1),col));
   g.lineWidth=46*s;g.strokeStyle=gr;rr(g,23*s,23*s,CW-46*s,CH-46*s,40*s);g.stroke();
   g.lineWidth=3*s;g.strokeStyle='#fff';rr(g,52*s,52*s,CW-104*s,CH-104*s,20*s);g.stroke();
@@ -1746,7 +1748,7 @@ function magicCircle(){
  const d=g.getImageData(0,0,S,S),p=d.data;for(let i=0;i<p.length;i+=4){p[i+3]=p[i];p[i]=p[i+1]=p[i+2]=255}g.putImageData(d,0,0);
  return c;
 }
-let BAN=[2,2,2,2];   // 앞면 배너 자리 (uv). 이 안은 무지개빛을 25%만
+let BAN=[2,2,2,2],BAN_IMG=null;   // 앞면 배너 자리 (uv). 이 안은 무지개빛을 25%만
 let started=false;
 async function start(){
  if(started)return;started=true;
@@ -1801,7 +1803,13 @@ async function start(){
      float tilt=smoothstep(.1,.42,abs(N.x));
      vec3 cc=mix(vec3(1.,.86,.55),rb,.55)*(1.15+.35*sin(uTime*2.+length(q-.5)*30.));
      float inB=step(uBan.x,vUv.x)*step(vUv.x,uBan.z)*step(uBan.y,vUv.y)*step(vUv.y,uBan.w);
-     gl_FragColor=vec4(rb*a*mix(1.,.25,inB)+cc*circ*tilt*.9,1.);}`});
+     gl_FragColor=vec4(rb*a*mix(1.,.04,inB)+cc*circ*tilt*.9,1.);}`});
+  if(sign>0&&BAN_IMG){   // 배너: 조명·반사·톤 보정 없이 그대로 (불투명도 75%)
+   const bt=new THREE.Texture(BAN_IMG);bt.colorSpace=THREE.SRGBColorSpace;bt.anisotropy=ani;bt.needsUpdate=true;
+   const bw=(BAN[2]-BAN[0])*W,bh=(BAN[3]-BAN[1])*H;
+   const bm=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),new THREE.MeshBasicMaterial({map:bt,transparent:true,opacity:.75,toneMapped:false,depthWrite:false,color:new THREE.Color(.9,.9,.9)}));
+   bm.position.set(((BAN[0]+BAN[2])/2-.5)*W,((BAN[1]+BAN[3])/2-.5)*H,T/2+.0008);card.add(bm);
+  }
   const hm=new THREE.Mesh(face(),holo);hm.position.z=sign*(T/2+.0012);if(sign<0)hm.rotation.y=Math.PI;card.add(hm);
   return holo;
  };
