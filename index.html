@@ -1652,8 +1652,10 @@ async function front(){
  const s=CW/1440;
  if(window.kvRender&&!KV_ART){
   const kv=await window.kvRender(Math.round(CH*16/9));g.drawImage(kv,CW-kv.width,0);
-  const bn=await loadImg('assets/kv/banner.webp?v=b3a12b99');const bh=CH*.52,bw=bh*bn.width/bn.height,bx=60*s,by=(CH-bh)/2;
-  g.save();g.shadowColor='rgba(10,10,40,.45)';g.shadowBlur=30*s;g.globalAlpha=.85;g.drawImage(bn,bx,by,bw,bh);g.restore();
+  const bn=await loadImg('assets/kv/banner.webp?v=');
+  // 카드 안쪽 테두리(52)와 엘리아 머리 왼쪽 끝(스테이지 x≈800) 사이 가운데
+  const kk=kv.width/1920,ex=800*kk+(CW-kv.width),inL=52*s,gap=ex-inL,bw=gap*.84,bh=bw*bn.height/bn.width,bx=inL+(gap-bw)/2,by=(CH-bh)/2;
+  g.save();g.shadowColor='rgba(10,10,40,.35)';g.shadowBlur=26*s;g.globalAlpha=.6;g.drawImage(bn,bx,by,bw,bh);g.restore();
   const gr=g.createLinearGradient(0,0,CW,CH);['#cfe8ff','#ffd6f0','#e6dcff','#d6fff2','#fff1c4'].forEach((col,i,a)=>gr.addColorStop(i/(a.length-1),col));
   g.lineWidth=46*s;g.strokeStyle=gr;rr(g,23*s,23*s,CW-46*s,CH-46*s,40*s);g.stroke();
   g.lineWidth=3*s;g.strokeStyle='#fff';rr(g,52*s,52*s,CW-104*s,CH-104*s,20*s);g.stroke();
@@ -1721,6 +1723,29 @@ async function back(){
  return [c,m];
 }
 
+/* 마법진: 카드를 좌우로 돌리면 떠오름 */
+function magicCircle(){
+ const S=1024,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.translate(S/2,S/2);g.strokeStyle='#fff';g.fillStyle='#fff';g.lineCap='round';
+ const ring=(r,w)=>{g.lineWidth=w;g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke()};
+ ring(500,6);ring(478,2.5);ring(392,4);ring(372,2);ring(250,3);ring(120,3);ring(60,2);
+ // 바깥 고리: 글자 같은 무늬
+ for(let i=0;i<72;i++){g.save();g.rotate(i/72*Math.PI*2);g.translate(0,-436);g.lineWidth=3.2;g.beginPath();const k=i*7%5;
+  if(k===0){g.moveTo(-8,-14);g.lineTo(0,14);g.lineTo(8,-14)}else if(k===1){g.moveTo(-9,-12);g.lineTo(9,-12);g.moveTo(0,-12);g.lineTo(0,14)}else if(k===2){g.arc(0,0,10,0,Math.PI*2)}else if(k===3){g.moveTo(-9,12);g.lineTo(0,-14);g.lineTo(9,12);g.moveTo(-5,3);g.lineTo(5,3)}else{g.moveTo(-8,-12);g.lineTo(8,12);g.moveTo(8,-12);g.lineTo(-8,12)}
+  g.stroke();g.restore()}
+ // 눈금
+ for(let i=0;i<180;i++){g.save();g.rotate(i/180*Math.PI*2);g.lineWidth=i%5?1.5:3;g.beginPath();g.moveTo(0,-372);g.lineTo(0,i%5?-362:-350);g.stroke();g.restore()}
+ // 여덟 갈래 별(두 정사각형)과 육각형
+ g.lineWidth=3.5;for(const a of[0,Math.PI/4]){g.save();g.rotate(a);g.strokeRect(-264,-264,528,528);g.restore()}
+ g.lineWidth=2.5;g.beginPath();for(let i=0;i<=6;i++){const a=i/6*Math.PI*2-Math.PI/2;g.lineTo(Math.cos(a)*250,Math.sin(a)*250)}g.stroke();
+ g.beginPath();for(let i=0;i<=6;i++){const a=i/6*Math.PI*2;g.lineTo(Math.cos(a)*250,Math.sin(a)*250)}g.stroke();
+ // 꼭짓점의 작은 원
+ for(let i=0;i<8;i++){const a=i/8*Math.PI*2;g.save();g.translate(Math.cos(a)*373,Math.sin(a)*373);g.lineWidth=2.5;g.fillStyle='#000';g.beginPath();g.arc(0,0,26,0,Math.PI*2);g.fill();g.stroke();star(g,0,0,16,5,4);g.fillStyle='#fff';g.fill();g.restore()}
+ // 가운데 별
+ star(g,0,0,95,30,8);g.lineWidth=3;g.stroke();star(g,0,0,40,14,4);g.fill();
+ // 검정을 투명으로 (흰 선만 남김)
+ const d=g.getImageData(0,0,S,S),p=d.data;for(let i=0;i<p.length;i+=4){p[i+3]=p[i];p[i]=p[i+1]=p[i+2]=255}g.putImageData(d,0,0);
+ return c;
+}
 let started=false;
 async function start(){
  if(started)return;started=true;
@@ -1751,15 +1776,16 @@ async function start(){
  const card=new THREE.Group();scene.add(card);
  const edge=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:T,bevelEnabled:false,curveSegments:24}),new THREE.MeshPhysicalMaterial({color:'#f1ecff',metalness:1,roughness:.18,iridescence:1,iridescenceIOR:1.6,iridescenceThicknessRange:[200,900]}));
  edge.position.z=-T/2;card.add(edge);
+ const circTex=new THREE.CanvasTexture(magicCircle());circTex.anisotropy=ani;
  const mkFace=([c,m],sign)=>{
   const map=tex(c,true),pbr=tex(m,false);
   const mat=new THREE.MeshPhysicalMaterial({map,roughness:1,metalness:1,envMapIntensity:.8,roughnessMap:pbr,metalnessMap:pbr,iridescence:1,iridescenceMap:pbr,iridescenceIOR:1.45,iridescenceThicknessRange:[120,780],clearcoat:1,clearcoatRoughness:.06,specularIntensity:1});
   const mesh=new THREE.Mesh(face(),mat);mesh.position.z=sign*(T/2+.0004);if(sign<0)mesh.rotation.y=Math.PI;card.add(mesh);
   // 홀로그램 박: 보는 각도에 따라 무지개가 흐르는 덧층
   const holo=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-   uniforms:{uMask:{value:pbr},uTime:{value:0},uPtr:{value:new THREE.Vector2()}},
+   uniforms:{uMask:{value:pbr},uTime:{value:0},uPtr:{value:new THREE.Vector2()},uCirc:{value:circTex}},
    vertexShader:`varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`,
-   fragmentShader:`uniform sampler2D uMask;uniform float uTime;uniform vec2 uPtr;varying vec2 vUv;varying vec3 vN;varying vec3 vV;
+   fragmentShader:`uniform sampler2D uMask,uCirc;uniform float uTime;uniform vec2 uPtr;varying vec2 vUv;varying vec3 vN;varying vec3 vV;
     void main(){vec3 V=normalize(vV);vec3 N=normalize(vN);float ndv=clamp(dot(N,V),0.,1.);
      float fres=pow(1.-ndv,2.);
      vec3 R=reflect(-V,N);
@@ -1769,7 +1795,11 @@ async function start(){
      float m=texture2D(uMask,vUv).r;
      float sweep=pow(max(0.,1.-abs(fract(vUv.x*.7-vUv.y*.4+R.x*.9+uTime*.05)-.5)*2.),6.);
      float a=(m*.42+.015)*grat*(.25+fres*1.2)+m*sweep*.45;
-     gl_FragColor=vec4(rb*a,1.);}`});
+     vec2 q=(vUv-.5)*vec2(1.44,1.)/.94;float ca=uTime*.06,cs=cos(ca),sn=sin(ca);q=mat2(cs,-sn,sn,cs)*q+.5;
+     float circ=(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)?texture2D(uCirc,q).a:0.;
+     float tilt=smoothstep(.1,.42,abs(N.x));
+     vec3 cc=mix(vec3(1.,.86,.55),rb,.55)*(1.15+.35*sin(uTime*2.+length(q-.5)*30.));
+     gl_FragColor=vec4(rb*a+cc*circ*tilt*.9,1.);}`});
   const hm=new THREE.Mesh(face(),holo);hm.position.z=sign*(T/2+.0012);if(sign<0)hm.rotation.y=Math.PI;card.add(hm);
   return holo;
  };
@@ -1791,7 +1821,7 @@ async function start(){
  let baseY=0;const headEl=document.querySelector('#invite .invh');
  const size=()=>{const w=stageEl.clientWidth,h=stageEl.clientHeight;renderer.setSize(w,h,false);composer.setSize(w,h);cam.aspect=w/h;
   const top=headEl.offsetHeight+20,bot=64,avail=Math.max(160,h-top-bot);
-  const px=Math.min(avail*.86,w*.84/W);           // 카드 세로 픽셀
+  const px=Math.min(avail*.92,w*.9/W);           // 카드 세로 픽셀
   const visH=h/px,d=visH/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)));
   cam.position.setLength(d);cam.setViewOffset(w,h,0,-((top+avail/2)-h/2),w,h);cam.updateProjectionMatrix()};
  new ResizeObserver(size).observe(stageEl);size();
