@@ -322,6 +322,36 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 @keyframes starpop{0%{scale:.2;opacity:0}100%{scale:1;opacity:1}}
 .lstar:focus-visible{outline:2px dashed #8f7bff;outline-offset:4px;border-radius:50%}
 </style>
+<style>
+/* 큰 글자 내부 텍스처 */
+:root{--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E")}
+.sec-h h2{background-image:var(--tex),radial-gradient(circle,rgba(255,255,255,.38) 1.1px,transparent 1.5px),repeating-linear-gradient(-45deg,rgba(255,255,255,.16) 0 2px,transparent 2px 7px),linear-gradient(90deg,#6a5cff,#ff7ebd 55%,#3fa6ec)!important;background-size:120px 120px,6px 6px,auto,auto!important;-webkit-background-clip:text!important;background-clip:text!important}
+.invite .sec-h h2{background-image:var(--tex),radial-gradient(circle,rgba(255,255,255,.4) 1.1px,transparent 1.5px),repeating-linear-gradient(-45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 7px),linear-gradient(90deg,#c9b8ff,#ffb3da 55%,#9fdcff)!important}
+.logo .lt{position:relative;display:inline-block;color:#fff;text-shadow:0 4px 0 #8f7bff,0 8px 0 #ff9fcf,0 18px 40px rgba(120,90,220,.45)}
+.logo .lt::after{content:attr(data-t);position:absolute;inset:0;color:transparent;text-shadow:none;pointer-events:none;
+ background:radial-gradient(circle,rgba(170,150,255,.3) 1.2px,transparent 1.7px) 0 0/7px 7px,repeating-linear-gradient(-45deg,rgba(255,150,205,.16) 0 2px,transparent 2px 8px),linear-gradient(180deg,transparent 45%,rgba(180,160,255,.35));-webkit-background-clip:text;background-clip:text}
+.fcap h3,.cinfo h3,.tvslide h4{background:var(--tex),linear-gradient(currentColor,currentColor);-webkit-background-clip:text;background-clip:text}
+/* 모바일: LP 장식장 */
+@media(max-width:960px){
+ .chars .ctabs{padding:58px 16px 40px!important;gap:10px!important;border-radius:16px 16px 10px 10px;scroll-padding:16px;
+  background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.7),transparent 60%),repeating-linear-gradient(90deg,#efe9ff 0 46px,#e6defd 46px 48px),#efe9ff!important;
+  box-shadow:inset 0 0 0 7px #c4b4ff,inset 0 0 0 9px #a993f5,inset 0 18px 24px -14px rgba(80,50,180,.35),0 14px 30px rgba(110,80,220,.2)!important}
+ .chars .ctabs::before{left:auto;right:22px;top:auto;bottom:14px;color:#6a5cff;background:#fff;padding:5px 9px;border-radius:4px;box-shadow:0 2px 0 #c4b4ff}
+ .chars .ctabs::after{left:7px;right:7px;bottom:7px;height:22px;border-radius:2px;position:sticky;display:none}
+ .chars .ctabs button{width:176px!important}
+ .chars .ctabs small{font-size:9px}
+ .chars .ctabs button[aria-selected=true] .disc{translate:0 -30px!important}
+ .chars .cgrid>div:first-child{position:relative}
+}
+/* 모바일: 책 인덱스 한 줄에 */
+@media(max-width:980px){
+ .play .chaps{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-auto-flow:row!important;overflow:visible!important;padding:24px 2% 34px!important;gap:4px!important}
+ .play .chaps::after{height:62px}
+ .play .chaps button{height:56px!important;padding-bottom:22px!important}
+ .play .chaps .rn{font-size:12px!important;letter-spacing:-.04em}
+ .play .chaps .cur button::after{font-size:13px;right:-4px;top:-9px}
+}
+</style>
 <header class="top"><a class="mark" href="#top">최애돌<b>☆</b></a><nav aria-label="사이트"><a href="#chars">캐릭터</a><a href="#world">세계관·스토리</a><a href="#archive">아카이브</a><a href="#invite">초대장</a><a class="go" href="#play">플레이</a></nav></header>
 
 <section class="hero" id="top">
@@ -1197,9 +1227,9 @@ $('entries').innerHTML=RELAY.map((e,i)=>`<li class="entry"><div class="no" data-
    sg.clearRect(...RX);sg.drawImage(base,RX[0],RX[1],RX[2],RX[3],RX[0],RX[1],RX[2],RX[3]);
    EYES.forEach((e,i)=>{
     if(closed){
-     sg.save();sg.fillStyle=skin[i];sg.beginPath();sg.ellipse(e.c[0],e.c[1]-4*sy0,e.rx+7*sx,e.ry+8*sy0,0,0,Math.PI*2);sg.filter='blur(1.5px)';sg.fill();sg.filter='none';
+     sg.save();sg.fillStyle=skin[i];sg.beginPath();sg.ellipse(e.c[0]-e.d*6*sx,e.c[1]-3*sy0,e.rx+15*sx,e.ry+10*sy0,0,0,Math.PI*2);sg.filter='blur(1.5px)';sg.fill();sg.filter='none';
      sg.strokeStyle='#3e2a2a';sg.lineWidth=9*sx;sg.lineCap='round';sg.lineJoin='round';sg.beginPath();
-     const x=e.c[0],y=e.c[1]-3*sy0,w=19*sx,h=15*sy0;sg.moveTo(x-w*e.d,y-h);sg.lineTo(x+w*e.d*.9,y);sg.lineTo(x-w*e.d,y+h);sg.stroke();sg.restore();
+     const x=e.c[0]-e.d*3*sx,y=e.c[1]-3*sy0,w=21*sx,h=16*sy0;sg.moveTo(x-w*e.d,y-h);sg.lineTo(x+w*e.d*.9,y);sg.lineTo(x-w*e.d,y+h);sg.stroke();sg.restore();
     }else{
      sg.save();sg.beginPath();sg.ellipse(e.c[0],e.c[1],e.rx,e.ry,0,0,Math.PI*2);sg.clip();
      sg.fillStyle='#f4f2f7';sg.fillRect(e.c[0]-e.rx,e.c[1]-e.ry,e.rx*2,e.ry*2);
@@ -1401,6 +1431,7 @@ function clipCinfo(){const c=$('cinfo');if(c&&!c.querySelector('.clip'))c.insert
  const h1=document.querySelector('.hero .logo');const old=h1.querySelector('span');
  const btn=document.createElement('button');btn.type='button';btn.className='lstar';btn.setAttribute('aria-label','별 모양 바꾸기 (끌어서 돌리기)');
  old.replaceWith(btn);h1.setAttribute('aria-label','최애돌☆');
+ {const tn=[...h1.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn){const sp=document.createElement('span');sp.className='lt';sp.dataset.t=tn.textContent;sp.textContent=tn.textContent;tn.replaceWith(sp)}}
  let vi=6,ang=0,vel=0,drag=null,raf=0;
  let bag=[];const nextV=()=>{if(!bag.length){bag=V.map((_,i)=>i).filter(i=>i!==vi).sort(()=>Math.random()-.5)}return bag.pop()};
  const draw=i=>{vi=i;btn.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${V[i][1]}</svg>`;btn.dataset.v=V[i][0];btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop')};
