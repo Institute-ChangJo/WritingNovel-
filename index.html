@@ -1429,11 +1429,12 @@ function clipCinfo(){const c=$('cinfo');if(c&&!c.querySelector('.clip'))c.insert
 
  // TV 송출: 아카이브 슬라이드쇼
  const TVBG=['계곡 원경-밤','칸토 시장 광장-낮','마탑 관문 터미널','칸토 시계탑 정류장-낮','순례의 문','광륜의 방 문 앞','지하 7층 등급 외 팀 연습실 앞','마탑 32층 정례 회의실-낮','마탑 계단-위층'];
- const SL=RELAY.map((r,k)=>({live:!!r.play,ch:r.ep,ep:'EP.'+r.ep+' · '+r.no,t:r.title||'제목 확인 중',x:r.ex||r.meta||'원글 링크는 준비되는 대로 연결합니다.',bg:TVBG[k%TVBG.length]}));
+ const TVIMG={'04':'assets/tv/ep04.jpg'};
+ const SL=RELAY.map((r,k)=>({live:!!r.play||!!TVIMG[r.ep],img:TVIMG[r.ep]||'',ch:r.ep,ep:'EP.'+r.ep+' · '+r.no,t:r.title||'제목 확인 중',x:r.ex||r.meta||'',bg:TVBG[k%TVBG.length]}));
  let ti0=Math.max(0,RELAY.findIndex(r=>r.play));
  let ti=0;const ts=$('tvslide'),tn=$('tvnoise');
  const tvShow=i=>{ti=(i+SL.length)%SL.length;const v=SL[ti];tn.classList.remove('on');void tn.offsetWidth;tn.classList.add('on');
-  setTimeout(()=>{ts.classList.toggle('bars',!v.live);ts.style.backgroundImage=v.live&&has('bg',v.bg)?`url("${url('bg',v.bg)}")`:'';ts.innerHTML=v.live?`<span class="ep">${esc(v.ep)}</span><h4>${esc(v.t)}</h4><p>${esc(v.x)}</p><span class="go">▶ 이어 쓴 이야기들 보기</span>`:`<div class="cb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cb2" aria-hidden="true"></div><div class="adj"><b>화면 조정 중</b><span>${esc(v.ep)} · ${esc(v.t)}</span></div>`;$('tvch').textContent='CH '+v.ch;ts.classList.remove('in');void ts.offsetWidth;ts.classList.add('in')},140)};
+  setTimeout(()=>{ts.classList.toggle('bars',!v.live);ts.style.backgroundImage=v.img?`url("${v.img}")`:v.live&&has('bg',v.bg)?`url("${url('bg',v.bg)}")`:'';ts.innerHTML=v.live?`<span class="ep">${esc(v.ep)}</span><h4>${esc(v.t)}</h4>${v.x?`<p>${esc(v.x)}</p>`:''}<span class="go">▶ 이어 쓴 이야기들 보기</span>`:`<div class="cb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cb2" aria-hidden="true"></div><div class="adj"><b>화면 조정 중</b><span>${esc(v.ep)} · ${esc(v.t)}</span></div>`;$('tvch').textContent='CH '+v.ch;ts.classList.remove('in');void ts.offsetWidth;ts.classList.add('in')},140)};
  tvShow(ti0);
  let tvT=0;const auto=()=>{clearInterval(tvT);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tvT=setInterval(()=>tvShow(ti+1),6500)};auto();
  let rot1=30,rot2=-60;
