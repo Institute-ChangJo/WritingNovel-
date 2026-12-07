@@ -217,8 +217,8 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 .tvch{position:absolute;right:26px;top:20px;font:700 14px/1 var(--en);color:#7dffb0;text-shadow:0 0 8px #7dffb0;letter-spacing:.1em}
 .tvlive{position:absolute;left:26px;top:20px;font:700 10px/1 var(--en);letter-spacing:.18em;color:#ff8ec7}
 .tvpanel{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0;border-radius:18px;background:rgba(43,38,86,.12)}
-.tvpanel i{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d0ff 40%,#8f7bff);box-shadow:0 4px 8px rgba(60,40,140,.3);position:relative}
-.tvpanel i::after{content:'';position:absolute;left:50%;top:6px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:#2b2656;transform-origin:50% 21px;rotate:var(--a,30deg)}
+.tvpanel button{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d0ff 40%,#8f7bff);box-shadow:0 4px 8px rgba(60,40,140,.3);position:relative}
+.tvpanel button::after{content:'';position:absolute;left:50%;top:6px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:#2b2656;transform-origin:50% 21px;rotate:var(--a,30deg)}
 .tvpanel .k2{width:42px;height:42px}.tvpanel .k2::after{height:13px;transform-origin:50% 15px;--a:-60deg}
 .tvpanel b{width:56px;height:4px;border-radius:2px;background:rgba(43,38,86,.35)}
 .tvpanel span{margin-top:auto;font:700 9px/1 var(--en);letter-spacing:.2em;color:#2b2656;opacity:.7}
@@ -226,7 +226,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
 .tvlegs::before,.tvlegs::after{content:'';width:12px;height:30px;background:#8f7bff;border-radius:0 0 6px 6px;rotate:12deg}
 .tvlegs::after{rotate:-12deg}
 @media(max-width:600px){.tvslide p{display:none}.tvlive{display:none}.tvslide h4{font-size:18px}}
-@media(max-width:860px){.tvbody{grid-template-columns:minmax(0,1fr) 54px;padding:14px}.tvpanel i{width:36px;height:36px}.tvpanel .k2{width:28px;height:28px}.tvpanel b{width:34px}}
+@media(max-width:860px){.tvbody{grid-template-columns:minmax(0,1fr) 54px;padding:14px}.tvpanel button{width:36px;height:36px}.tvpanel .k2{width:28px;height:28px}.tvpanel b{width:34px}}
 </style>
 <style>
 /* 종이 질감 */
@@ -351,6 +351,22 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
  .play .chaps .rn{font-size:12px!important;letter-spacing:-.04em}
  .play .chaps .cur button::after{font-size:13px;right:-4px;top:-9px}
 }
+</style>
+<style>
+.tvpanel button{border:0;padding:0;cursor:pointer;transition:scale .15s}
+.tvpanel button:hover{scale:1.06}.tvpanel button:active{scale:.94}
+.tvpanel button::after{transition:rotate .35s cubic-bezier(.2,1.4,.4,1)}
+.tvpanel small{font:700 8px/1 var(--en);letter-spacing:.2em;color:#2b2656;opacity:.6;margin-top:-6px}
+.tvslide.bars{background:#111;justify-content:center;align-items:center;padding:0}
+.tvslide.bars::before{display:none}
+.tvslide .cb{position:absolute;inset:0 0 28% 0;display:flex}
+.tvslide .cb i{flex:1}
+.tvslide .cb i:nth-child(1){background:#c0c0c0}.tvslide .cb i:nth-child(2){background:#c0c000}.tvslide .cb i:nth-child(3){background:#00c0c0}.tvslide .cb i:nth-child(4){background:#00c000}.tvslide .cb i:nth-child(5){background:#c000c0}.tvslide .cb i:nth-child(6){background:#c00000}.tvslide .cb i:nth-child(7){background:#0000c0}
+.tvslide .cb2{position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(90deg,#0000c0 0 14.3%,#131313 14.3% 28.6%,#c000c0 28.6% 42.9%,#131313 42.9% 57.1%,#00c0c0 57.1% 71.4%,#131313 71.4% 85.7%,#c0c0c0 85.7%)}
+.tvslide .adj{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 22px;background:rgba(0,0,0,.78);border-radius:6px;text-align:center}
+.tvslide .adj b{font:400 clamp(18px,2vw,26px)/1 var(--disp);color:#fff;letter-spacing:.06em;animation:blink 1.2s steps(2) infinite}
+.tvslide .adj span{font:12px/1.4 var(--sans);color:#cfc9ee;max-width:28ch}
+@keyframes blink{50%{opacity:.35}}
 </style>
 <header class="top"><a class="mark" href="#top">최애돌<b>☆</b></a><nav aria-label="사이트"><a href="#chars">캐릭터</a><a href="#world">세계관·스토리</a><a href="#archive">아카이브</a><a href="#invite">초대장</a><a class="go" href="#play">플레이</a></nav></header>
 
@@ -694,7 +710,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;letter-spacing:
    <div class="tvant" aria-hidden="true"></div>
    <div class="tvbody">
     <a class="tvscreen" href="#archive" aria-label="릴레이 아카이브로 가기"><div class="tvslide" id="tvslide"></div><div class="tvnoise" id="tvnoise"></div><span class="tvch" id="tvch">CH 01</span><span class="tvlive">● ON AIR</span></a>
-    <div class="tvpanel" aria-hidden="true"><i class="k1"></i><i class="k2"></i><b></b><b></b><b></b><b></b><span>RELAY TV</span></div>
+    <div class="tvpanel"><button type="button" class="k1" id="tvNext" aria-label="다음 채널"></button><button type="button" class="k2" id="tvPrev" aria-label="이전 채널"></button><small aria-hidden="true">CHANNEL</small><b></b><b></b><b></b><span>RELAY TV</span></div>
    </div>
    <div class="tvlegs" aria-hidden="true"></div>
   </div>
@@ -1399,13 +1415,16 @@ function clipCinfo(){const c=$('cinfo');if(c&&!c.querySelector('.clip'))c.insert
 
  // TV 송출: 아카이브 슬라이드쇼
  const TVBG=['계곡 원경-밤','칸토 시장 광장-낮','마탑 관문 터미널','칸토 시계탑 정류장-낮','순례의 문','광륜의 방 문 앞','지하 7층 등급 외 팀 연습실 앞','마탑 32층 정례 회의실-낮','마탑 계단-위층'];
- const SL=RELAY.map((r,k)=>({ep:'EP.'+r.ep+' · '+r.no,t:r.title||'제목 확인 중',x:r.ex||r.meta||'원글 링크는 준비되는 대로 연결합니다.',bg:TVBG[k%TVBG.length]}));
+ const SL=RELAY.map((r,k)=>({live:!!r.play,ch:r.ep,ep:'EP.'+r.ep+' · '+r.no,t:r.title||'제목 확인 중',x:r.ex||r.meta||'원글 링크는 준비되는 대로 연결합니다.',bg:TVBG[k%TVBG.length]}));
  let ti0=Math.max(0,RELAY.findIndex(r=>r.play));
  let ti=0;const ts=$('tvslide'),tn=$('tvnoise');
  const tvShow=i=>{ti=(i+SL.length)%SL.length;const v=SL[ti];tn.classList.remove('on');void tn.offsetWidth;tn.classList.add('on');
-  setTimeout(()=>{ts.style.backgroundImage=has('bg',v.bg)?`url("${url('bg',v.bg)}")`:'';ts.innerHTML=`<span class="ep">${esc(v.ep)}</span><h4>${esc(v.t)}</h4><p>${esc(v.x)}</p><span class="go">▶ 이어 쓴 이야기들 보기</span>`;$('tvch').textContent='CH '+String(ti+1).padStart(2,'0');ts.classList.remove('in');void ts.offsetWidth;ts.classList.add('in')},140)};
+  setTimeout(()=>{ts.classList.toggle('bars',!v.live);ts.style.backgroundImage=v.live&&has('bg',v.bg)?`url("${url('bg',v.bg)}")`:'';ts.innerHTML=v.live?`<span class="ep">${esc(v.ep)}</span><h4>${esc(v.t)}</h4><p>${esc(v.x)}</p><span class="go">▶ 이어 쓴 이야기들 보기</span>`:`<div class="cb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cb2" aria-hidden="true"></div><div class="adj"><b>화면 조정 중</b><span>${esc(v.ep)} · ${esc(v.t)}</span></div>`;$('tvch').textContent='CH '+v.ch;ts.classList.remove('in');void ts.offsetWidth;ts.classList.add('in')},140)};
  tvShow(ti0);
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>tvShow(ti+1),5200);
+ let tvT=0;const auto=()=>{clearInterval(tvT);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tvT=setInterval(()=>tvShow(ti+1),6500)};auto();
+ let rot1=30,rot2=-60;
+ $('tvNext').onclick=()=>{tvShow(ti+1);rot1+=36;$('tvNext').style.setProperty('--a',rot1+'deg');auto()};
+ $('tvPrev').onclick=()=>{tvShow(ti-1);rot2-=36;$('tvPrev').style.setProperty('--a',rot2+'deg');auto()};
 }
 
 /* ---------- 로고 별: 누를 때마다 다른 그림체, 끌어서 회전 ---------- */
