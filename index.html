@@ -1655,12 +1655,12 @@ async function front(){
   const bn=await loadImg('assets/kv/banner.webp?v=');
   // 카드 안쪽 테두리(52)와 엘리아 머리 왼쪽 끝(스테이지 x≈800) 사이 가운데
   const kk=kv.width/1920,ex=800*kk+(CW-kv.width),inL=52*s,gap=ex-inL,bw=gap*.84,bh=bw*bn.height/bn.width,bx=inL+(gap-bw)/2,by=(CH-bh)/2;
-  g.save();g.shadowColor='rgba(10,10,40,.35)';g.shadowBlur=26*s;g.globalAlpha=.6;g.drawImage(bn,bx,by,bw,bh);g.restore();
+  g.save();g.shadowColor='rgba(10,10,40,.35)';g.shadowBlur=26*s;g.globalAlpha=.75;g.drawImage(bn,bx,by,bw,bh);g.restore();BAN=[bx/CW,1-(by+bh)/CH,(bx+bw)/CW,1-by/CH];
   const gr=g.createLinearGradient(0,0,CW,CH);['#cfe8ff','#ffd6f0','#e6dcff','#d6fff2','#fff1c4'].forEach((col,i,a)=>gr.addColorStop(i/(a.length-1),col));
   g.lineWidth=46*s;g.strokeStyle=gr;rr(g,23*s,23*s,CW-46*s,CH-46*s,40*s);g.stroke();
   g.lineWidth=3*s;g.strokeStyle='#fff';rr(g,52*s,52*s,CW-104*s,CH-104*s,20*s);g.stroke();
   // 재질: 배너는 무지개박 + 금박 부분은 더 금속처럼
-  q.fillStyle='rgb(70,90,60)';q.fillRect(bx,by,bw,bh);  // 흰 배너: 박은 약하게 (글씨가 묻히지 않도록)
+  q.fillStyle='rgb(10,90,60)';q.fillRect(bx,by,bw,bh);  // 배너: 무지개박은 다른 곳의 25%만
   q.lineWidth=60*s;q.strokeStyle='rgb(255,64,255)';rr(q,30*s,30*s,CW-60*s,CH-60*s,36*s);q.stroke();
   q.lineWidth=6*s;rr(q,56*s,56*s,CW-112*s,CH-112*s,16*s);q.stroke();
   for(let i=0;i<70;i++){const x=rnd()*CW,y=rnd()*CH,R=(6+rnd()*22)*s;star(q,x,y,R,R*.3);q.fillStyle='rgb(255,80,110)';q.fill()}
@@ -1746,6 +1746,7 @@ function magicCircle(){
  const d=g.getImageData(0,0,S,S),p=d.data;for(let i=0;i<p.length;i+=4){p[i+3]=p[i];p[i]=p[i+1]=p[i+2]=255}g.putImageData(d,0,0);
  return c;
 }
+let BAN=[2,2,2,2];   // 앞면 배너 자리 (uv). 이 안은 무지개빛을 25%만
 let started=false;
 async function start(){
  if(started)return;started=true;
@@ -1783,9 +1784,9 @@ async function start(){
   const mesh=new THREE.Mesh(face(),mat);mesh.position.z=sign*(T/2+.0004);if(sign<0)mesh.rotation.y=Math.PI;card.add(mesh);
   // 홀로그램 박: 보는 각도에 따라 무지개가 흐르는 덧층
   const holo=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-   uniforms:{uMask:{value:pbr},uTime:{value:0},uPtr:{value:new THREE.Vector2()},uCirc:{value:circTex}},
+   uniforms:{uMask:{value:pbr},uTime:{value:0},uPtr:{value:new THREE.Vector2()},uCirc:{value:circTex},uBan:{value:new THREE.Vector4(...(sign>0?BAN:[2,2,2,2]))}},
    vertexShader:`varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`,
-   fragmentShader:`uniform sampler2D uMask,uCirc;uniform float uTime;uniform vec2 uPtr;varying vec2 vUv;varying vec3 vN;varying vec3 vV;
+   fragmentShader:`uniform sampler2D uMask,uCirc;uniform float uTime;uniform vec2 uPtr;uniform vec4 uBan;varying vec2 vUv;varying vec3 vN;varying vec3 vV;
     void main(){vec3 V=normalize(vV);vec3 N=normalize(vN);float ndv=clamp(dot(N,V),0.,1.);
      float fres=pow(1.-ndv,2.);
      vec3 R=reflect(-V,N);
@@ -1799,7 +1800,8 @@ async function start(){
      float circ=(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)?texture2D(uCirc,q).a:0.;
      float tilt=smoothstep(.1,.42,abs(N.x));
      vec3 cc=mix(vec3(1.,.86,.55),rb,.55)*(1.15+.35*sin(uTime*2.+length(q-.5)*30.));
-     gl_FragColor=vec4(rb*a+cc*circ*tilt*.9,1.);}`});
+     float inB=step(uBan.x,vUv.x)*step(vUv.x,uBan.z)*step(uBan.y,vUv.y)*step(vUv.y,uBan.w);
+     gl_FragColor=vec4(rb*a*mix(1.,.25,inB)+cc*circ*tilt*.9,1.);}`});
   const hm=new THREE.Mesh(face(),holo);hm.position.z=sign*(T/2+.0012);if(sign<0)hm.rotation.y=Math.PI;card.add(hm);
   return holo;
  };
